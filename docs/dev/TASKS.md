@@ -58,7 +58,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-013 — Create PNG destinations exclusively
 
             _Requires T-011._ Implement `save_new` in `images.py`. Check case-insensitive PNG output, RGB dimensions and omitted metadata. Exercise unsupported suffixes, existing paths, source aliases and creation races. Inject write and close failures and verify [file retention](SPEC.md#image-files), resource release and enough error context to distinguish a partial file from a collision.
-        - [ ] T-014 — Verify the saved integer mark
+        - [x] T-014 — Verify the saved integer mark
 
             _Requires T-012, T-013._ Implement `embed` and `VerificationError` in `operations.py`. Inspect the closed and reopened file with the original model instance. Use the decoder's returned scheme even if it differs from the encoder's. Force different in-memory and reopened results. Reject mismatched kinds or values, incompatible frames and no detection. Propagate I/O and inference errors separately. Check source preservation, output disposition and image cleanup.
         - [ ] T-015 — Embed and recover both integer widths
