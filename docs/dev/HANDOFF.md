@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 4.1 — Exercise the remover
+## Milestone 4.2 — Remove from a saved copy
 
-The [review](reports/phases/4/4.1.md) passed with T-037. Continue with T-038 after milestone closure. Confirm publication and the issue and milestone states before advancing.
+The [review](reports/phases/4/4.2.md) passed with T-042. Continue with T-043 after milestone closure. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 

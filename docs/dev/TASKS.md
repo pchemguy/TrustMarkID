@@ -151,7 +151,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-037 — Inspect real remover output with the same model
 
             _Requires T-036._ Exercise `test_live.py` with a known marked image, the model P remover and the same instance's decoder. Compare detection before and after removal and verify cleanup. Apply the milestone review to conditional loading, real model behavior and existing encode and decode calls. Commit [4.1.md](reports/phases/4/4.1.md) and the handoff.
-    - [ ] Milestone 4.2 — Remove from a saved copy
+    - [x] Milestone 4.2 — Remove from a saved copy
         - [x] T-038 — Remove into a new file and inspect the saved bytes
 
             _Requires T-037._ Connect `operations.py` to the common writer and `inspect_image`. Exercise removal without a readable source ID. Verify that the same instance inspects the reopened copy, including when no mark survives or a readable or incompatible mark remains. Check readback errors, source aliases, collisions, partial output and cleanup.
@@ -164,9 +164,9 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-041 — Prepare the complete command-line release candidate
 
             _Requires T-040._ Prepare the `v0.4.0` release candidate. Verify installed help, documented examples for all four commands, stored identifiers, removal limits and failure diagnostics outside the checkout. Check that documentation distinguishes compatibility from authenticity and detection from guaranteed erasure.
-        - [ ] T-042 — Review removal and its interaction with existing commands
+        - [x] T-042 — Review removal and its interaction with existing commands
 
-            _Requires T-038, T-039, T-040, T-041._ Apply the milestone review to the full removal path. Recheck file safety, ordinary startup without remover weights, live comparisons and the error matrix. Verify the candidate includes the documented commands. Commit `docs/dev/reports/phases/4/4.2.md` and the handoff.
+            _Requires T-038, T-039, T-040, T-041._ Apply the milestone review to the full removal path. Recheck file safety, ordinary startup without remover weights, live comparisons and the error matrix. Verify the candidate includes the documented commands. Commit [4.2.md](reports/phases/4/4.2.md) and the handoff.
     - [ ] Milestone 4.3 — Phase review
         - [ ] T-043 — Review, test and report phase 4
 
