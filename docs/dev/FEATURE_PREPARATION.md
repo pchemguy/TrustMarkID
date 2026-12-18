@@ -45,3 +45,9 @@ Reviewed [FEATURE-SPEC.md](FEATURE-SPEC.md) `3800f65468d843898541a462efeb5a88adc
 Accepted a single phase 6 with two delivery milestones and one dedicated phase review. The order allows independent bit checks before end-to-end command and model observations. The package version is 0.6.0.
 
 Reviewed [FEATURE-PLAN.md](FEATURE-PLAN.md) `8f0c4f39c552220c7d33a6bf382b6edd298dd51f`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `48ee900e4d58b57414501c59e8afd6033f6e4885`.
+
+### FDOCS-007 · [#74](https://github.com/pchemguy/TrustMarkID/issues/74)
+
+Accepted the existing layout and combined plan review. The codec, paired pytest modules, fixture manifest and command examples have defined owners. The CLI and adapter already carry the inputs needed by the codec.
+
+Reviewed [layout.md](layout.md) `333c280fe7986ec64b446c92f6f19858212a6dc0`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `4cb5d37147b32f6165d0e7386900d28cfe04c99b`.
