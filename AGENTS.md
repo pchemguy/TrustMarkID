@@ -48,8 +48,8 @@ Follow `sdd-manage`'s preparation and phase-activation workflows for required tr
 
 ## Project guidance
 
-TrustMarkID uses Adobe TrustMark model P to mark images with short identifiers. See the [brief](docs/dev/PROJECT.md), [architecture](docs/dev/ARCHITECTURE.md), [component design](docs/dev/DECOMPOSITION.md), [specification](docs/dev/SPEC.md) and [delivery plan](docs/dev/PLAN.md). Check [review decisions](docs/dev/DOCS_PREPARATION.md), the [checklist](docs/dev/DOCS_TASKS.md) and applicable nested instructions before editing.
+TrustMarkID wraps Adobe TrustMark model P. See the [brief](docs/dev/PROJECT.md), [architecture](docs/dev/ARCHITECTURE.md), [component design](docs/dev/DECOMPOSITION.md), [specification](docs/dev/SPEC.md), [plan](docs/dev/PLAN.md) and [layout](docs/dev/layout.md). Check [decisions](docs/dev/DOCS_PREPARATION.md), the [checklist](docs/dev/DOCS_TASKS.md) and nested instructions before editing.
 
-[pyproject.toml](pyproject.toml) declares Python 3.11+ and the `tmid` entry point. Add setup and test commands here once verified. Place development utilities in `tools/` and document each tool's purpose, invocation, dependencies, inputs, outputs and side effects.
+[pyproject.toml](pyproject.toml) declares Python 3.11+, `tmid.cli:main`, package `tmid/src/tmid/` and tests `tmid/tests/`. Add setup and test commands once verified. Place development utilities in `tools/` and document each tool's purpose, invocation, dependencies, inputs, outputs and side effects.
 
 Use the GitHub connector for supported operations and the GitHub API or CLI with a separately configured token for the rest. Keep credentials out of repository files and logs. Publish a tagged GitHub release with notes after each verified, integrated implementation phase.
