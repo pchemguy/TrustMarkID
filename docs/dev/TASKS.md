@@ -42,7 +42,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-008 — Connect the model P decoder
 
             _Requires T-006._ Establish and record a working Adobe distribution and weights. Implement lazy `ModelP` construction, `Detection` and `ModelError` in `model_p.py`. Assert [model settings](SPEC.md#model-boundary) of `model_type="P"`, `use_ECC=True` and `loadRemover=False`. Decode with `MODE="binary"`. Map the four returned versions to schemes and unknown versions to `None`. Exercise missing models, malformed response types and inference errors. Resolve dependency incompatibilities before embedding.
-        - [ ] T-009 — Classify decoded images through one operation
+        - [x] T-009 — Classify decoded images through one operation
 
             _Requires T-006, T-007, T-008._ Implement `inspect`, `inspect_image` and the [inspection results](DECOMPOSITION.md#inspection-and-verification) in `operations.py`. Drive the flag, version and frame combinations through controlled responses. Ignore bits on a negative flag. Classify unsupported frames as incompatible and propagate processing errors. Check cleanup on every path.
         - [ ] T-010 — Read an independently marked PNG
