@@ -78,16 +78,16 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 ## Phase 2 — Text identifiers and inspection
 
 - [ ] Phase 2 — Text identifiers and inspection
-    - [ ] Milestone 2.1 — Read and classify
+    - [x] Milestone 2.1 — Read and classify
         - [x] T-019 — Decode text frames with end bits
 
             _Requires T-018._ Extend `codec.py` and independent fixtures for ASCII5 and ASCII7. Check [frame validation](spec/PAYLOAD.md#reading-a-frame) for trailing `@` and NUL, missing or misaligned end bits, empty values and nonminimal valid schemes. Return the stored characters unchanged.
         - [x] T-020 — Decode ASCII6 without losing the last character
 
             _Requires T-018._ Extend `codec.py` for ASCII6. Keep internal spaces and the full final `001000` group in `ACME-(`. Check `007` at 40 and 61 bits, reject each nonzero partial padding bit and reject all-padding values. Verify that a valid text frame containing only digits remains text.
-        - [ ] T-021 — Classify marks and print stored text
+        - [x] T-021 — Classify marks and print stored text
 
-            _Requires T-019, T-020._ Wire `check` and text `read` through `operations.py` and `cli.py`. Test all [inspection outcomes](SPEC.md#inspection), flag precedence, unknown versions, invalid frames and processing errors. Compare a decoded NUL with a literal `\x00` sequence. Verify one-line output, status and case preservation. Apply the milestone review, including integer fixtures from phase 1. Commit `docs/dev/reports/phases/2/2.1.md` and the handoff.
+            _Requires T-019, T-020._ Wire `check` and text `read` through `operations.py` and `cli.py`. Test all [inspection outcomes](SPEC.md#inspection), flag precedence, unknown versions, invalid frames and processing errors. Compare a decoded NUL with a literal `\x00` sequence. Verify one-line output, status and case preservation. Apply the milestone review, including integer fixtures from phase 1. Commit [2.1.md](reports/phases/2/2.1.md) and the handoff.
     - [ ] Milestone 2.2 — Preview a text ID
         - [ ] T-022 — Select the stored text representation
 

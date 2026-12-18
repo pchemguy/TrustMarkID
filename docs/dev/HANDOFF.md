@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Phase 2 — Text identifiers and inspection
+## Milestone 2.1 — Read and classify
 
-The previous baseline is published on `main`. This checkpoint records the start of the phase. Confirm its tracking associations before executing the first unchecked task. Use [AGENTS.md](../../AGENTS.md) for repository guidance.
+The [review](reports/phases/2/2.1.md) passed with T-021. Continue with T-022 after milestone closure. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 

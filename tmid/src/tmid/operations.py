@@ -1,7 +1,7 @@
 """Shared image operations and inspection decisions."""
 
 from contextlib import closing
-from enum import Enum, auto
+from enum import Enum
 from pathlib import Path
 
 from PIL import Image
@@ -19,8 +19,8 @@ from .model_p import ModelError as ModelError, ModelP
 
 
 class InspectionStatus(Enum):
-    NOT_DETECTED = auto()
-    INCOMPATIBLE = auto()
+    NOT_DETECTED = "not-detected"
+    INCOMPATIBLE = "incompatible"
 
 
 Inspection = Identifier | InspectionStatus
