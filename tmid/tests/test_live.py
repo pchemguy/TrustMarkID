@@ -185,3 +185,23 @@ def test_oriented_copy(installed: tuple[Path, dict[str, str]], tmp_path: Path) -
         assert copy.getpixel((380, 20))[2] > 190
         assert copy.getpixel((20, 20))[2] < 65
     assert invoke(installed, tmp_path, "read", dest.name) == "A@\n"
+
+
+@pytest.mark.parametrize("suffix,copy", [(".png", "copy.JPEG"), (".jpg", "copy.JpG")])
+def test_jpeg_writes(
+    installed: tuple[Path, dict[str, str]], tmp_path: Path, suffix: str, copy: str
+) -> None:
+    source = tmp_path / ("input" + suffix)
+    with cover() as im:
+        im.save(source)
+    before = source.read_bytes()
+    assert (
+        invoke(installed, tmp_path, "embed", source.name, "007", "-o", copy)
+        == "verified\n"
+    )
+    assert source.read_bytes() == before
+    with Image.open(tmp_path / copy) as saved:
+        assert saved.format == "JPEG" and saved.mode == "RGB"
+        assert saved.size == (512, 512) and not saved.getexif()
+    assert invoke(installed, tmp_path, "check", copy) == "compatible\n"
+    assert invoke(installed, tmp_path, "read", copy) == "007\n"

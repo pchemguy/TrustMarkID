@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 3.1 — Read JPEGs and mark PNG copies
+## Milestone 3.2 — Verify JPEG copies
 
-The [review](reports/phases/3/3.1.md) passed with T-031. Continue with T-032 after milestone closure. Confirm publication and the issue and milestone states before advancing.
+The [review](reports/phases/3/3.2.md) passed with T-034. Continue with T-035 after milestone closure. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 

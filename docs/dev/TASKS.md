@@ -126,16 +126,16 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-031 — Embed from JPEG into an oriented PNG
 
             _Requires T-029, T-030._ Exercise JPEG-to-PNG embedding through `operations.py` and the installed CLI. Verify the [600 × 400 rotated case](SPEC.md#acceptance) produces a 400 × 600 RGB copy without source metadata or a second rotation. Compare source bytes and independently recover the saved ID. Apply the milestone review to input handling and the lossless destination. Commit [3.1.md](reports/phases/3/3.1.md) and the handoff.
-    - [ ] Milestone 3.2 — Verify JPEG copies
+    - [x] Milestone 3.2 — Verify JPEG copies
         - [x] T-032 — Save RGB copies as JPEG
 
             _Requires T-031._ Extend `save_new` in `images.py` for `.jpg` and `.jpeg` in mixed case. Verify the actual format, oriented dimensions, metadata omission, exclusive creation and retained partial files. Repeat PNG and unsupported-extension checks.
         - [x] T-033 — Detect changes introduced by saving
 
             _Requires T-032._ Use `test_operations.py` and `test_cli.py` to force a missing, incompatible or altered result after JPEG compression despite a valid in-memory image. Verify status 1 for a failed comparison and 3 for readback or inference errors. Keep the completed file, identify the path and prevent retries or false success.
-        - [ ] T-034 — Recover live JPEG output from the installed CLI
+        - [x] T-034 — Recover live JPEG output from the installed CLI
 
-            _Requires T-032, T-033._ Prepare the `v0.3.0` release candidate. With `test_live.py` demonstrate a successful read of a compressed mark and exercise both source formats. Compare fresh inspection with the reported result, record any compression losses and document the limitation. Apply the milestone review to JPEG writing, readback and PNG regressions. Commit `docs/dev/reports/phases/3/3.2.md` and the handoff.
+            _Requires T-032, T-033._ Prepare the `v0.3.0` release candidate. With `test_live.py` demonstrate a successful read of a compressed mark and exercise both source formats. Compare fresh inspection with the reported result, record any compression losses and document the limitation. Apply the milestone review to JPEG writing, readback and PNG regressions. Commit [3.2.md](reports/phases/3/3.2.md) and the handoff.
     - [ ] Milestone 3.3 — Phase review
         - [ ] T-035 — Review, test and report phase 3
 
