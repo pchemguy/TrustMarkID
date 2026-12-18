@@ -51,23 +51,23 @@ The first four bits of the [ECC-protected payload](docs/dev/spec/PAYLOAD.md#fram
 
 ### How the decoder distinguishes text from padding
 
-TrustMarkID pads the payload on the right with zeros. Each example uses a 40-bit `BCH_SUPER` payload. The tables omit the four-bit type tag and show the remaining 36 bits, with spaces between groups for readability.
+Each table shows a complete 40-bit `BCH_SUPER` payload. The first four bits identify the data type. TrustMarkID fills any unused bits on the right with zeros. Spaces separate bit groups for readability.
 
 **ASCII5 and ASCII7.** In ASCII5, `00000` encodes `@`. In ASCII7, `0000000` encodes NUL. Both are valid final characters. Without an end bit, `A` and `A@` would have identical zero-padded ASCII5 payloads.
 
 The encoder appends a single `1` after the last character. In ASCII5, `A@` uses 10 bits for the characters and one end bit, leaving 25 bits for padding.
 
-| `A` (5 bits) | `@` (5 bits) | End bit | Padding (25 bits) |
-| --- | --- | --- | --- |
-| `00001` | `00000` | `1` | `00000 00000 00000 00000 00000` |
+| Data type tag (4 bits) | `A` (5 bits) | `@` (5 bits) | End bit | Padding (25 bits) |
+| --- | --- | --- | --- | --- |
+| `0101` | `00001` | `00000` | `1` | `00000 00000 00000 00000 00000` |
 
 The decoder treats the rightmost `1` after the tag as the end bit and discards it along with any following zeros. The bits between the tag and the end bit must form one or more complete characters. This preserves the five zeros for `@`.
 
 For an ASCII7 example, consider `A` followed by a NUL character.
 
-| `A` (7 bits) | NUL (7 bits) | End bit | Padding (21 bits) |
-| --- | --- | --- | --- |
-| `1000001` | `0000000` | `1` | `0000000 0000000 0000000` |
+| Data type tag (4 bits) | `A` (7 bits) | NUL (7 bits) | End bit | Padding (21 bits) |
+| --- | --- | --- | --- | --- |
+| `0111` | `1000001` | `0000000` | `1` | `0000000 0000000 0000000` |
 
 The decoder removes the rightmost `1` and the 21 zeros after it. The seven zeros immediately before that `1` remain part of the text. They decode to NUL, so `tmid read` prints `A\x00`.
 
@@ -77,9 +77,9 @@ The decoder reads six-bit groups starting immediately after the tag. If a partia
 
 In ASCII6, `A 0` uses 18 bits for three characters, leaving 18 bits for padding.
 
-| `A` (6 bits) | Space (6 bits) | `0` (6 bits) | Padding (18 bits) |
-| --- | --- | --- | --- |
-| `100001` | `000000` | `010000` | `000000 000000 000000` |
+| Data type tag (4 bits) | `A` (6 bits) | Space (6 bits) | `0` (6 bits) | Padding (18 bits) |
+| --- | --- | --- | --- | --- |
+| `0110` | `100001` | `000000` | `010000` | `000000 000000 000000` |
 
 The decoder discards the three trailing `000000` groups. It preserves the internal space and the four trailing zeros in the digit `0`.
 
