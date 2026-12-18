@@ -21,3 +21,9 @@ Reviewed [PROJECT.md](PROJECT.md) `cb65e77652a420be90b296c630f1f5360556d4d4`, [A
 Accepted the feature brief under the maintainer's explicit delegation. The protected bit checks the two unprotected scheme decisions after Adobe decoding. A disagreement suppresses the ID without discarding detection or observed statistics. The prefix remains four bits, avoiding a capacity tradeoff. No compatibility exception is authorized.
 
 Reviewed [FEATURE.md](FEATURE.md) `bc2fd000f2ba345aba56d37628e25e5269507174`, [PROJECT.md](PROJECT.md) `cb65e77652a420be90b296c630f1f5360556d4d4`, [PAYLOAD.md](spec/PAYLOAD.md) `99151d297c23412faea72fbe5972fdac40ed39b6`.
+
+### FDOCS-003 · [#70](https://github.com/pchemguy/TrustMarkID/issues/70)
+
+Accepted reuse of the architecture. The codec owns frame construction and validation. The existing adapter already translates the detected version to a named scheme, and inspection already maps a payload failure to incompatible. No second model call, trust boundary or service is warranted. The current architecture text will specify the prefix in the encoding and inspection sections.
+
+Reviewed [ARCHITECTURE.md](ARCHITECTURE.md) `f0e50c6410353b6944473b2c39bb887f63fa584e`, [FEATURE.md](FEATURE.md) `bc2fd000f2ba345aba56d37628e25e5269507174`.
