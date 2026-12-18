@@ -45,7 +45,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-009 — Classify decoded images through one operation
 
             _Requires T-006, T-007, T-008._ Implement `inspect`, `inspect_image` and the [inspection results](DECOMPOSITION.md#inspection-and-verification) in `operations.py`. Drive the flag, version and frame combinations through controlled responses. Ignore bits on a negative flag. Classify unsupported frames as incompatible and propagate processing errors. Check cleanup on every path.
-        - [ ] T-010 — Read an independently marked PNG
+        - [x] T-010 — Read an independently marked PNG
 
             _Requires T-009._ Connect `read` in `cli.py`. In `test_live.py` embed known bits directly with Adobe model P in binary mode with error correction, independent of the wrapper encoder. Recover the ID with the installed CLI. Check [stream and status](SPEC.md#command-results) for a value, both no-value outcomes and processing errors. Suppress model chatter and document the limits of detection.
         - [ ] T-011 — Review PNG inspection and live decoding

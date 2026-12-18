@@ -24,6 +24,8 @@ def _parser() -> argparse.ArgumentParser:
         allow_abbrev=False,
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    read = commands.add_parser("read", help="read an ID from a PNG", allow_abbrev=False)
+    read.add_argument("image", type=Path)
     embed = commands.add_parser(
         "embed", allow_abbrev=False, help="preview an unsigned integer ID"
     )
@@ -53,6 +55,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         return int(exit_request.code or 0)
 
     try:
+        if args.command == "read":
+            result = ops.inspect(args.image)
+            if isinstance(result, ops.Identifier):
+                print(result.value)
+                return 0
+            print(
+                "not-detected"
+                if result is ops.InspectionStatus.NOT_DETECTED
+                else "incompatible",
+                file=sys.stderr,
+            )
+            return 1
         planned = ops.plan(args.identifier)
         print(
             json.dumps(
@@ -68,3 +82,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     except ops.IdentifierError as error:
         print(f"tmid: {error}", file=sys.stderr)
         return 2
+    except (ops.ImageError, ops.ModelError) as error:
+        print(f"tmid: {error}", file=sys.stderr)
+        return 3

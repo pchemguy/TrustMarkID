@@ -45,3 +45,44 @@ def test_maximum(capsys: pytest.CaptureFixture[str]) -> None:
     assert json.loads(out) == dict(
         identifier=value, encoding="UInt64", required_bits=68, scheme="BCH_4"
     )
+
+
+@pytest.mark.parametrize(
+    "state,code,stdout,stderr",
+    [
+        ("ok", 0, "42\n", ""),
+        ("absent", 1, "", "not-detected\n"),
+        ("bad", 1, "", "incompatible\n"),
+        ("failure", 3, "", "weights"),
+    ],
+)
+def test_read(
+    state: str,
+    code: int,
+    stdout: str,
+    stderr: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from unittest.mock import Mock
+
+    from tmid import operations as ops
+    from tmid.codec import Kind
+
+    inspect = Mock(
+        return_value={
+            "ok": ops.Identifier(Kind.UInt36, 42),
+            "absent": ops.InspectionStatus.NOT_DETECTED,
+            "bad": ops.InspectionStatus.INCOMPATIBLE,
+        }.get(state)
+    )
+    if state == "failure":
+        inspect.side_effect = ops.ModelError("weights")
+    monkeypatch.setattr(ops, "inspect", inspect)
+    assert main(["read", "example.png"]) == code
+    output = capsys.readouterr()
+    assert output.out == stdout
+    if code == 3:
+        assert stderr in output.err
+    else:
+        assert output.err == stderr
