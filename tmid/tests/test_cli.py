@@ -179,6 +179,7 @@ def test_copy_retained(
         (False, "100000002A", True, "not-detected", None),
         (True, "100000002A", False, "incompatible", None),
         (True, "0000000000", True, "incompatible", None),
+        (True, "900000002A", True, "incompatible", None),
         (True, "5000000000", True, "incompatible", None),
         (True, "100000002A", True, "compatible", "42"),
         (True, "64105C0000", True, "compatible", "007"),
@@ -295,6 +296,7 @@ def test_embed_uses_preview(
     [
         ("absent", 1, "no detection"),
         ("reserved", 1, "incompatible"),
+        ("parity", 1, "incompatible payload"),
         ("altered", 1, "mismatch"),
         ("inference", 3, "inference"),
         ("reopen", 3, "cannot reopen"),
@@ -330,6 +332,9 @@ def test_jpeg_failure(
             return Detection(True, ops.plan("7").bits, Scheme.BCH_SUPER)
         if case == "inference":
             raise ops.ModelError("inference failure")
+        if case == "parity":
+            # Same integer, length and data type as the pending embed.
+            return Detection(True, f"{0x9000000007:040b}", Scheme.BCH_SUPER)
         return Detection(
             case != "absent",
             "0" * 40 if case == "reserved" else ops.plan("8").bits,
@@ -353,6 +358,7 @@ def test_jpeg_failure(
         ("absent", 0, "not-detected\n"),
         ("compatible", 1, "detected\n"),
         ("incompatible", 1, "detected\n"),
+        ("parity", 1, "detected\n"),
         ("error", 3, ""),
         ("exists", 3, ""),
     ],
@@ -375,7 +381,9 @@ def test_remove_command(
     model.remove.side_effect = lambda im: im.copy()
     model.decode.return_value = Detection(
         case != "absent",
-        "0" * 40 if case == "incompatible" else ops.plan("7").bits,
+        {"incompatible": "0" * 40, "parity": f"{0x9000000007:040b}"}.get(
+            case, ops.plan("7").bits
+        ),
         Scheme.BCH_SUPER,
     )
     if case == "error":
@@ -475,6 +483,44 @@ def test_stats_json(
     if verb == "read":
         expected.update(identifier=str(value) if kind else None, encoding=kind)
     assert json.loads(out) == expected
+
+
+@pytest.mark.parametrize("verb", ["check", "read"])
+def test_parity_mismatch(
+    verb: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from tmid.model_p import ReadStats
+
+    path = tmp_path / "mark.png"
+    with Image.new("RGB", (16, 16)) as im:
+        im.save(path)
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    # The BCH decoder recovered a full UInt64 field but the selector is 10.
+    got = Detection(True, f"{0x20000001000000000:068b}", Scheme.BCH_4)
+    model = factory.return_value
+    model.decode.return_value = got
+    model.decode_with_stats.return_value = got, ReadStats(8, 3, 2, 1, 4, 0.25)
+    read = verb == "read"
+    assert main([verb, str(path)]) == int(read)
+    assert capsys.readouterr() == (
+        ("", "incompatible\n") if read else ("incompatible\n", "")
+    )
+    assert main([verb, "--stats", str(path)]) == int(read)
+    out, err = capsys.readouterr()
+    assert not err
+    record = json.loads(out)
+    assert record["status"] == "incompatible" and record["scheme"] == "BCH_4"
+    assert record["stats"]["ecc_utilization"] == 0.25
+    if read:
+        assert record["identifier"] is None and record["encoding"] is None
+    else:
+        assert set(record) == {"status", "scheme", "stats"}
+    model.decode.assert_called_once()
+    model.decode_with_stats.assert_called_once()
 
 
 @pytest.mark.parametrize("verb", ["check", "read"])

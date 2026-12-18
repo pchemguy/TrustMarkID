@@ -13,7 +13,7 @@ Apply the [delivery plan](FEATURE-PLAN.md) and [completion criteria](TASKS.md#co
 
             _Requires T-050._ Test positive and inverted parity for all schemes and supported type widths. Check reserved codes, selector pairs and error boundaries independently of the implementation. Review the codec, run regressions and commit [6.1.md](features/002_4b1d977-scheme-parity/6.1.md) with the handoff.
     - [ ] Milestone 6.2 — Command behavior
-        - [ ] T-052 — Verify reader and writer parity outcomes
+        - [x] T-052 — Verify reader and writer parity outcomes
 
             _Requires T-051._ Check the [classification contract](FEATURE-SPEC.md#classification) through `test_operations.py` and `test_cli.py`. Cover ordinary and measured commands, privacy, the detected scheme, failure precedence and saved-copy outcomes for both writers. Repair any defects in the responsible layer.
         - [ ] T-053 — Validate installed parity behavior and document the format
