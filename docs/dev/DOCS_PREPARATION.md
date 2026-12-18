@@ -6,7 +6,7 @@
 
 - The maintainer requested initial development with human document review. Use the default interactive, single pass (`interactive/onepass`) for the complete TrustMarkID scope. No document has advance approval.
 - The maintainer authorized repository operations and required GitHub tracking throughout development. Publish each commit on `design-docs/main` and verify it before advancing. Integrate into `main` after acceptance and package review.
-- The maintainer accepted the project brief, architecture and component design and requested the specification. The next review covers the specification, its contracts and the conformance report. Hold planning until that review is complete. No implementation range has been selected.
+- The maintainer accepted the project brief, architecture, component design and specification, including the identifier format. The next review covers the requested delivery plan and its conformance report. Hold layout work until that review is complete. No implementation range has been selected.
 
 ## Scope and decisions
 
@@ -33,7 +33,7 @@ Before implementing each eligible phase, verify the phase label, milestones, tas
 | DOCS-002 | The maintainer accepted [PROJECT.md](PROJECT.md) as presented in [e679c5b2](https://github.com/pchemguy/TrustMarkID/commit/e679c5b2c891bfd1922cc34b28fe668a91f4ddf6), blob `a621be9e9e4d8213c09c40a3dd5398e058677549`. Verified [approval commit 4ecf8086](https://github.com/pchemguy/TrustMarkID/commit/4ecf80860204852ec6b701468c1c86af24365c53) and [issue 2](https://github.com/pchemguy/TrustMarkID/issues/2) closed as completed with evidence. |
 | DOCS-003 | The maintainer accepted [ARCHITECTURE.md](ARCHITECTURE.md) as presented in [2ead4038](https://github.com/pchemguy/TrustMarkID/commit/2ead403857ea10896521358076d89a6b52ea3ff4), blob `a4cee17d0bf6b997b8752eb02003f40cd309fbd4`. Verified [approval commit 88dfd270](https://github.com/pchemguy/TrustMarkID/commit/88dfd270eeb1bc1d4097c398656d528f562941b4) and [issue 3](https://github.com/pchemguy/TrustMarkID/issues/3) closed as completed with evidence. |
 | DOCS-004 | The maintainer accepted [DECOMPOSITION.md](DECOMPOSITION.md) as presented in [458e993b](https://github.com/pchemguy/TrustMarkID/commit/458e993b9477a877ff81b1618cbf321be6f7cb9d), blob `512234fd28e364038605a6bbd270c6a596fb866c`, including its inline data model and API signatures. See the [component design review](#component-design-review). Verified [approval commit 9ec3ad66](https://github.com/pchemguy/TrustMarkID/commit/9ec3ad66f327bd3e63959d2a62ccec8378e8b0c1) and [issue 4](https://github.com/pchemguy/TrustMarkID/issues/4) closed as completed with evidence. |
-| DOCS-005 | [SPEC.md](SPEC.md) at `0214435daa5d2a60816160e82abe1c84f893f302` and [spec/PAYLOAD.md](spec/PAYLOAD.md) at `99151d297c23412faea72fbe5972fdac40ed39b6` proposed together. The [review report](SPEC-REVIEW-REPORT.md) at `360fe300bad70d1d58286c15bf8788ca86101e82` records technical readiness. Human acceptance is pending. [Issue 5](https://github.com/pchemguy/TrustMarkID/issues/5) remains open. |
+| DOCS-005 | The maintainer accepted [SPEC.md](SPEC.md) at `0214435daa5d2a60816160e82abe1c84f893f302` and [spec/PAYLOAD.md](spec/PAYLOAD.md) at `99151d297c23412faea72fbe5972fdac40ed39b6` together as presented in [881024c9](https://github.com/pchemguy/TrustMarkID/commit/881024c9b6641a0e9696fc1389e37a0e49fe6b02). The [conformance report](SPEC-REVIEW-REPORT.md) at `360fe300bad70d1d58286c15bf8788ca86101e82` covers both contracts. |
 | DOCS-006 through DOCS-009 | No decisions yet. |
 
 ### Brief review
@@ -58,7 +58,7 @@ The accepted design keeps Python interfaces internal and makes the dry run a cap
 
 The [specification](SPEC.md) covers the four commands, dry run, model calls and saved-image outcomes. The [format contract](spec/PAYLOAD.md) carries the tags, end bits, padding rules, capacities and all 11 examples from the exploration notes. The [conformance report](SPEC-REVIEW-REPORT.md) records checks and corrections for both documents. Keep using the notes to check coverage in planning and task design.
 
-The proposal retains the image argument for dry runs, reports the plan as JSON and assigns distinct statuses to unsuccessful outcomes, invalid input and processing errors. It accepts finite positive strength values. It limits image handling to opaque single-frame PNG and JPEG, applies EXIF orientation and omits source metadata. It keeps created files on failure and warns about incomplete writes. These choices await review with the specification.
+The accepted specification retains the image argument for dry runs, reports the plan as JSON and assigns distinct statuses to unsuccessful outcomes, invalid input and processing errors. It accepts finite positive strength values. It limits image handling to opaque single-frame PNG and JPEG, applies EXIF orientation and omits source metadata. It keeps created files on failure and warns about incomplete writes.
 
 ## Initialization
 
@@ -70,4 +70,4 @@ The starting point is `main` at `f40226c9f4896cbe74852f905d774962ef3d8be8`.
 
 ## Pending transitions
 
-Verify publication and pause for human review of [SPEC.md](SPEC.md) and its [identifier format](spec/PAYLOAD.md) together. Before planning, publish and verify the approved contract set, decision, review evidence and checked task, then close and verify [issue 5](https://github.com/pchemguy/TrustMarkID/issues/5).
+Before planning, verify publication of the accepted contracts, decision, review evidence and checked task, then close and verify [issue 5](https://github.com/pchemguy/TrustMarkID/issues/5).
