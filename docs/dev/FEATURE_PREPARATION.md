@@ -33,3 +33,9 @@ Reviewed [ARCHITECTURE.md](ARCHITECTURE.md) `f0e50c6410353b6944473b2c39bb887f63f
 Accepted the component design. Use explicit scheme selectors and one pure XOR helper for both directions. The low three bits select Kind and the value starts at offset four. The adapter remains the sole owner of Adobe interaction. Production changes fit in the codec.
 
 Reviewed [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) `2b3f88c6a44fde48a0ed30451ded76f44e3fade2`, [DECOMPOSITION.md](DECOMPOSITION.md) `7967e716e75aee2498f39f44fd74ed209448c1a3`.
+
+### FDOCS-005 · [#72](https://github.com/pchemguy/TrustMarkID/issues/72)
+
+Accepted the reviewed scheme table, exact frame rules, negative precedence and command outcomes. The parity comparison is mandatory on every known positive result. No extra confidence metric or validation switch is specified. Verified the two independent integer examples and the ASCII6 prefix matrix.
+
+Reviewed [FEATURE-SPEC.md](FEATURE-SPEC.md) `3800f65468d843898541a462efeb5a88adcc9151`, [FEATURE-SPEC-REVIEW-REPORT.md](FEATURE-SPEC-REVIEW-REPORT.md) `b5334b117ebbfada8782466e2e198d6911e0c676`.
