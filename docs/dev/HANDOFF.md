@@ -1,21 +1,19 @@
 # TrustMarkID handoff
 
-This checkpoint covers initial repository setup for main development. Check later commits, [preparation decisions](DOCS_PREPARATION.md) and the [task list](DOCS_TASKS.md) before continuing.
+The maintainer accepted the design through [TASKS.md](TASKS.md). The [documentation package review](DOCS-QC-REPORT.md) passed. This checkpoint precedes publication of the final review, integration and milestone closure.
 
-## Workflow and sources
+## Scope and evidence
 
-The documentation coordinator verified the root guidance, existing manual log templates and all nine issue associations. The project brief is the next design document. Follow [AGENTS.md](../../AGENTS.md) and the [bundled workflow](../../.agents/plugins/sdd-manager/PLUGIN.md) at version 0.16.5.
+The [preparation record](DOCS_PREPARATION.md) holds the decisions and source identities. The [documentation checklist](DOCS_TASKS.md) covers initialization through final review. The [plan](PLAN.md) defines four releases. The [layout](layout.md) locates the proposed package and tests.
 
-Use the maintainer's [original exploration notes](https://github.com/pchemguy/TrustMarkID/blob/f40226c9f4896cbe74852f905d774962ef3d8be8/Exploration%20Notes.md) and check the working copy for updates. The preparation record describes when to remove the working copy.
-
-## Scope and review
-
-The maintainer requested project development, authorized repository operations and required GitHub tracking. Prepare the full project design with individual reviews. Publish the project brief for human acceptance and stop before architecture. No later documents or implementation work have advance approval.
+The maintainer authorized repository operations, GitHub tracking and documentation integration. No implementation range has been selected. All 43 implementation tasks are pending. The initial package version is `0.0.0`. No model, installation or runtime result has been established.
 
 ## Branches
 
-The working branch is `design-docs/main`. Its creation parent and eventual integration target are `main` at the branch point `f40226c9f4896cbe74852f905d774962ef3d8be8`. The separate `design-docs/ai-logs` branch is for manual records. No parent workflow is suspended.
+`design-docs/main` started from `main` at [f40226c9](https://github.com/pchemguy/TrustMarkID/commit/f40226c9f4896cbe74852f905d774962ef3d8be8) and returns to `main`. The last approval is [c5d9596b](https://github.com/pchemguy/TrustMarkID/commit/c5d9596bc6d87dfe2251f7911562506cc01b9d51). The separate `design-docs/ai-logs` branch remains available for manual records. No parent workflow is suspended.
 
-## Next action at this checkpoint
+## Remaining actions at package review
 
-Verify the initialization commit on GitHub and reconcile [issue 1](https://github.com/pchemguy/TrustMarkID/issues/1) before preparing the brief and README. Keep the [documentation milestone](https://github.com/pchemguy/TrustMarkID/milestone/1) open through package review and verified integration.
+1. Verify the published review, evidence and ninth checkoff. Close and verify [issue 9](https://github.com/pchemguy/TrustMarkID/issues/9).
+2. Verify the complete documentation merge into `main`, its two parents and publication. Close and verify the [documentation milestone](https://github.com/pchemguy/TrustMarkID/milestone/1) only after integration.
+3. Pause for the maintainer's implementation range. Before any authorized phase work, verify the label, milestones and issue associations on GitHub. Start with the [phase 1 tasks](TASKS.md#phase-1--numeric-identifiers-on-png) in the agreed range.
