@@ -55,7 +55,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-012 — Encode the exact protected frame
 
             _Requires T-011._ Add `ModelP.encode` in `model_p.py`. Assert the plan's scheme in `encoding_type` and `MODE="binary"`. Check that `WM_STRENGTH` receives `1.5` or an override unchanged. Compare the plan length, contract capacity and Adobe `schemaCapacity()`. Require `ModelError` on a mismatch before encoding or creating a file. Check that the adapter returns a separate image.
-        - [ ] T-013 — Create PNG destinations exclusively
+        - [x] T-013 — Create PNG destinations exclusively
 
             _Requires T-011._ Implement `save_new` in `images.py`. Check case-insensitive PNG output, RGB dimensions and omitted metadata. Exercise unsupported suffixes, existing paths, source aliases and creation races. Inject write and close failures and verify [file retention](SPEC.md#image-files), resource release and enough error context to distinguish a partial file from a collision.
         - [ ] T-014 — Verify the saved integer mark

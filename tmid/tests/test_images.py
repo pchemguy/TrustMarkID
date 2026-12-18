@@ -49,3 +49,75 @@ def test_invalid_source(tmp_path: Path, case: str) -> None:
             a.save(src, format="GIF")
     with pytest.raises(ImageError, match="bad.png"):
         load(src)
+
+
+def test_exclusive_png(tmp_path: Path) -> None:
+    from tmid.images import save_new
+
+    out = tmp_path / "copy.PnG"
+    with Image.new("RGB", (31, 19), "blue") as im:
+        im.info["exif"] = b"metadata"
+        save_new(out, im)
+        with Image.open(out) as copy:
+            assert copy.format == "PNG" and copy.mode == "RGB" and copy.size == im.size
+            assert "exif" not in copy.info
+        before = out.read_bytes()
+        for target in (out, out.parent / "." / out.name):
+            with pytest.raises(ImageError, match="not created"):
+                save_new(target, im)
+            assert out.read_bytes() == before
+        with pytest.raises(ImageError, match="suffix"):
+            save_new(tmp_path / "x.gif", im)
+        assert not (tmp_path / "x.gif").exists()
+
+
+@pytest.mark.parametrize("kind", ["race", "write", "close"])
+def test_save_failure(
+    kind: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from typing import BinaryIO
+
+    from tmid.images import save_new
+
+    out = tmp_path / "x.png"
+    original = Path.open
+
+    class BadClose:
+        def __enter__(self) -> object:
+            self.handle = original(out, "xb")
+            return self.handle
+
+        def __exit__(self, *args: object) -> None:
+            self.handle.close()
+            raise OSError("close failure")
+
+    def create(path: Path, mode: str, *args: object, **kwargs: object) -> object:
+        if mode == "xb":
+            if kind == "race":
+                with original(path, "xb") as fp:
+                    fp.write(b"winner")
+            if kind == "close":
+                return BadClose()
+        return original(path, mode)
+
+    monkeypatch.setattr(Path, "open", create)
+    if kind == "write":
+
+        def fail(
+            im: Image.Image, fp: BinaryIO, *args: object, **kwargs: object
+        ) -> None:
+            fp.write(b"partial")
+            raise OSError("full disk")
+
+        monkeypatch.setattr(Image.Image, "save", fail)
+    with Image.new("RGB", (7, 5)) as im, pytest.raises(ImageError) as exc:
+        save_new(out, im)
+    assert str(out) in str(exc.value)
+    if kind == "race":
+        assert "not created" in str(exc.value) and out.read_bytes() == b"winner"
+    else:
+        assert "incomplete" in str(exc.value)
+        assert out.read_bytes().startswith(
+            b"partial" if kind == "write" else b"\x89PNG"
+        )
+    out.unlink()
