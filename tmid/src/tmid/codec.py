@@ -16,6 +16,10 @@ class Kind(Enum):
     ASCII7 = "0111"
 
 
+# Character width and the ASCII value represented by an all-zero group.
+_TEXT = {Kind.ASCII5: (5, 64), Kind.ASCII6: (6, 32), Kind.ASCII7: (7, 0)}
+
+
 class Scheme(Enum):
     """Iteration order is strongest to weakest error correction."""
 
@@ -55,14 +59,14 @@ def _frame(identifier: Identifier, field: str) -> EncodingPlan:
     )
 
 
-def plan(
+def _select(
     identifier: str,
     *,
     case_sensitive: bool = False,
     keep_spaces: bool = False,
     keep_dashes: bool = False,
-) -> EncodingPlan:
-    """Normalize once and choose the strongest scheme that fits."""
+) -> Identifier:
+    """Return the stored value after normalization and type selection."""
     text = identifier.strip()
     if len(text) >= 2 and text[0] in ("'", '"') and text[-1] == text[0]:
         text = text[1:-1].strip()
@@ -72,11 +76,44 @@ def plan(
         if len(text) > 20 or int(text) >= 1 << 64:
             raise IdentifierError("integer identifier exceeds UInt64")
         value = int(text)
-        kind, width = (Kind.UInt36, 36) if value < 1 << 36 else (Kind.UInt64, 64)
-        return _frame(Identifier(kind, value), f"{value:0{width}b}")
-    raise IdentifierError(
-        "this release supports only unsigned integers without leading zeros"
+        return Identifier(Kind.UInt36 if value < 1 << 36 else Kind.UInt64, value)
+
+    if not case_sensitive:
+        text = text.upper()
+    trial = text
+    if not keep_spaces:
+        trial = trial.replace(" ", "_")
+    if not keep_dashes:
+        trial = trial.replace("-", "_")
+    if all("@" <= ch <= "_" for ch in trial):
+        return Identifier(Kind.ASCII5, trial)
+    if all(" " <= ch <= "_" for ch in text):
+        return Identifier(Kind.ASCII6, text)
+    return Identifier(Kind.ASCII7, text)
+
+
+def plan(
+    identifier: str,
+    *,
+    case_sensitive: bool = False,
+    keep_spaces: bool = False,
+    keep_dashes: bool = False,
+) -> EncodingPlan:
+    """Normalize once and choose the strongest scheme that fits."""
+    stored = _select(
+        identifier,
+        case_sensitive=case_sensitive,
+        keep_spaces=keep_spaces,
+        keep_dashes=keep_dashes,
     )
+    if isinstance(stored.value, int):
+        width = 36 if stored.kind is Kind.UInt36 else 64
+        return _frame(stored, f"{stored.value:0{width}b}")
+    width, offset = _TEXT[stored.kind]
+    field = "".join(f"{ord(ch) - offset:0{width}b}" for ch in stored.value)
+    if stored.kind is not Kind.ASCII6:
+        field += "1"
+    return _frame(stored, field)
 
 
 class PayloadError(ValueError):
@@ -96,4 +133,21 @@ def unpack(bits: str, scheme: Scheme) -> Identifier:
         if len(field) != (36 if kind is Kind.UInt36 else 64):
             raise PayloadError("incorrect integer width")
         return Identifier(kind, int(field, 2))
-    raise PayloadError("unsupported text tag")
+    width, offset = _TEXT[kind]
+    if kind is Kind.ASCII6:
+        end = len(field) - len(field) % width
+        if "1" in field[end:]:
+            raise PayloadError("nonzero partial group")
+        # Only whole trailing space groups can be discarded.
+        while end and field[end - width : end] == "000000":
+            end -= width
+        if not end:
+            raise PayloadError("empty ASCII6 value")
+    else:
+        end = field.rfind("1")
+        if end <= 0 or end % width:
+            raise PayloadError("missing or misaligned text terminator")
+    value = "".join(
+        chr(offset + int(field[i : i + width], 2)) for i in range(0, end, width)
+    )
+    return Identifier(kind, value)

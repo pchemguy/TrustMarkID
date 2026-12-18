@@ -24,13 +24,24 @@ def _parser() -> argparse.ArgumentParser:
         allow_abbrev=False,
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    check = commands.add_parser(
+        "check", help="classify a PNG watermark", allow_abbrev=False
+    )
+    check.add_argument("image", type=Path)
     read = commands.add_parser("read", help="read an ID from a PNG", allow_abbrev=False)
     read.add_argument("image", type=Path)
     embed = commands.add_parser(
-        "embed", allow_abbrev=False, help="embed an unsigned integer ID in a new PNG"
+        "embed", allow_abbrev=False, help="embed an ID in a new PNG"
     )
     embed.add_argument("image", type=Path)
     embed.add_argument("identifier")
+    embed.add_argument(
+        "--case-sensitive", action="store_true", help="preserve letter case"
+    )
+    embed.add_argument(
+        "--keep-spaces", action="store_true", help="preserve internal spaces"
+    )
+    embed.add_argument("--keep-dashes", action="store_true", help="preserve hyphens")
     embed.add_argument("-o", dest="output", type=Path)
     embed.add_argument(
         "--dry-run",
@@ -46,6 +57,14 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _printable(value: str | int) -> str:
+    """Keep a stored identifier on one unambiguous, printable ASCII line."""
+    return "".join(
+        ch.replace("\\", "\\\\") if " " <= ch <= "~" else f"\\x{ord(ch):02X}"
+        for ch in str(value)
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Print the command result and return its process exit status."""
     try:
@@ -57,19 +76,26 @@ def main(argv: Sequence[str] | None = None) -> int:
         return int(exit_request.code or 0)
 
     try:
-        if args.command == "read":
+        if args.command in ("check", "read"):
             result = ops.inspect(args.image)
             if isinstance(result, ops.Identifier):
+                print(
+                    "compatible"
+                    if args.command == "check"
+                    else _printable(result.value)
+                )
+                return 0
+            if args.command == "check":
                 print(result.value)
                 return 0
-            print(
-                "not-detected"
-                if result is ops.InspectionStatus.NOT_DETECTED
-                else "incompatible",
-                file=sys.stderr,
-            )
+            print(result.value, file=sys.stderr)
             return 1
-        planned = ops.plan(args.identifier)
+        planned = ops.plan(
+            args.identifier,
+            case_sensitive=args.case_sensitive,
+            keep_spaces=args.keep_spaces,
+            keep_dashes=args.keep_dashes,
+        )
         if not args.dry_run:
             ops.embed(args.image, args.output, planned, strength=args.strength)
             print("verified")

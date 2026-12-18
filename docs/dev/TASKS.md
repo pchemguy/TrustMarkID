@@ -77,41 +77,41 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 ## Phase 2 — Text identifiers and inspection
 
-- [ ] Phase 2 — Text identifiers and inspection
-    - [ ] Milestone 2.1 — Read and classify
-        - [ ] T-019 — Decode text frames with end bits
+- [x] Phase 2 — Text identifiers and inspection
+    - [x] Milestone 2.1 — Read and classify
+        - [x] T-019 — Decode text frames with end bits
 
             _Requires T-018._ Extend `codec.py` and independent fixtures for ASCII5 and ASCII7. Check [frame validation](spec/PAYLOAD.md#reading-a-frame) for trailing `@` and NUL, missing or misaligned end bits, empty values and nonminimal valid schemes. Return the stored characters unchanged.
-        - [ ] T-020 — Decode ASCII6 without losing the last character
+        - [x] T-020 — Decode ASCII6 without losing the last character
 
             _Requires T-018._ Extend `codec.py` for ASCII6. Keep internal spaces and the full final `001000` group in `ACME-(`. Check `007` at 40 and 61 bits, reject each nonzero partial padding bit and reject all-padding values. Verify that a valid text frame containing only digits remains text.
-        - [ ] T-021 — Classify marks and print stored text
+        - [x] T-021 — Classify marks and print stored text
 
-            _Requires T-019, T-020._ Wire `check` and text `read` through `operations.py` and `cli.py`. Test all [inspection outcomes](SPEC.md#inspection), flag precedence, unknown versions, invalid frames and processing errors. Compare a decoded NUL with a literal `\x00` sequence. Verify one-line output, status and case preservation. Apply the milestone review, including integer fixtures from phase 1. Commit `docs/dev/reports/phases/2/2.1.md` and the handoff.
-    - [ ] Milestone 2.2 — Preview a text ID
-        - [ ] T-022 — Select the stored text representation
+            _Requires T-019, T-020._ Wire `check` and text `read` through `operations.py` and `cli.py`. Test all [inspection outcomes](SPEC.md#inspection), flag precedence, unknown versions, invalid frames and processing errors. Compare a decoded NUL with a literal `\x00` sequence. Verify one-line output, status and case preservation. Apply the milestone review, including integer fixtures from phase 1. Commit [2.1.md](reports/phases/2/2.1.md) and the handoff.
+    - [x] Milestone 2.2 — Preview a text ID
+        - [x] T-022 — Select the stored text representation
 
             _Requires T-021._ Implement [text selection](spec/PAYLOAD.md#choosing-the-stored-identifier) in `codec.py`. Cover mixed case, leading zeros, signs, outer whitespace, quotes, empty and non-ASCII input. Check individual and combined preservation switches. Verify that `a-b 7` restores both separators when ASCII5 fails.
-        - [ ] T-023 — Frame text and select error correction
+        - [x] T-023 — Frame text and select error correction
 
             _Requires T-022._ Complete text `plan` in `codec.py`. Write tag and character fields most significant bit first. Check the single end bit for ASCII5 and ASCII7, zero padding alone for ASCII6, counts before padding and exact final lengths. Exercise all 12 [character limits](spec/PAYLOAD.md#framing) and the next lengths. Confirm selection of the strongest fitting scheme, rejection above 75 bits and agreement with independent bit patterns.
-        - [ ] T-024 — Preview every reference identifier
+        - [x] T-024 — Preview every reference identifier
 
-            _Requires T-022, T-023._ Expose `--case-sensitive`, `--keep-spaces` and `--keep-dashes` in `cli.py`. Compare the installed dry-run JSON or rejection with all 11 [reference cases](spec/PAYLOAD.md#acceptance-examples). Check `--` for an ID beginning with a hyphen. Require status 2 and a diagnostic reporting 76 required bits against 75 for `012345678901` before image or model access. Apply the milestone review to selection, framing and CLI previews. Commit `docs/dev/reports/phases/2/2.2.md` and the handoff.
-    - [ ] Milestone 2.3 — Embed the previewed text
-        - [ ] T-025 — Pass the previewed text plan to the PNG writer
+            _Requires T-022, T-023._ Expose `--case-sensitive`, `--keep-spaces` and `--keep-dashes` in `cli.py`. Compare the installed dry-run JSON or rejection with all 11 [reference cases](spec/PAYLOAD.md#acceptance-examples). Check `--` for an ID beginning with a hyphen. Require status 2 and a diagnostic reporting 76 required bits against 75 for `012345678901` before image or model access. Apply the milestone review to selection, framing and CLI previews. Commit [2.2.md](reports/phases/2/2.2.md) and the handoff.
+    - [x] Milestone 2.3 — Embed the previewed text
+        - [x] T-025 — Pass the previewed text plan to the PNG writer
 
             _Requires T-024._ Exercise the shared plan in `cli.py` and `operations.py` for all text kinds. Confirm `acme-co` yields `ACME_CO` in 40 bits and `--keep-dashes --strength 0.8` passes `ACME-CO` in 61 bits with 46 required. Reject a saved ASCII6 `7` when UInt36 `7` was requested. Confirm invalid text cannot create a file.
-        - [ ] T-026 — Read text marks back with model P
+        - [x] T-026 — Read text marks back with model P
 
             _Requires T-025._ Use `test_live.py` to compare live PNG recoveries with previews for `007`, `A@`, mixed case and hyphenated IDs. Include the 75-bit ASCII5 case. Cover all four schemes across numeric and text inputs, check each result with a fresh command and record the effect of the preservation switches.
-        - [ ] T-027 — Package the complete identifier set
+        - [x] T-027 — Package the complete identifier set
 
-            _Requires T-025, T-026._ Prepare the `v0.2.0` release candidate. Exercise the installed `check`, `read`, preview and embed commands, update worked examples and reopen the earlier integer samples. Apply the milestone review to text writes, scheme selection and reported results. Commit `docs/dev/reports/phases/2/2.3.md` and the handoff.
-    - [ ] Milestone 2.4 — Phase review
-        - [ ] T-028 — Review, test and report phase 2
+            _Requires T-025, T-026._ Prepare the `v0.2.0` release candidate. Exercise the installed `check`, `read`, preview and embed commands, update worked examples and reopen the earlier integer samples. Apply the milestone review to text writes, scheme selection and reported results. Commit [2.3.md](reports/phases/2/2.3.md) and the handoff.
+    - [x] Milestone 2.4 — Phase review
+        - [x] T-028 — Review, test and report phase 2
 
-            _Requires T-021, T-024, T-027._ Run the phase review after 2.1–2.3 close. Reconcile the five kinds, four schemes, exact streams and statuses for supported commands, and independent frame and live evidence. Record backward reads and any misleading preview or normalization results for `v0.2.0`. Commit `docs/dev/reports/phases/2/PHASE-REPORT.md`.
+            _Requires T-021, T-024, T-027._ Run the phase review after 2.1–2.3 close. Reconcile the five kinds, four schemes, exact streams and statuses for supported commands, and independent frame and live evidence. Record backward reads and any misleading preview or normalization results for `v0.2.0`. Commit [PHASE-REPORT.md](reports/phases/2/PHASE-REPORT.md).
 
 ## Phase 3 — JPEG input and output
 

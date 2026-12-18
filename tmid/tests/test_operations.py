@@ -118,3 +118,14 @@ def test_same_path(model: MagicMock, source: Path) -> None:
     with pytest.raises(ops.ImageError, match="not created"):
         ops.embed(source, source, ops.plan("42"))
     assert source.read_bytes() == before and not model.decode.called
+
+
+def test_reject_numeric_text_for_integer(model: MagicMock, source: Path) -> None:
+    dest = source.with_name("wrong.png")
+    model.encode.side_effect = lambda im, *args, **kwargs: im.copy()
+    model.decode.return_value = Detection(
+        True, "0110" + "010111" + "0" * 30, Scheme.BCH_SUPER
+    )
+    with pytest.raises(ops.VerificationError, match="type or value mismatch"):
+        ops.embed(source, dest, ops.plan("7"))
+    assert dest.exists() and model.decode.call_count == 1

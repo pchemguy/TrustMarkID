@@ -1,12 +1,16 @@
-from pathlib import Path
-
 """Command results and diagnostics."""
 
 import json
+from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
+from PIL import Image
 
+from tmid import operations as ops
 from tmid.cli import main
+from tmid.codec import Scheme
+from tmid.model_p import Detection
 
 
 @pytest.mark.parametrize(
@@ -166,4 +170,119 @@ def test_copy_retained(
     assert main(args) == 3
     out, err = capsys.readouterr()
     assert not out and str(dest) in err and "created" in err and "decode failure" in err
+    assert dest.is_file()
+
+
+@pytest.mark.parametrize(
+    "detected,hex_bits,known,status,read",
+    [
+        (False, "100000002A", True, "not-detected", None),
+        (True, "100000002A", False, "incompatible", None),
+        (True, "0000000000", True, "incompatible", None),
+        (True, "5000000000", True, "incompatible", None),
+        (True, "100000002A", True, "compatible", "42"),
+        (True, "64105C0000", True, "compatible", "007"),
+        (True, "7820200000", True, "compatible", r"A\x00"),
+    ],
+)
+def test_inspect_commands(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    detected: bool,
+    hex_bits: str,
+    known: bool,
+    status: str,
+    read: str | None,
+) -> None:
+    source = tmp_path / "in.png"
+    with Image.new("RGB", (16, 16)) as im:
+        im.save(source)
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    decode = factory.return_value.decode
+    decode.return_value = Detection(
+        detected, f"{int(hex_bits, 16):040b}", Scheme.BCH_SUPER if known else None
+    )
+    assert main(["check", str(source)]) == 0
+    assert capsys.readouterr() == (status + "\n", "")
+    assert main(["read", str(source)]) == (1 if read is None else 0)
+    assert capsys.readouterr() == (
+        ("", status + "\n") if read is None else (read + "\n", "")
+    )
+    assert decode.call_count == 2
+    decode.side_effect = ops.ModelError("weights missing")
+    assert main(["check", str(source)]) == 3
+    out, err = capsys.readouterr()
+    assert not out and "weights missing" in err
+
+
+@pytest.mark.parametrize(
+    "value,printed",
+    [(r"A\x00", r"A\\x00"), ("a\n\x1f\x7f ", r"a\x0A\x1F\x7F ")],
+)
+def test_printable_read(
+    value: str,
+    printed: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from tmid.codec import Kind
+
+    monkeypatch.setattr(ops, "inspect", lambda path: ops.Identifier(Kind.ASCII7, value))
+    assert main(["read", "sample.png"]) == 0
+    assert capsys.readouterr() == (printed + "\n", "")
+
+
+@pytest.mark.parametrize(
+    "flags,stored,kind,required,capacity,strength",
+    [
+        ([], "ACME_CO", "ASCII5", 40, 40, 1.5),
+        (["--keep-dashes", "--strength", "0.8"], "ACME-CO", "ASCII6", 46, 61, 0.8),
+        (["--case-sensitive"], "acme-co", "ASCII7", 54, 61, 1.5),
+    ],
+)
+def test_embed_uses_preview(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    flags: list[str],
+    stored: str,
+    kind: str,
+    required: int,
+    capacity: int,
+    strength: float,
+) -> None:
+    src, dest = tmp_path / "input.png", tmp_path / "copy.png"
+    with Image.new("RGB", (16, 16)) as im:
+        im.save(src)
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    model = factory.return_value
+    model.encode.side_effect = lambda im, *a, **kw: im.copy()
+    args = ["embed", str(src), "acme-co", *flags]
+    assert main([*args, "--dry-run"]) == 0
+    preview, err = capsys.readouterr()
+    assert not err and not factory.called
+    assert json.loads(preview) == dict(
+        identifier=stored,
+        encoding=kind,
+        required_bits=required,
+        scheme=Scheme(capacity).name,
+    )
+    expected = ops.plan(
+        "acme-co",
+        case_sensitive="--case-sensitive" in flags,
+        keep_dashes="--keep-dashes" in flags,
+    )
+    model.decode.return_value = Detection(True, expected.bits, expected.scheme)
+    planner = MagicMock(wraps=ops.plan)
+    monkeypatch.setattr(ops, "plan", planner)
+    assert main([*args, "-o", str(dest)]) == 0
+    assert capsys.readouterr() == ("verified\n", "")
+    planner.assert_called_once()
+    factory.assert_called_once_with(scheme=Scheme(capacity))
+    model.encode.assert_called_once()
+    assert model.encode.call_args.args[1] == expected.bits
+    assert model.encode.call_args.kwargs == {"strength": strength}
     assert dest.is_file()

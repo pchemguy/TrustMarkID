@@ -91,3 +91,45 @@ def test_integer_copies(
     assert (out, err) == ("verified\n", "")
     assert source.read_bytes() == before
     assert invoke(installed, tmp_path, "read", str(dest)) == value + "\n"
+
+
+@pytest.mark.parametrize(
+    "raw,flags,stored,scheme",
+    [
+        ("007", [], "007", "BCH_SUPER"),
+        ("A@", [], "A@", "BCH_SUPER"),
+        ("acme-co", [], "ACME_CO", "BCH_SUPER"),
+        ("acme-co", ["--keep-dashes", "--strength", "0.8"], "ACME-CO", "BCH_5"),
+        ("Acme-Co", ["--case-sensitive"], "Acme-Co", "BCH_5"),
+        ("ABCDEFGHIJKLMN", [], "ABCDEFGHIJKLMN", "BCH_3"),
+        ("ABCDEFGHIJKL", [], "ABCDEFGHIJKL", "BCH_4"),
+    ],
+)
+def test_text_copies(
+    installed: tuple[Path, dict[str, str]],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    raw: str,
+    flags: list[str],
+    stored: str,
+    scheme: str,
+) -> None:
+    import json
+
+    from tmid.cli import main
+
+    source, dest = tmp_path / "input.png", tmp_path / "marked.png"
+    with cover() as original:
+        original.save(source)
+    before = source.read_bytes()
+    args = ["embed", str(source), raw, *flags]
+    assert main([*args, "--dry-run"]) == 0
+    out, err = capsys.readouterr()
+    preview = json.loads(out)
+    assert not err and (preview["identifier"], preview["scheme"]) == (stored, scheme)
+    assert main([*args, "-o", str(dest)]) == 0
+    assert capsys.readouterr() == ("verified\n", "")
+    assert source.read_bytes() == before
+    assert (
+        invoke(installed, tmp_path, "read", str(dest)) == preview["identifier"] + "\n"
+    )

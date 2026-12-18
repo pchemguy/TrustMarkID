@@ -1,33 +1,60 @@
 # TrustMarkID
 
-TrustMarkID uses [Adobe TrustMark](https://github.com/adobe/trustmark) to associate short IDs with images. Use an unsigned integer from `0` through `18446744073709551615`.
+Use `tmid` to mark an image with a short identifier, check for a watermark or read the stored ID. TrustMarkID wraps [Adobe TrustMark](https://github.com/adobe/trustmark) model P. It uses binary payloads and selects the strongest supported error correction that fits.
 
-Install with Python 3.11 or newer from the repository root.
+## Installation
+
+From the repository root, use Python 3.11 or newer.
 
 ```console
 python -m pip install .
-tmid embed --dry-run missing.png 68719476736
+tmid --help
+```
+
+Installation brings in Pillow, TrustMark and its PyTorch dependencies. The first image operation may download Adobe weights. Previewing an ID requires neither weights nor a real image.
+
+## Previewing the stored ID
+
+```console
+tmid embed --dry-run missing.png acme-co
 ```
 
 ```json
-{"identifier":"68719476736","encoding":"UInt64","required_bits":68,"scheme":"BCH_4"}
+{"identifier":"ACME_CO","encoding":"ASCII5","required_bits":40,"scheme":"BCH_SUPER"}
 ```
 
-A dry run requires an image argument but ignores both paths and loads no weights. The ID is a string in JSON to preserve all 64 bits. Leading zeros such as `007` denote text, which this preview does not yet accept.
+The preview ignores both paths. Its `identifier` is always a string. A plain decimal integer from `0` through `18446744073709551615` uses 36 or 64 value bits. Leading zeros make `007` a text ID. Use `--` before the positional arguments for an ID beginning with a hyphen.
+
+The command trims outer whitespace, removes one matching pair of quotes and trims again. Text defaults to uppercase. Internal spaces and hyphens become underscores when that lets the whole string fit the ASCII5 alphabet. Otherwise both separators survive. Different inputs can produce the same stored value. Preview it before marking a copy.
+
+| ID | Options | Stored value | Required bits | Scheme |
+| --- | --- | --- | ---: | --- |
+| `acme-co` | Default | `ACME_CO` | 40 | BCH_SUPER |
+| `acme-co` | `--keep-dashes` | `ACME-CO` | 46 | BCH_5 |
+| `acme co` | `--keep-spaces` | `ACME CO` | 46 | BCH_5 |
+| `Acme-Co` | `--case-sensitive` | `Acme-Co` | 54 | BCH_5 |
+| `a-b 7` | Default | `A-B 7` | 34 | BCH_SUPER |
+
+You can combine the three switches. The [payload format](docs/dev/spec/PAYLOAD.md) allows up to 14 ASCII5, 11 ASCII6 or 10 ASCII7 characters. Oversized values fail before image access.
 
 ## Marking a copy
 
 ```console
-tmid embed source.png 42 -o marked.png
+tmid embed source.png acme-co -o marked.png
+tmid check marked.png
 tmid read marked.png
+tmid embed --keep-dashes --strength 0.8 source.png acme-co -o dashed.png
+tmid read dashed.png
 ```
 
-The writer accepts a single opaque PNG and creates a new RGB PNG. It applies EXIF orientation and discards source metadata. Existing paths are never overwritten. Strength defaults to `1.5`. Use `--strength` with a finite positive number to override it. Model P applies its own scaling.
+The first three commands print `verified`, `compatible` and `ACME_CO`. The last two print `verified` and `ACME-CO` on successful recovery. Strength defaults to `1.5`. The command passes a finite positive `--strength` unchanged to model P, which applies its own scaling.
 
-The command prints `verified` only after reopening the copy and matching its type and value. A mismatch exits 1. Files created before a failure remain on disk. Check the diagnostic for incomplete writes and retry with a new path.
+Use an opaque, single-frame PNG. The writer applies EXIF orientation and creates a new RGB PNG without source metadata. Existing paths are never overwritten. Verification reopens the saved copy and compares both type and value. A mismatch exits 1. Files created before a failure remain on disk. Check the diagnostic for incomplete writes and retry with a new path.
 
-## Reading a PNG
+## Interpreting the result
 
-Run `tmid read marked.png` on a single opaque PNG. The command prints the unsigned integer and exits 0 on success. A missing or unsupported mark gives `not-detected` or `incompatible` on standard error and exits 1. Usage errors exit 2. Failed image or model operations exit 3. Adobe may download model P weights on first use. A successful read establishes format compatibility only. It cannot identify the author or authenticate the image.
+`tmid check` exits 0 after inspection and prints `compatible`, `incompatible` or `not-detected`. A compatible mark has a valid TrustMarkID payload. It cannot identify the author or authenticate an image. A negative result means model P did not detect a mark in this copy.
+
+`tmid read` prints the stored ID and exits 0. It escapes a backslash as `\\` and each control character as `\xHH`. A missing or unsupported mark gives `not-detected` or `incompatible` on standard error and exits 1. Usage errors exit 2. Image or model failures exit 3.
 
 See the [project brief](docs/dev/PROJECT.md) for the intended scope. Development uses [SDD Manager](SDD-MANAGER.md). See the [AI-assisted development disclosure](AI_DISCLOSURE.md).
