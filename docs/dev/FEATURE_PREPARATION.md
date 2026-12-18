@@ -21,3 +21,9 @@ Verified the main release, published tree and branch ownership, the clean checko
 Accepted under the maintainer's autonomous direction. The protected copy must agree exactly with the detected scheme. Four codes identify three text alphabets and one unsigned family. The scheme supplies the integer width. The four-bit count includes both pairs.
 
 Reviewed [FEATURE.md](FEATURE.md) `086177330052c31ead144290f60ce511dae076b4`.
+
+### FDOCS-003 · [#84](https://github.com/pchemguy/TrustMarkID/issues/84)
+
+The codec owns selector comparison and field interpretation. The adapter reports the independently detected scheme. Each command uses shared classification. The delegated review confirms that a detected mismatch withholds the ID and preserves available BCH measurements.
+
+Reviewed [FEATURE_ARCHITECTURE.md](FEATURE_ARCHITECTURE.md) `2b9f1795a8b851c31bd425dad5dbd5b5c65dd8f9`, [ARCHITECTURE.md](ARCHITECTURE.md) `c8cfa8ad059590bf834063df33aa4d6cbb41c690`.
