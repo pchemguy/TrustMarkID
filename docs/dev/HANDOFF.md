@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Protected scheme selector
+## Selector package review
 
-Preparation tracking is verified. The brief, design, specification, plan, task review and package checks control implementation eligibility.
+The [package](FEATURE-QC-REPORT.md) meets the brief. Verify its preparation merge, the preparation milestone and the phase 7 label, milestone and issue associations before any implementation task.
 
 ## Scope and control
 
