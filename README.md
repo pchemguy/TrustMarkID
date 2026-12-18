@@ -39,7 +39,7 @@ You can combine the three switches. The [payload format](docs/dev/spec/PAYLOAD.m
 
 ### TrustMarkID data type tags
 
-The first four bits of the [ECC-protected payload](docs/dev/spec/PAYLOAD.md#framing) identify the stored data type. Character ranges are inclusive. When an end bit is required, TrustMarkID writes a single `1` after the last character and before any zero padding.
+The first four bits of the [ECC-protected payload](docs/dev/spec/PAYLOAD.md#framing) identify the stored data type. Character ranges are inclusive.
 
 | Four-bit tag | Data type | Stored value or character range | End bit required? |
 | --- | --- | --- | --- |
@@ -48,6 +48,20 @@ The first four bits of the [ECC-protected payload](docs/dev/spec/PAYLOAD.md#fram
 | `0101` | `ASCII5` | `0x40`–`0x5F` (`@` through `_`) | Yes |
 | `0110` | `ASCII6` | `0x20`–`0x5F` (space through `_`) | No |
 | `0111` | `ASCII7` | `0x00`–`0x7F` (NUL through DEL) | Yes |
+
+### How the decoder distinguishes text from padding
+
+TrustMarkID pads the payload on the right with zeros. The examples below omit the four-bit type tag and use spaces to separate bit groups.
+
+**ASCII5 and ASCII7.** In ASCII5, `00000` encodes `@`. In ASCII7, `0000000` encodes NUL. Both are valid final characters. Without an end bit, `A` and `A@` would have identical zero-padded ASCII5 payloads.
+
+The encoder appends a single `1` after the last character. For example, `A@` becomes `00001 00000 1` before padding. The decoder treats the rightmost `1` after the tag as the end bit and discards it along with any following zeros. The bits between the tag and the end bit must form one or more complete characters. This preserves the five zeros for `@`.
+
+**ASCII6.** The group `000000` encodes a space. TrustMarkID trims outer whitespace before encoding, even with `--keep-spaces`, so a stored ID cannot end in a space. This makes an end bit unnecessary.
+
+The decoder reads six-bit groups starting immediately after the tag. If a partial group remains, the decoder checks that it contains only zeros and discards it. It then removes whole `000000` groups from the end. At least one character must remain.
+
+For example, `A 0` encodes as `100001 000000 010000` before padding. The decoder preserves the internal space and the four trailing zeros in the digit `0`.
 
 ## Marking a copy
 
