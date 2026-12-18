@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Phase 5 — Read statistics
+## Milestone 5.1 — Decoder measurements
 
-[Preparation review](FEATURE-QC-REPORT.md) passed and milestone 16 closed after publication. All six tasks T-044–T-049 are authorized. Verify the phase label, milestones and native issue assignments before implementing T-044.
+A single inference supplied all six measurements. Adobe corrected both injected errors in each of the four schemes. [Review](features/001_53f6fd0-read-stats/5.1.md). Continue with T-046 only after the milestone closes.
 
 ## Campaign and continuation
 

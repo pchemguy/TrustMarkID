@@ -5,13 +5,13 @@ The [delivery plan](FEATURE-PLAN.md) defines exits. Apply the [review and releas
 ## Phase 5 — Read statistics
 
 - [ ] Phase 5 — Read statistics
-    - [ ] Milestone 5.1 — Decoder measurements
+    - [x] Milestone 5.1 — Decoder measurements
         - [x] T-044 — Compute signal and correction statistics
 
             _Requires T-043._ Implement the immutable measurements in `model_p.py`. Use `test_model_p.py` to verify the [six fields](FEATURE-SPEC.md#statistics-fields) against independent vectors. Cover signed inputs, the final two scheme bits, interpolated percentile, zero and full correction use and malformed data.
-        - [ ] T-045 — Observe one real model P decode
+        - [x] T-045 — Observe one real model P decode
 
-            _Requires T-044._ Capture the raw scores and selected BCH result in `ModelP.decode_with_stats`. Verify all four scheme limits with controlled data and parity errors, negative and unknown results, missing internals and cleanup. Exercise the real decoder with `test_live.py`. Review the adapter and ordinary path and commit `docs/dev/features/001_53f6fd0-read-stats/5.1.md` and the handoff.
+            _Requires T-044._ Capture the raw scores and selected BCH result in `ModelP.decode_with_stats`. Verify all four scheme limits with controlled data and parity errors, negative and unknown results, missing internals and cleanup. Exercise the real decoder with `test_live.py`. Review the adapter and ordinary path and commit [5.1.md](features/001_53f6fd0-read-stats/5.1.md) and the handoff.
     - [ ] Milestone 5.2 — Installed command results
         - [ ] T-046 — Share classification between plain and measured reads
 

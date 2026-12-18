@@ -1,5 +1,7 @@
 """The package's only interface to Adobe TrustMark."""
 
+from __future__ import annotations
+
 import os
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
@@ -7,10 +9,14 @@ from dataclasses import dataclass
 from importlib import import_module
 from math import isfinite
 from statistics import fmean, quantiles
+from typing import TYPE_CHECKING
 
 from PIL import Image
 
 from .codec import Scheme
+
+if TYPE_CHECKING:
+    from torch import Tensor
 
 
 class ModelError(Exception):
@@ -73,6 +79,14 @@ def _model_call(operation: str) -> Iterator[None]:
         raise ModelError(f"model P {operation} failed: {e}") from e
 
 
+_CORRECTION_LIMIT = {
+    Scheme.BCH_SUPER: 8,
+    Scheme.BCH_5: 5,
+    Scheme.BCH_4: 4,
+    Scheme.BCH_3: 3,
+}
+
+
 class ModelP:
     """An instance belongs to one image command, including its verification."""
 
@@ -115,6 +129,44 @@ class ModelP:
             ):
                 raise ValueError("invalid decode response types")
             return Detection(flag, bits, self._versions.get(version))
+
+    def decode_with_stats(self, image: Image.Image) -> tuple[Detection, ReadStats]:
+        """Observe the same 100 decisions that Adobe thresholds for this decode."""
+        captures: list[list[float]] = []
+
+        def capture(module: object, inputs: object, output: Tensor) -> None:
+            if tuple(output.shape) != (1, 100):
+                raise ValueError("expected decoder scores of shape (1, 100)")
+            captures.append(output.detach().cpu().tolist()[0])
+
+        with _model_call("read statistics"):
+            handle = self._model.decoder.decoder.register_forward_hook(capture)
+            try:
+                result = self.decode(image)
+            finally:
+                handle.remove()
+            if len(captures) != 1:
+                raise ValueError("expected one decoder output")
+            scores = captures[0]
+            corrections = None
+            if result.detected and result.scheme is not None:
+                corrections = self._corrections(scores, result.scheme)
+            return result, _summarize(scores, corrections)
+
+    def _corrections(self, scores: list[float], scheme: Scheme) -> tuple[int, int]:
+        # Ask Adobe which decoder handled this packet. Its decoder keys need
+        # not match the version bits (notably for BCH_SUPER).
+        packet = [int(x > 0) for x in scores]
+        limit, _, _, decoder, version = self._model.ecc.raw_payload_split(packet)
+        if (
+            self._versions.get(version) is not scheme
+            or limit != _CORRECTION_LIMIT[scheme]
+        ):
+            raise ValueError("inconsistent BCH scheme or correction capacity")
+        locations = decoder.ECCstate.errloc
+        if len(set(locations)) != len(locations):
+            raise ValueError("duplicate BCH error locations")
+        return len(locations), _CORRECTION_LIMIT[scheme]
 
     def encode(self, image: Image.Image, bits: str, *, strength: float) -> Image.Image:
         """Validate exact protected length before Adobe can truncate or pad."""

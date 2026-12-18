@@ -267,3 +267,49 @@ def test_saved_removal(
         "independent check",
         status.strip(),
     )
+
+
+def test_stats_packets() -> None:
+    """Inject known decisions before Adobe's real correction step."""
+    from contextlib import closing
+
+    import torch
+    from trustmark.datalayer import DataLayer
+
+    from tmid.codec import Scheme
+    from tmid.images import load
+    from tmid.model_p import ModelP
+
+    model = ModelP()
+    head = model._model.decoder.decoder
+    source = Path(__file__).parent / "fixtures" / "007.png"
+    with closing(load(source)) as im:
+        # A real PNG with a known codeword exercises capture without substitution.
+        got, stats = model.decode_with_stats(im)
+        assert (
+            got == model.decode(im) and got.detected and stats.correction_capacity == 8
+        )
+        for version, (scheme, limit) in enumerate(
+            zip(Scheme, (8, 5, 4, 3), strict=True)
+        ):
+            bits = "10" * (scheme.capacity // 2) + "1" * (scheme.capacity % 2)
+            original = DataLayer(100, False, version).encode_binary([bits])[0]
+            packet = original.copy()
+            packet[[1, scheme.capacity + 1]] = 1 - packet[[1, scheme.capacity + 1]]
+            logits = torch.tensor(
+                [float((2 * bit - 1) * (i + 1)) for i, bit in enumerate(packet)]
+            ).unsqueeze(0)
+            with head.register_forward_hook(lambda m, x, y, values=logits: values):
+                result, stats = model.decode_with_stats(im)
+            assert result.detected and result.bits == bits and result.scheme is scheme
+            assert (
+                stats.corrected_bits,
+                stats.correction_capacity,
+                stats.ecc_utilization,
+            ) == (2, limit, 2 / limit)
+            assert (
+                stats.mean_abs_logit == 50.5
+                and stats.p10_abs_logit == pytest.approx(10.9)
+            )
+            assert stats.schema_min_abs_logit == 99
+        assert model.decode(im) == got
