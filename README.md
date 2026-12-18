@@ -49,7 +49,19 @@ tmid read dashed.png
 
 The first three commands print `verified`, `compatible` and `ACME_CO`. The last two print `verified` and `ACME-CO` on successful recovery. Strength defaults to `1.5`. The command passes a finite positive `--strength` unchanged to model P, which applies its own scaling.
 
-Use an opaque, single-frame PNG. The writer applies EXIF orientation and creates a new RGB PNG without source metadata. Existing paths are never overwritten. Verification reopens the saved copy and compares both type and value. A mismatch exits 1. Files created before a failure remain on disk. Check the diagnostic for incomplete writes and retry with a new path.
+## Image files
+
+Supply an opaque, single-frame PNG or JPEG. The reader identifies the image by content. The writer applies EXIF orientation and creates an RGB copy at the oriented dimensions, omitting source metadata. Choose the format by the output suffix. `.png`, `.jpg` and `.jpeg` are accepted in any letter case.
+
+```console
+tmid embed photo.jpg 007 -o recipient.png
+tmid embed source.png 007 -o recipient.jpg
+tmid read recipient.jpg
+```
+
+PNG preserves the marked pixels. JPEG uses quality 95 and full chroma resolution (4:4:4). JPEG compression can change or destroy a mark, including during a later export. The command reopens the saved file and compares both type and value. A mismatch exits 1.
+
+Existing paths are never overwritten. Files created before a failure remain on disk. Check the diagnostic for incomplete writes and retry with a new path.
 
 ## Interpreting the result
 

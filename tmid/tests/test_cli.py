@@ -185,7 +185,9 @@ def test_copy_retained(
         (True, "7820200000", True, "compatible", r"A\x00"),
     ],
 )
+@pytest.mark.parametrize("suffix", [".png", ".jpeg"])
 def test_inspect_commands(
+    suffix: str,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
@@ -195,7 +197,7 @@ def test_inspect_commands(
     status: str,
     read: str | None,
 ) -> None:
-    source = tmp_path / "in.png"
+    source = tmp_path / ("in" + suffix)
     with Image.new("RGB", (16, 16)) as im:
         im.save(source)
     factory = MagicMock()
@@ -286,3 +288,60 @@ def test_embed_uses_preview(
     assert model.encode.call_args.args[1] == expected.bits
     assert model.encode.call_args.kwargs == {"strength": strength}
     assert dest.is_file()
+
+
+@pytest.mark.parametrize(
+    "case,code,cause",
+    [
+        ("absent", 1, "no detection"),
+        ("reserved", 1, "incompatible"),
+        ("altered", 1, "mismatch"),
+        ("inference", 3, "inference"),
+        ("reopen", 3, "cannot reopen"),
+    ],
+)
+def test_jpeg_failure(
+    case: str,
+    code: int,
+    cause: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    src, dest = tmp_path / "original.png", tmp_path / "copy.Jpg"
+    with Image.new("RGB", (24, 24), "blue") as im:
+        im.save(src)
+    original = ops.load
+
+    def load(path: Path) -> Image.Image:
+        if path == dest and case == "reopen":
+            raise ops.ImageError("cannot reopen")
+        return original(path)
+
+    monkeypatch.setattr(ops, "load", load)
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    model = factory.return_value
+    encoded = Image.new("RGB", (24, 24), "red")
+    model.encode.return_value = encoded
+
+    def inspect(im: Image.Image) -> Detection:
+        if im is encoded:
+            return Detection(True, ops.plan("7").bits, Scheme.BCH_SUPER)
+        if case == "inference":
+            raise ops.ModelError("inference failure")
+        return Detection(
+            case != "absent",
+            "0" * 40 if case == "reserved" else ops.plan("8").bits,
+            Scheme.BCH_SUPER,
+        )
+
+    model.decode.side_effect = inspect
+    assert main(["embed", str(src), "7", "-o", str(dest)]) == code
+    out, err = capsys.readouterr()
+    assert not out and str(dest) in err and "created" in err and cause in err
+    model.encode.assert_called_once()
+    assert model.decode.call_count == (0 if case == "reopen" else 1)
+    with Image.open(dest) as copy:
+        assert copy.format == "JPEG"
+        copy.load()

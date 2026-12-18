@@ -133,3 +133,75 @@ def test_text_copies(
     assert (
         invoke(installed, tmp_path, "read", str(dest)) == preview["identifier"] + "\n"
     )
+
+
+def test_jpeg_inspection(
+    installed: tuple[Path, dict[str, str]],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from tmid.cli import main
+
+    fixtures = Path(__file__).parent / "fixtures"
+    marked, plain = tmp_path / "marked.jpg", tmp_path / "unmarked.jpg"
+    with Image.open(fixtures / "adobe42.png") as sample:
+        sample.save(marked, quality=95, subsampling=0)
+    with cover() as chart:
+        chart.save(plain, quality=95, subsampling=0)
+    for path, status, read in [
+        (marked, "compatible", "42"),
+        (plain, "not-detected", None),
+        (fixtures / "007.png", "compatible", "007"),
+        (fixtures / "68719476736.png", "compatible", "68719476736"),
+    ]:
+        before = path.read_bytes()
+        assert main(["check", str(path)]) == 0
+        assert capsys.readouterr() == (status + "\n", "")
+        if read is None:
+            assert main(["read", str(path)]) == 1
+            assert capsys.readouterr() == ("", "not-detected\n")
+        else:
+            assert invoke(installed, tmp_path, "read", str(path)) == read + "\n"
+        assert path.read_bytes() == before
+
+
+def test_oriented_copy(installed: tuple[Path, dict[str, str]], tmp_path: Path) -> None:
+    source, dest = tmp_path / "rotated.jpg", tmp_path / "upright.png"
+    exif = Image.Exif()
+    exif[274] = 6
+    exif[270] = "source metadata"
+    with cover() as image, image.resize((600, 400)) as wide:
+        wide.save(source, quality=95, exif=exif)
+    before = source.read_bytes()
+    assert (
+        invoke(installed, tmp_path, "embed", source.name, "A@", "-o", dest.name)
+        == "verified\n"
+    )
+    assert source.read_bytes() == before
+    with Image.open(dest) as copy:
+        assert copy.mode == "RGB" and copy.format == "PNG"
+        assert copy.size == (400, 600) and not copy.getexif()
+        # The blue top edge of the original becomes the right edge after rotation.
+        assert copy.getpixel((380, 20))[2] > 190
+        assert copy.getpixel((20, 20))[2] < 65
+    assert invoke(installed, tmp_path, "read", dest.name) == "A@\n"
+
+
+@pytest.mark.parametrize("suffix,copy", [(".png", "copy.JPEG"), (".jpg", "copy.JpG")])
+def test_jpeg_writes(
+    installed: tuple[Path, dict[str, str]], tmp_path: Path, suffix: str, copy: str
+) -> None:
+    source = tmp_path / ("input" + suffix)
+    with cover() as im:
+        im.save(source)
+    before = source.read_bytes()
+    assert (
+        invoke(installed, tmp_path, "embed", source.name, "007", "-o", copy)
+        == "verified\n"
+    )
+    assert source.read_bytes() == before
+    with Image.open(tmp_path / copy) as saved:
+        assert saved.format == "JPEG" and saved.mode == "RGB"
+        assert saved.size == (512, 512) and not saved.getexif()
+    assert invoke(installed, tmp_path, "check", copy) == "compatible\n"
+    assert invoke(installed, tmp_path, "read", copy) == "007\n"
