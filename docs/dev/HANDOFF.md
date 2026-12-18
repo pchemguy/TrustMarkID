@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Establish feature preparation context
+## Prepare and accept FEATURE-TASKS
 
-Next step is FDOCS-002 after verified publication and issue closure.
+Next step is FDOCS-009 after verified publication and issue closure.
 
 ## Campaign and continuation
 
