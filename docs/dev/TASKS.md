@@ -155,7 +155,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-038 — Remove into a new file and inspect the saved bytes
 
             _Requires T-037._ Connect `operations.py` to the common writer and `inspect_image`. Exercise removal without a readable source ID. Verify that the same instance inspects the reopened copy, including when no mark survives or a readable or incompatible mark remains. Check readback errors, source aliases, collisions, partial output and cleanup.
-        - [ ] T-039 — Report removal outcomes on the command line
+        - [x] T-039 — Report removal outcomes on the command line
 
             _Requires T-038._ Add `remove IMAGE -o OUTPUT` in `cli.py`. Reject embedding options and missing output. Verify `not-detected` with status 0 and `detected` with status 1 for either surviving mark. Require status 3 and no classification on processing failure. Check output retention and diagnostics.
         - [ ] T-040 — Compare saved removal outcomes with independent checks

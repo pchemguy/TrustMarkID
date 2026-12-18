@@ -345,3 +345,77 @@ def test_jpeg_failure(
     with Image.open(dest) as copy:
         assert copy.format == "JPEG"
         copy.load()
+
+
+@pytest.mark.parametrize(
+    "case,code,printed",
+    [
+        ("absent", 0, "not-detected\n"),
+        ("compatible", 1, "detected\n"),
+        ("incompatible", 1, "detected\n"),
+        ("error", 3, ""),
+        ("exists", 3, ""),
+    ],
+)
+def test_remove_command(
+    case: str,
+    code: int,
+    printed: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    src, dest = tmp_path / "input.png", tmp_path / "output.png"
+    with Image.new("RGB", (16, 16), "green") as im:
+        im.save(src)
+    before = src.read_bytes()
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    model = factory.return_value
+    model.remove.side_effect = lambda im: im.copy()
+    model.decode.return_value = Detection(
+        case != "absent",
+        "0" * 40 if case == "incompatible" else ops.plan("7").bits,
+        Scheme.BCH_SUPER,
+    )
+    if case == "error":
+        model.decode.side_effect = ops.ModelError("cannot decode")
+    if case == "exists":
+        dest.write_bytes(b"original")
+    assert main(["remove", "-o", str(dest), str(src)]) == code
+    out, err = capsys.readouterr()
+    assert out == printed and dest.exists() and src.read_bytes() == before
+    if case == "error":
+        assert "cannot decode" in err and str(dest) in err and "created" in err
+    elif case == "exists":
+        assert (
+            "not created" in err
+            and str(dest) in err
+            and dest.read_bytes() == b"original"
+        )
+    else:
+        assert not err
+
+
+def test_remove_parser(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["remove", "--help"]) == 0
+    out, err = capsys.readouterr()
+    assert "tmid remove" in out and "-o" in out and not err
+    for args in (
+        ["input"],
+        ["-o", "output"],
+        *[
+            ["input", "-o", "output", *flags]
+            for flags in (
+                ["--dry-run"],
+                ["--strength", "0.8"],
+                ["--case-sensitive"],
+                ["--keep-spaces"],
+                ["--keep-dashes"],
+                ["id"],
+            )
+        ],
+    ):
+        assert main(["remove", *args]) == 2
+        out, err = capsys.readouterr()
+        assert not out and err
