@@ -49,6 +49,22 @@ The first four bits of the [ECC-protected payload](docs/dev/spec/PAYLOAD.md#fram
 | `0110` | `ASCII6` | `0x20`–`0x5F` (space through `_`) | No |
 | `0111` | `ASCII7` | `0x00`–`0x7F` (NUL through DEL) | Yes |
 
+### Integer payload examples
+
+TrustMarkID writes the four-bit tag followed by the unsigned integer, most significant bit first. The value occupies every bit after the tag, including any leading zeros. Neither integer type needs an end bit or trailing padding. Spaces separate groups of four bits for readability.
+
+**UInt36.** The largest 36-bit integer is `68719476735` (2³⁶ − 1). All 36 value bits are set to `1`. With the tag, the complete `BCH_SUPER` payload is 40 bits.
+
+| Data type tag (4 bits) | Integer value (36 bits) |
+| --- | --- |
+| `0001` | `1111 1111 1111 1111 1111 1111 1111 1111 1111` |
+
+**UInt64.** The next integer, `68719476736` (2³⁶), needs 37 bits. TrustMarkID stores it in a 64-bit field with 27 leading zeros. With the tag, the complete `BCH_4` payload is 68 bits.
+
+| Data type tag (4 bits) | Integer value (64 bits) |
+| --- | --- |
+| `0010` | `0000 0000 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0000` |
+
 ### How the decoder distinguishes text from padding
 
 Each table shows a complete 40-bit `BCH_SUPER` payload. The first four bits identify the data type. TrustMarkID fills any unused bits on the right with zeros. Spaces separate bit groups for readability.
