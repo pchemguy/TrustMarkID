@@ -205,3 +205,27 @@ def test_jpeg_writes(
         assert saved.size == (512, 512) and not saved.getexif()
     assert invoke(installed, tmp_path, "check", copy) == "compatible\n"
     assert invoke(installed, tmp_path, "read", copy) == "007\n"
+
+
+def test_adobe_remover() -> None:
+    from contextlib import closing
+
+    from tmid import operations as ops
+    from tmid.codec import Identifier, Kind
+    from tmid.model_p import ModelP
+
+    model = ModelP(remover=True)
+    path = Path(__file__).parent / "fixtures" / "adobe42.png"
+    with closing(ops.load(path)) as original:
+        before = original.tobytes()
+        assert ops.inspect_image(original, model) == Identifier(Kind.UInt36, 42)
+        with closing(model.remove(original)) as result:
+            assert result is not original and result.size == original.size
+            assert result.mode == "RGB" and result.tobytes() != before
+            after = ops.inspect_image(result, model)
+            assert isinstance(after, (Identifier, ops.InspectionStatus))
+            print("Removal inspection", after)
+        assert original.tobytes() == before
+    for image in (original, result):
+        with pytest.raises(ValueError):
+            image.getpixel((0, 0))

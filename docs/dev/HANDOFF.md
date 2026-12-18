@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Phase 4 — Watermark removal
+## Milestone 4.1 — Exercise the remover
 
-The previous baseline is published on `main`. This checkpoint records the start of the phase. Confirm its tracking associations before executing the first unchecked task. Use [AGENTS.md](../../AGENTS.md) for repository guidance.
+The [review](reports/phases/4/4.1.md) passed with T-037. Continue with T-038 after milestone closure. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 

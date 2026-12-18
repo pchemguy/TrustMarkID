@@ -144,13 +144,13 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 ## Phase 4 — Watermark removal
 
 - [ ] Phase 4 — Watermark removal
-    - [ ] Milestone 4.1 — Exercise the remover
+    - [x] Milestone 4.1 — Exercise the remover
         - [x] T-036 — Load and call the remover only on request
 
             _Requires T-035._ Implement `ModelP.remove` and conditional remover loading in `model_p.py`. Verify `loadRemover=True` and the Adobe call to `remove_watermark` with its own strength default. Require a separate output image, preserve the borrowed input and check missing weights and inference failures. Confirm the other commands still work without remover weights.
-        - [ ] T-037 — Inspect real remover output with the same model
+        - [x] T-037 — Inspect real remover output with the same model
 
-            _Requires T-036._ Exercise `test_live.py` with a known marked image, the model P remover and the same instance's decoder. Compare detection before and after removal and verify cleanup. Apply the milestone review to conditional loading, real model behavior and existing encode and decode calls. Commit `docs/dev/reports/phases/4/4.1.md` and the handoff.
+            _Requires T-036._ Exercise `test_live.py` with a known marked image, the model P remover and the same instance's decoder. Compare detection before and after removal and verify cleanup. Apply the milestone review to conditional loading, real model behavior and existing encode and decode calls. Commit [4.1.md](reports/phases/4/4.1.md) and the handoff.
     - [ ] Milestone 4.2 — Remove from a saved copy
         - [ ] T-038 — Remove into a new file and inspect the saved bytes
 
