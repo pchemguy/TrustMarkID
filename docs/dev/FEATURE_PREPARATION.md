@@ -30,7 +30,8 @@ The [project](PROJECT.md), [architecture](ARCHITECTURE.md), [component design](D
 | FDOCS-006 | [FEATURE-PLAN](FEATURE-PLAN.md) `80de3dc9eff389e139411fc80e603d699909ce98`, [FEATURE-PLAN-REVIEW-REPORT](FEATURE-PLAN-REVIEW-REPORT.md) `8db8e2581abaab805c4757959774541b0f9139af`. Accepted the delegated strategy. A single release follows two delivery milestones and a separate cross-component review, preserving the earlier tasks. |
 | FDOCS-007 | [layout](layout.md) `e626331c5454354672a37ca3b9f3aeed6affee08`, [FEATURE-PLAN-REVIEW-REPORT](FEATURE-PLAN-REVIEW-REPORT.md) `498e027327393c33c2587a050415b385cab76775`. The established package and test allocation passes combined review. Reuse it and refresh names in the canonical layout at incorporation. |
 | FDOCS-008 | [FEATURE-TASKS](FEATURE-TASKS.md) `3f7d2d98440f6fa0fa30afbf990f1f387af7f7fa`, [FEATURE-TASKS-REVIEW-REPORT](FEATURE-TASKS-REVIEW-REPORT.md) `c8eeae43b8f5c949cfcd8520c48f8ee4dfda4817`. Six unique product tasks and two folded milestone reviews passed the delegated review. The requested full campaign includes the next package gate and execution. |
+| FDOCS-009 | [FEATURE-QC-REPORT](FEATURE-QC-REPORT.md) `dc2012029cdea72e4a01bffff46996bb4fc57a83`. Passed whole-package QC against the eight published stages and accepted baseline. Publish and verify the two-parent merge, then close the preparation milestone. |
 
 ## Pending transitions
 
-Next step is FDOCS-009 after verified publication and issue closure. Verify hosted state before proceeding. No unresolved scope decision.
+Package QC passed. Verify this commit and all nine issue closures, integrate the preparation branch into main and close the milestone after publication. Then activate phase 5. Verify hosted state before proceeding. No unresolved scope decision.

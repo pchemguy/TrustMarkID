@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Prepare and accept FEATURE-TASKS
+## Pass feature documentation package QC
 
-Next step is FDOCS-009 after verified publication and issue closure.
+Package QC passed. Verify this commit and all nine issue closures, integrate the preparation branch into main and close the milestone after publication. Then activate phase 5.
 
 ## Campaign and continuation
 
