@@ -9,11 +9,11 @@ class IdentifierError(ValueError):
 
 
 class Kind(Enum):
-    UInt36 = "0001"
-    UInt64 = "0010"
-    ASCII5 = "0101"
-    ASCII6 = "0110"
-    ASCII7 = "0111"
+    UInt36 = "001"
+    UInt64 = "010"
+    ASCII5 = "101"
+    ASCII6 = "110"
+    ASCII7 = "111"
 
 
 # Character width and the ASCII value represented by an all-zero group.
@@ -33,6 +33,20 @@ class Scheme(Enum):
         return self.value
 
 
+# The low two bits of Adobe's unprotected version field select the BCH scheme.
+_SELECTORS = {
+    Scheme.BCH_SUPER: 0b00,
+    Scheme.BCH_5: 0b01,
+    Scheme.BCH_4: 0b10,
+    Scheme.BCH_3: 0b11,
+}
+
+
+def _scheme_parity(scheme: Scheme) -> str:
+    selector = _SELECTORS[scheme]
+    return str((selector >> 1) ^ (selector & 1))
+
+
 @dataclass(frozen=True, slots=True)
 class Identifier:
     kind: Kind
@@ -48,14 +62,16 @@ class EncodingPlan:
 
 
 def _frame(identifier: Identifier, field: str) -> EncodingPlan:
-    bits = identifier.kind.value + field
+    # Count the parity bit before selection, then compute it for the chosen scheme.
+    required = 4 + len(field)
     for scheme in Scheme:
-        if len(bits) <= scheme.capacity:
+        if required <= scheme.capacity:
+            bits = _scheme_parity(scheme) + identifier.kind.value + field
             return EncodingPlan(
-                identifier, len(bits), scheme, bits.ljust(scheme.capacity, "0")
+                identifier, required, scheme, bits.ljust(scheme.capacity, "0")
             )
     raise IdentifierError(
-        f"identifier requires {len(bits)} bits, maximum {Scheme.BCH_3.capacity}"
+        f"identifier requires {required} bits, maximum {Scheme.BCH_3.capacity}"
     )
 
 
@@ -124,10 +140,12 @@ def unpack(bits: str, scheme: Scheme) -> Identifier:
     """Recover the declared type directly, without renormalizing the value."""
     if len(bits) != scheme.capacity or set(bits) - {"0", "1"}:
         raise PayloadError("invalid protected bit string")
+    if bits[0] != _scheme_parity(scheme):
+        raise PayloadError("ECC scheme parity mismatch")
     try:
-        kind = Kind(bits[:4])
+        kind = Kind(bits[1:4])
     except ValueError as e:
-        raise PayloadError("unassigned type tag") from e
+        raise PayloadError("unassigned type code") from e
     field = bits[4:]
     if kind in (Kind.UInt36, Kind.UInt64):
         if len(field) != (36 if kind is Kind.UInt36 else 64):

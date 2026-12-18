@@ -6,7 +6,7 @@ Apply the [delivery plan](FEATURE-PLAN.md) and [completion criteria](TASKS.md#co
 
 - [ ] Phase 6 — ECC scheme parity
     - [ ] Milestone 6.1 — Protected frames
-        - [ ] T-050 — Encode and validate the protected scheme parity bit
+        - [x] T-050 — Encode and validate the protected scheme parity bit
 
             _Requires T-049._ Implement the [protected prefix](FEATURE-SPEC.md#protected-prefix) in `codec.py`. Check the three-bit codes and selector map, count the prefix before choosing the scheme, and validate parity on read. Verify fixed integer and text vectors, widths, limits and padding in `test_codec.py` and `fixtures/integers.json`.
         - [ ] T-051 — Exercise independent scheme and parity vectors

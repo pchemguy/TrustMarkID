@@ -11,13 +11,13 @@ from tmid.codec import Identifier, IdentifierError, Kind, Scheme, plan
         ("0", Kind.UInt36, 0, Scheme.BCH_SUPER, "1000000000"),
         ("  ' 42 '  ", Kind.UInt36, 42, Scheme.BCH_SUPER, "100000002A"),
         ("68719476735", Kind.UInt36, 68719476735, Scheme.BCH_SUPER, "1FFFFFFFFF"),
-        ('"68719476736"', Kind.UInt64, 68719476736, Scheme.BCH_4, "20000001000000000"),
+        ('"68719476736"', Kind.UInt64, 68719476736, Scheme.BCH_4, "A0000001000000000"),
         (
             "18446744073709551615",
             Kind.UInt64,
             18446744073709551615,
             Scheme.BCH_4,
-            "2FFFFFFFFFFFFFFFF",
+            "AFFFFFFFFFFFFFFFF",
         ),
     ],
 )
@@ -60,7 +60,7 @@ def test_independent_integer_frames() -> None:
 @pytest.mark.parametrize(
     "bits,scheme",
     [
-        ("0001" + "0" * 57, Scheme.BCH_5),
+        ("1001" + "0" * 57, Scheme.BCH_5),
         ("0010" + "0" * 36, Scheme.BCH_SUPER),
         ("0001" + "0" * 35, Scheme.BCH_SUPER),
         ("0001" + "0" * 35 + "x", Scheme.BCH_SUPER),
@@ -77,6 +77,15 @@ def test_bad_frames(bits: str, scheme: Scheme) -> None:
         unpack(bits, scheme)
 
 
+# Expected high bits from the Adobe selectors 00, 01, 10 and 11.
+PARITY = {
+    Scheme.BCH_SUPER: "0",
+    Scheme.BCH_5: "1",
+    Scheme.BCH_4: "1",
+    Scheme.BCH_3: "0",
+}
+
+
 def fixed_frame(hx: str) -> str:
     return f"{int(hx, 16):040b}"
 
@@ -90,7 +99,7 @@ def test_terminated_frames(hx: str, kind: Kind, value: str) -> None:
 
     for scheme in Scheme:
         assert unpack(
-            fixed_frame(hx).ljust(scheme.capacity, "0"), scheme
+            (PARITY[scheme] + fixed_frame(hx)[1:]).ljust(scheme.capacity, "0"), scheme
         ) == Identifier(kind, value)
 
 
@@ -114,7 +123,7 @@ def test_read_keeps_stored_case() -> None:
     "bits,value",
     [
         (fixed_frame("64105C0000"), "007"),
-        (fixed_frame("64105C0000") + "0" * 21, "007"),
+        (fixed_frame("E4105C0000") + "0" * 21, "007"),
         (fixed_frame("6863B65348"), "ACME-("),
         ("0110" + "100001" + "000000" + "100010" + "0" * 18, "A B"),
         ("0110" + "010111" + "0" * 30, "7"),
@@ -131,8 +140,8 @@ def test_ascii6_bad_padding(scheme: Scheme) -> None:
     from tmid.codec import PayloadError, unpack
 
     with pytest.raises(PayloadError):
-        unpack("0110".ljust(scheme.capacity, "0"), scheme)
-    good = fixed_frame("64105C0000").ljust(scheme.capacity, "0")
+        unpack((PARITY[scheme] + "110").ljust(scheme.capacity, "0"), scheme)
+    good = (PARITY[scheme] + fixed_frame("64105C0000")[1:]).ljust(scheme.capacity, "0")
     for i in range((scheme.capacity - 4) % 6):
         with pytest.raises(PayloadError):
             unpack(good[: -(i + 1)] + "1" + "0" * i, scheme)
@@ -185,28 +194,29 @@ def test_fixed_writes(value: str, count: int, hx: str) -> None:
 
 @pytest.mark.parametrize("index", range(4))
 @pytest.mark.parametrize(
-    "char,tag,group,end,maxima",
+    "char,code,group,end,maxima",
     [
-        ("@", "0101", "00000", "1", (7, 11, 12, 14)),
-        ("!", "0110", "000001", "", (6, 9, 10, 11)),
-        ("~", "0111", "1111110", "1", (5, 8, 9, 10)),
+        ("@", "101", "00000", "1", (7, 11, 12, 14)),
+        ("!", "110", "000001", "", (6, 9, 10, 11)),
+        ("~", "111", "1111110", "1", (5, 8, 9, 10)),
     ],
 )
 def test_character_limits(
-    index: int, char: str, tag: str, group: str, end: str, maxima: tuple[int, ...]
+    index: int, char: str, code: str, group: str, end: str, maxima: tuple[int, ...]
 ) -> None:
     from tmid.codec import unpack
 
     for n in (maxima[index], maxima[index] + 1):
         raw = char * n
-        required = tag + group * n + end
-        if len(required) > 75:
-            with pytest.raises(IdentifierError, match=f"{len(required)}.*75"):
+        body = code + group * n + end
+        if len(body) + 1 > 75:
+            with pytest.raises(IdentifierError, match=f"{len(body) + 1}.*75"):
                 plan(raw)
             continue
         expected = list(Scheme)[index + (n > maxima[index])]
+        required = PARITY[expected] + body
         p = plan(raw)
         assert p.scheme is expected
         assert p.required_bits == len(required)
         assert p.bits == required.ljust(expected.capacity, "0")
-        assert unpack(p.bits, p.scheme) == Identifier(Kind(tag), raw)
+        assert unpack(p.bits, p.scheme) == Identifier(Kind(code), raw)
