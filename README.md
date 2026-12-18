@@ -111,7 +111,16 @@ A **logit** is the raw, signed score that model P produces for one bit. Before e
 | `correction_capacity` | Maximum correctable bit count for the detected scheme, respectively 8, 5, 4 and 3 for BCH_SUPER, BCH_5, BCH_4 and BCH_3. |
 | `ecc_utilization` | Fraction of the limit used. Three corrections out of eight give 0.375, or 37.5%. |
 
-TrustMark allocates four version bits at the end of each 100-bit watermark. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L65) ignores the first two and uses only the last two to select the ECC scheme. An error in either of those two bits can select the wrong BCH decoder. The correction count describes what that decoder did.
+TrustMark allocates four version bits at the end of each 100-bit watermark. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L65) ignores the first two and uses only the last two to select the ECC scheme.
+
+| Last two version bits | ECC scheme |
+| --- | --- |
+| `00` | `BCH_SUPER` |
+| `01` | `BCH_5` |
+| `10` | `BCH_4` |
+| `11` | `BCH_3` |
+
+An error in either of the last two bits can select the wrong BCH decoder. The correction count describes what that decoder did.
 
 Larger absolute scores indicate stronger model preferences. These measurements cannot give a probability that the ID is correct.
 
