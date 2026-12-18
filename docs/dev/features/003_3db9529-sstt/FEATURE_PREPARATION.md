@@ -1,5 +1,7 @@
 # Protected selector preparation
 
+**Campaign evidence.** [Scope and owners](README.md). The [main checklist](../../TASKS.md#phase-7--protected-scheme-selector) alone controls product tasks.
+
 ## Identity and scope
 
 Campaign `003_3db9529` is based on [main at 3db9529a](https://github.com/pchemguy/TrustMarkID/commit/3db9529a584e12ca124c9bd6f1733831a94a9c61). The preparation branch is `design-docs/003_3db9529-sstt`. The implementation branch `feature/003_3db9529-sstt` starts at the verified preparation merge on `main`. Both integrate into `main`.
@@ -8,7 +10,7 @@ The maintainer specifies the two-bit scheme copy followed by the two-bit type co
 
 ## Controls
 
-[Preparation tracking](https://github.com/pchemguy/TrustMarkID/milestone/24) covers nine documentation tasks. [FEATURE_DOCS_TASKS.md](FEATURE_DOCS_TASKS.md) owns their status. [HANDOFF.md](HANDOFF.md) records the execution boundary. The governing inputs are the [brief](PROJECT.md), [architecture](ARCHITECTURE.md), [components](DECOMPOSITION.md), [contract](SPEC.md), [payload rules](spec/PAYLOAD.md), [delivery plan](PLAN.md), [layout](layout.md) and [implementation tasks](TASKS.md). No parallel work or document decision is pending.
+[Preparation tracking](https://github.com/pchemguy/TrustMarkID/milestone/24) covers nine documentation tasks. [FEATURE_DOCS_TASKS.md](FEATURE_DOCS_TASKS.md) owns their status. [HANDOFF.md](../../HANDOFF.md) records the execution boundary. The governing inputs are the [brief](../../PROJECT.md), [architecture](../../ARCHITECTURE.md), [components](../../DECOMPOSITION.md), [contract](../../SPEC.md), [payload rules](../../spec/PAYLOAD.md), [delivery plan](../../PLAN.md), [layout](../../layout.md) and [implementation tasks](../../TASKS.md). No parallel work or document decision is pending.
 
 ## Decisions and evidence
 
@@ -26,13 +28,13 @@ Reviewed [FEATURE.md](FEATURE.md) `086177330052c31ead144290f60ce511dae076b4`.
 
 The codec owns selector comparison and field interpretation. The adapter reports the independently detected scheme. Each command uses shared classification. The delegated review confirms that a detected mismatch withholds the ID and preserves available BCH measurements.
 
-Reviewed [FEATURE_ARCHITECTURE.md](FEATURE_ARCHITECTURE.md) `2b9f1795a8b851c31bd425dad5dbd5b5c65dd8f9`, [ARCHITECTURE.md](ARCHITECTURE.md) `c8cfa8ad059590bf834063df33aa4d6cbb41c690`.
+Reviewed [FEATURE_ARCHITECTURE.md](FEATURE_ARCHITECTURE.md) `2b9f1795a8b851c31bd425dad5dbd5b5c65dd8f9`, [ARCHITECTURE.md](../../ARCHITECTURE.md) `c8cfa8ad059590bf834063df33aa4d6cbb41c690`.
 
 ### FDOCS-004 · [#85](https://github.com/pchemguy/TrustMarkID/issues/85)
 
 Accepted the component design. The four wire codes represent five distinct typed identifiers, so a shared integer code must preserve distinct UInt36 and UInt64 identities. Validation precedes dispatch. Keep error handling and statistics at their existing component boundaries.
 
-Reviewed [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) `3add7b39ea6279324ec224495df9ded8eac99fad`, [DECOMPOSITION.md](DECOMPOSITION.md) `44c488200af5d33437a507dccc84d451ef1f3176`.
+Reviewed [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) `3add7b39ea6279324ec224495df9ded8eac99fad`, [DECOMPOSITION.md](../../DECOMPOSITION.md) `44c488200af5d33437a507dccc84d451ef1f3176`.
 
 ### FDOCS-005 · [#86](https://github.com/pchemguy/TrustMarkID/issues/86)
 
@@ -50,7 +52,7 @@ Reviewed [FEATURE-PLAN.md](FEATURE-PLAN.md) `1d1434b80dd9386a0222cba600a8d2ff50e
 
 The main layout assigns all required responsibilities and tests. Reuse that allocation and name both protected selector bits explicitly in its codec description. The combined review confirms coverage and no outstanding issue.
 
-Reviewed [layout.md](layout.md) `39db591b1b1be6a45fb1a42d2a82c90025008eb5`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `86cb928fccb50823ab85b2b9f53a6ee5b7e38560`.
+Reviewed [layout.md](../../layout.md) `39db591b1b1be6a45fb1a42d2a82c90025008eb5`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `86cb928fccb50823ab85b2b9f53a6ee5b7e38560`.
 
 ### FDOCS-008 · [#89](https://github.com/pchemguy/TrustMarkID/issues/89)
 

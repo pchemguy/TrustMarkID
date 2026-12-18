@@ -8,16 +8,26 @@ class IdentifierError(ValueError):
     """The supplied identifier cannot be represented."""
 
 
+_UNSIGNED = "01"
+
+
 class Kind(Enum):
-    UInt36 = "001"
-    UInt64 = "010"
-    ASCII5 = "101"
-    ASCII6 = "110"
-    ASCII7 = "111"
+    """A type code and field or character width uniquely identify a kind."""
+
+    UInt36 = _UNSIGNED, 36
+    UInt64 = _UNSIGNED, 64
+    ASCII5 = "00", 5
+    ASCII6 = "10", 6
+    ASCII7 = "11", 7
+
+    def __init__(self, code: str, width: int) -> None:
+        self.code = code
+        self.width = width
 
 
-# Character width and the ASCII value represented by an all-zero group.
-_TEXT = {Kind.ASCII5: (5, 64), Kind.ASCII6: (6, 32), Kind.ASCII7: (7, 0)}
+# ASCII value represented by an all-zero character group.
+_OFFSETS = {Kind.ASCII5: 64, Kind.ASCII6: 32, Kind.ASCII7: 0}
+_TEXT_BY_CODE = {kind.code: kind for kind in _OFFSETS}
 
 
 class Scheme(Enum):
@@ -35,16 +45,12 @@ class Scheme(Enum):
 
 # The low two bits of Adobe's unprotected version field select the BCH scheme.
 _SELECTORS = {
-    Scheme.BCH_SUPER: 0b00,
-    Scheme.BCH_5: 0b01,
-    Scheme.BCH_4: 0b10,
-    Scheme.BCH_3: 0b11,
+    Scheme.BCH_SUPER: "00",
+    Scheme.BCH_5: "01",
+    Scheme.BCH_4: "10",
+    Scheme.BCH_3: "11",
 }
-
-
-def _scheme_parity(scheme: Scheme) -> str:
-    selector = _SELECTORS[scheme]
-    return str((selector >> 1) ^ (selector & 1))
+_INTEGER_BY_SCHEME = {Scheme.BCH_SUPER: Kind.UInt36, Scheme.BCH_4: Kind.UInt64}
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,11 +68,11 @@ class EncodingPlan:
 
 
 def _frame(identifier: Identifier, field: str) -> EncodingPlan:
-    # Count the parity bit before selection, then compute it for the chosen scheme.
+    # Reserve the full sstt prefix before selecting the strongest scheme that fits.
     required = 4 + len(field)
     for scheme in Scheme:
         if required <= scheme.capacity:
-            bits = _scheme_parity(scheme) + identifier.kind.value + field
+            bits = _SELECTORS[scheme] + identifier.kind.code + field
             return EncodingPlan(
                 identifier, required, scheme, bits.ljust(scheme.capacity, "0")
             )
@@ -122,10 +128,10 @@ def plan(
         keep_spaces=keep_spaces,
         keep_dashes=keep_dashes,
     )
+    width = stored.kind.width
     if isinstance(stored.value, int):
-        width = 36 if stored.kind is Kind.UInt36 else 64
         return _frame(stored, f"{stored.value:0{width}b}")
-    width, offset = _TEXT[stored.kind]
+    offset = _OFFSETS[stored.kind]
     field = "".join(f"{ord(ch) - offset:0{width}b}" for ch in stored.value)
     if stored.kind is not Kind.ASCII6:
         field += "1"
@@ -140,18 +146,17 @@ def unpack(bits: str, scheme: Scheme) -> Identifier:
     """Recover the declared type directly, without renormalizing the value."""
     if len(bits) != scheme.capacity or set(bits) - {"0", "1"}:
         raise PayloadError("invalid protected bit string")
-    if bits[0] != _scheme_parity(scheme):
-        raise PayloadError("ECC scheme parity mismatch")
-    try:
-        kind = Kind(bits[1:4])
-    except ValueError as e:
-        raise PayloadError("unassigned type code") from e
-    field = bits[4:]
-    if kind in (Kind.UInt36, Kind.UInt64):
-        if len(field) != (36 if kind is Kind.UInt36 else 64):
+    if bits[:2] != _SELECTORS[scheme]:
+        raise PayloadError("ECC scheme selector mismatch")
+    code, field = bits[2:4], bits[4:]
+    if code == _UNSIGNED:
+        integer = _INTEGER_BY_SCHEME.get(scheme)
+        if integer is None:
             raise PayloadError("incorrect integer width")
-        return Identifier(kind, int(field, 2))
-    width, offset = _TEXT[kind]
+        return Identifier(integer, int(field, 2))
+
+    kind = _TEXT_BY_CODE[code]
+    width, offset = kind.width, _OFFSETS[kind]
     if kind is Kind.ASCII6:
         end = len(field) - len(field) % width
         if "1" in field[end:]:

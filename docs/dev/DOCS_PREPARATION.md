@@ -13,7 +13,7 @@ Require maintainer acceptance or explicit delegation for each document decision.
 | Purpose, constraints and user outcomes | [Project brief](PROJECT.md) |
 | Responsibilities and internal interfaces | [Architecture](ARCHITECTURE.md) and [component design](DECOMPOSITION.md) |
 | Invocation, results, measurements, errors and files | [Command contract](SPEC.md) |
-| Type codes, scheme parity, normalization and framing | [Identifier format](spec/PAYLOAD.md) |
+| Type codes, protected scheme selectors, normalization and framing | [Identifier format](spec/PAYLOAD.md) |
 | Verification and ownership | [Delivery plan](PLAN.md), [layout](layout.md) and [tasks](TASKS.md) |
 
 ## Decisions and evidence
@@ -32,4 +32,4 @@ The [documentation milestone](https://github.com/pchemguy/TrustMarkID/milestone/
 | [DOCS-008](https://github.com/pchemguy/TrustMarkID/issues/8) | Implementation tasks | [c5d9596b](https://github.com/pchemguy/TrustMarkID/commit/c5d9596bc6d87dfe2251f7911562506cc01b9d51) |
 | [DOCS-009](https://github.com/pchemguy/TrustMarkID/issues/9) | Package review | [1dfeaf5c](https://github.com/pchemguy/TrustMarkID/commit/1dfeaf5cd1ba468ea66811fa4f290aeb8b60d2bb) |
 
-The feature controls for [read statistics](features/001_53f6fd0-read-stats/README.md) and [scheme parity](features/002_4b1d977-scheme-parity/README.md) identify the respective reviews. Use the governing documents above for product behavior.
+The [feature records](features/) identify the owners and checks for each campaign. The governing documents above define the supported behavior.

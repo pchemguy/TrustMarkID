@@ -1,5 +1,7 @@
 # Protected selector contract
 
+**Campaign evidence.** [Scope and owners](README.md). The [main checklist](../../TASKS.md#phase-7--protected-scheme-selector) alone controls product tasks.
+
 ## Protected prefix
 
 The first four bits of the protected payload are `sstt`. The encoder selects the strongest fitting scheme using the full four-bit count, value width and required end bit. `ss` copies the two low bits of the selected TrustMark version in transmitted order. Ignore the two high version bits marked `x`. `tt` is `00` for ASCII5, `01` for unsigned integer, `10` for ASCII6 and `11` for ASCII7.
@@ -11,13 +13,13 @@ The first four bits of the protected payload are `sstt`. The encoder selects the
 | `BCH_4` | `xx10` | `10` | `1000` | `1001` (UInt64) | `1010` | `1011` |
 | `BCH_3` | `xx11` | `11` | `1100` | Invalid | `1110` | `1111` |
 
-Require a binary string of exactly 40, 61, 68 or 75 bits according to the detected scheme. Compare both selector bits before interpreting the type. Use `01` only with `BCH_SUPER` or `BCH_4`. Consume the whole 36- or 64-bit unsigned field, including leading zeros, without inferring width from the value. For text, apply the [field rules](spec/PAYLOAD.md#reading-a-frame) from offset four. Prefixes `0101` and `1101` are invalid. An all-zero frame fails because ASCII5 requires an end bit.
+Require a binary string of exactly 40, 61, 68 or 75 bits according to the detected scheme. Compare both selector bits before interpreting the type. Use `01` only with `BCH_SUPER` or `BCH_4`. Consume the whole 36- or 64-bit unsigned field, including leading zeros, without inferring width from the value. For text, apply the [field rules](../../spec/PAYLOAD.md#reading-a-frame) from offset four. Prefixes `0101` and `1101` are invalid. An all-zero frame fails because ASCII5 requires an end bit.
 
 ## Classification
 
-[Inspection](SPEC.md#inspection) checks the detection flag first. An unknown scheme, unequal selectors or invalid field on positive detection gives `incompatible`. No alternate parse, decoder retry or repair is allowed. Matching selectors do not guarantee that BCH recovered the intended payload. Even a two-bit selector error is detectable if the recovered copy is intact.
+[Inspection](../../SPEC.md#inspection) checks the detection flag first. An unknown scheme, unequal selectors or invalid field on positive detection gives `incompatible`. No alternate parse, decoder retry or repair is allowed. Matching selectors do not guarantee that BCH recovered the intended payload. Even a two-bit selector error is detectable if the recovered copy is intact.
 
-`check` exits 0 and reports the status. `read` exits 1 on incompatibility and writes only the status to standard error. Measured commands emit the [JSON record](SPEC.md#read-statistics) with the detected scheme and available statistics. Only measured `read` includes ID and encoding fields, both null on mismatch. Saved-copy inspection rejects a mismatched embed and reports `detected` for removal. Both exit 1 and retain the file. Processing failures remain separate.
+`check` exits 0 and reports the status. `read` exits 1 on incompatibility and writes only the status to standard error. Measured commands emit the [JSON record](../../SPEC.md#read-statistics) with the detected scheme and available statistics. Only measured `read` includes ID and encoding fields, both null on mismatch. Saved-copy inspection rejects a mismatched embed and reports `detected` for removal. Both exit 1 and retain the file. Processing failures remain separate.
 
 ## Acceptance
 

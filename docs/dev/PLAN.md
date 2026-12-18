@@ -19,7 +19,7 @@ Use independently constructed frames to distinguish encoding errors from classif
 
 | Milestone | Integrated outcome and exit evidence |
 | --- | --- |
-| **2.1 · Read and classify** | Validate independently supplied ASCII5, ASCII6 and ASCII7 [frames](spec/PAYLOAD.md#fixed-frames). Cover end bits, zero groups, partial padding, reserved type codes and nonminimal valid frames. Connect `check` and `read` to [one inspection](SPEC.md#inspection). Exercise all three classifications, escaped controls and leading zeros without renormalization. |
+| **2.1 · Read and classify** | Validate independently supplied ASCII5, ASCII6 and ASCII7 [frames](spec/PAYLOAD.md#fixed-frames). Cover end bits, zero groups, partial padding, invalid type and width combinations and nonminimal valid frames. Connect `check` and `read` to [one inspection](SPEC.md#inspection). Exercise all three classifications, escaped controls and leading zeros without renormalization. |
 | **2.2 · Preview a text ID** | Check `plan` and the dry run against [text selection](spec/PAYLOAD.md#choosing-the-stored-identifier), the three preservation switches and [framing](spec/PAYLOAD.md#framing). Match all 11 [reference cases](spec/PAYLOAD.md#acceptance-examples), including separator rollback and the 76-bit rejection. Check all 12 character limits and the next lengths. For each valid input verify the strongest scheme that fits. |
 | **2.3 · Embed the previewed text** | Exercise each text kind through the PNG writer. Cover all four schemes across live numeric and text reads. Compare `acme-co` at defaults (`ACME_CO`, 40 bits) with `--keep-dashes --strength 0.8` (`ACME-CO`, 46 bits in a 61-bit frame). Verify that ASCII6 `7` fails verification against UInt36 `7`. Reject oversize input before image access. |
 | **2.4 · Phase review** | Read freshly marked copies for both integer widths and demonstrate `embed`, `check` and `read` on marked PNGs. Verify the [command results](SPEC.md#command-results) for every supported command. |
@@ -54,15 +54,27 @@ Measure a single inference and compare the reported results with independent dec
 | **5.2 · Installed command results** | Use the shared classifier to deliver the [JSON record](SPEC.md#read-statistics) from both commands. Compare default and flagged output, status, privacy, escaping and diagnostics. Install the candidate outside the checkout and check both formats, the documentation and a compressed copy. |
 | **5.3 · Phase review** | Reconcile the six measurements and both commands with the accepted contracts. Verify regressions, complete command documentation and release readiness. Record the phase results and aggregate any outstanding findings. |
 
-## Phase 6 — ECC scheme parity
+<a id="phase-6--ecc-scheme-parity"></a>
+
+## Phase 6 — Protected frame validation
 
 Use the [protected prefix](spec/PAYLOAD.md#framing) for every encoding and verify the [inspection result](SPEC.md#inspection) whenever Adobe detects a watermark.
 
 | Milestone | Integrated outcome and exit evidence |
 | --- | --- |
-| **6.1 · Protected frames** | Verify exact encoder bits and independent decoder vectors with all four schemes and five data types. Check size boundaries, parity flips, malformed fields, reserved codes, end bits, maximum text lengths, and the value offset of four bits. |
-| **6.2 · Command behavior** | Verify compatible and incompatible reads, ordinary and measured output, saved-copy verification and removal. Exercise a real model P mark with invalid parity and a valid independently checked identifier. Validate the installed CLI, examples, metadata and source release policy. |
+| **6.1 · Protected frames** | Verify exact encoder bits and independent decoder vectors with all four schemes and five data types. Check size boundaries, bit flips, malformed fields, invalid widths, end bits, maximum text lengths, and the value offset of four bits. |
+| **6.2 · Command behavior** | Verify compatible and incompatible reads, ordinary and measured output, saved-copy verification and removal. Exercise a real model P mark with unequal selectors and a valid independently checked identifier. Validate the installed CLI, examples, metadata and source release policy. |
 | **6.3 · Phase review** | Check the combined implementation and current documentation against the full contract, run the regression suite and verify package readiness. Record findings and their disposition before integration. |
+
+## Phase 7 — Protected scheme selector
+
+Check the protected pair in [every prefix](spec/PAYLOAD.md#framing), including a disagreement in both selector bits. Require distinct typed integers under `BCH_SUPER` and `BCH_4`. Verify all three text encodings under each scheme.
+
+| Milestone | Integrated outcome and exit evidence |
+| --- | --- |
+| **7.1 · Protected prefix** | Verify the exact protected selector and type mapping with independent frames. Cover the complete prefix matrix, width constraints, invalid fields and all character limits. Verify the marked fixtures with Adobe. |
+| **7.2 · Inspection and saved copies** | Exercise ordinary and measured inspection, saved-copy checks and release installation. Verify real model P reads, an incompatible scheme and JPEG compression outcomes. Check examples, metadata and source distribution. |
+| **7.3 · Phase review** | Review all phase interactions, run the complete regression suite, reconcile documentation and confirm readiness for integration and source publication. |
 
 ## Verification and product decisions
 

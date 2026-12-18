@@ -2,22 +2,22 @@
 
 ## Current gate
 
-**Ready.** The command and payload contracts agree on scheme selection, detected parity, typed results, statistics and saved-copy outcomes.
+**Ready.** The protected selector, type code, field rules and inspection outcomes agree across the product documentation.
 
 ## Checks and disposition
 
-- The packet has 96 payload and BCH bits plus four unprotected version bits. The last two select the scheme. Their XOR yields `0`, `1`, `1` and `0` for selectors `00` through `11`. Each four-bit prefix includes parity and one of five three-bit type codes. The remaining three codes are reserved.
-- The documented capacities account for the prefix and text end bits. All 11 selection examples, eight fixed 40-bit frames, the 61-bit partial group, 68-bit integer boundary and five complete README examples agree with the codec. The negative vectors cover parity, field width and nonzero partial padding.
-- A negative flag prevents frame inspection. A detected mismatch means `incompatible`. Known-scheme measurements survive, identifier fields do not supply a value, and both writers preserve the copy on failed verification. A processing error has a separate diagnostic.
-- The limits distinguish a parity disagreement from recovery and authentication. The contract requires no inferred scheme or repair. No open finding.
+- Each packet contains 96 payload and BCH bits followed by four version bits. The two significant version bits have an exact copy at the start of the protected payload. The next two bits denote ASCII5, unsigned integer, ASCII6 or ASCII7.
+- Four schemes and four codes give 14 supported prefixes. Code `01` requires a 36- or 64-bit field. A zero value preserves its type. A frame containing only zeros fails because ASCII5 requires an end bit.
+- All 11 selection cases, eight fixed frames, the 61-bit partial group, 68-bit integer boundary, character limits and five worked README payloads match independent checks. The 64 combinations of protected prefix and detected scheme test 48 selector mismatches and two invalid integer widths.
+- Negative detections, unknown schemes, inconsistent prefixes and processing errors have distinct handling. Known-scheme measurements survive a mismatch, the identifier stays unavailable and both writers retain their copies. The check cannot guarantee authenticity or repair corruption. No open finding.
 
 ## Reviewed inputs
 
 | Document | Git blob |
 | --- | --- |
-| [PROJECT.md](PROJECT.md) | `809d0cc45e2e23183e92e1097e062eb10f0dc1c7` |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | `c8cfa8ad059590bf834063df33aa4d6cbb41c690` |
-| [DECOMPOSITION.md](DECOMPOSITION.md) | `44c488200af5d33437a507dccc84d451ef1f3176` |
-| [SPEC.md](SPEC.md) | `e501baa9a52e6ff86bf477eb3e114b315582caac` |
-| [spec/PAYLOAD.md](spec/PAYLOAD.md) | `b105054760f7078aed53bfb9435320747fb8ba16` |
-| [../../README.md](../../README.md) | `2fa79f3f7c079b63d19c35622875bb4ca2988a57` |
+| [PROJECT.md](PROJECT.md) | `d30d46d9068b058796f37cad587126c3bad64e6d` |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | `05140267e360a796bab64b1396bd88b084b0f5c5` |
+| [DECOMPOSITION.md](DECOMPOSITION.md) | `bbe004b2581dacf9b8ef7c6320985e59c9a1905a` |
+| [SPEC.md](SPEC.md) | `90652c1b2df0bfb7d2a5caf4f39cb9487bc0af28` |
+| [spec/PAYLOAD.md](spec/PAYLOAD.md) | `b9698e0b454ff2c3770d181787ff9efd3b150f61` |
+| [../../README.md](../../README.md) | `b2ecd9cf3fc368deabe459fb5e9c203b6f51597f` |
