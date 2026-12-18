@@ -6,7 +6,7 @@
 
 - The maintainer requested initial development with human document review. Use the default interactive, single pass (`interactive/onepass`) for the complete TrustMarkID scope. No document has advance approval.
 - The maintainer authorized repository operations and required GitHub tracking throughout development. Publish each commit on `design-docs/main` and verify it before advancing. Integrate into `main` after acceptance and package review.
-- The maintainer accepted the brief, architecture, component design, specification with identifier format and delivery plan. The next review covers repository layout and the combined plan and layout assessment. Hold task generation until that review is complete. No implementation range has been selected.
+- The maintainer accepted the brief, architecture, component design, specification with identifier format, delivery plan and layout. The next review covers the complete implementation task list and its conformance report. Hold package review until task acceptance. No implementation range has been selected.
 
 ## Scope and decisions
 
@@ -35,7 +35,7 @@ Before implementing each eligible phase, verify the phase label, milestones, tas
 | DOCS-004 | The maintainer accepted [DECOMPOSITION.md](DECOMPOSITION.md) as presented in [458e993b](https://github.com/pchemguy/TrustMarkID/commit/458e993b9477a877ff81b1618cbf321be6f7cb9d), blob `512234fd28e364038605a6bbd270c6a596fb866c`, including its inline data model and API signatures. See the [component design review](#component-design-review). Verified [approval commit 9ec3ad66](https://github.com/pchemguy/TrustMarkID/commit/9ec3ad66f327bd3e63959d2a62ccec8378e8b0c1) and [issue 4](https://github.com/pchemguy/TrustMarkID/issues/4) closed as completed with evidence. |
 | DOCS-005 | The maintainer accepted [SPEC.md](SPEC.md) at `0214435daa5d2a60816160e82abe1c84f893f302` and [spec/PAYLOAD.md](spec/PAYLOAD.md) at `99151d297c23412faea72fbe5972fdac40ed39b6` together as presented in [881024c9](https://github.com/pchemguy/TrustMarkID/commit/881024c9b6641a0e9696fc1389e37a0e49fe6b02). The [conformance report](SPEC-REVIEW-REPORT.md) at `360fe300bad70d1d58286c15bf8788ca86101e82` covers both contracts. Verified [approval commit 2ec59b3a](https://github.com/pchemguy/TrustMarkID/commit/2ec59b3a564c9f179ae6085e998c3ee7adcd74a8) and [issue 5](https://github.com/pchemguy/TrustMarkID/issues/5) closed as completed with evidence. |
 | DOCS-006 | The maintainer accepted [PLAN.md](PLAN.md) as presented in [6093699a](https://github.com/pchemguy/TrustMarkID/commit/6093699a7fd7d4f1fcea81a3bdfe78769c8ce111), blob `ffa9947d16016e0ecd5afe6d431ef9e089f8c792`. The [strategy review](https://github.com/pchemguy/TrustMarkID/blob/6093699a7fd7d4f1fcea81a3bdfe78769c8ce111/docs/dev/PLAN-REVIEW-REPORT.md) at `99d2f71f8114bd3a7798a015a86f654cc2934f23` covers the four releases. Verified [approval commit 9c83ea2b](https://github.com/pchemguy/TrustMarkID/commit/9c83ea2b96e0ce137418f991d8ffccb498105be7) and [issue 6](https://github.com/pchemguy/TrustMarkID/issues/6) closed as completed with evidence. |
-| DOCS-007 | [layout.md](layout.md) at `e626331c5454354672a37ca3b9f3aeed6affee08` proposed for human review with the accepted plan. The [combined review](PLAN-REVIEW-REPORT.md#revision-2) at `114ba9e30f63453302c9a2b61fa56679966a795c` covers both. [Issue 7](https://github.com/pchemguy/TrustMarkID/issues/7) remains open. |
+| DOCS-007 | The maintainer accepted [layout.md](layout.md) as presented in [cc0718dd](https://github.com/pchemguy/TrustMarkID/commit/cc0718ddc806f32bbcf0cd8c7cc0c274a0bb90fb), blob `e626331c5454354672a37ca3b9f3aeed6affee08`. The [combined review](PLAN-REVIEW-REPORT.md#revision-2) at `114ba9e30f63453302c9a2b61fa56679966a795c` covers the plan and layout. |
 | DOCS-008 and DOCS-009 | No decisions yet. |
 
 ### Brief review
@@ -70,7 +70,7 @@ Each release uses a version tag and GitHub notes without separate uploads. No ph
 
 ### Repository layout review
 
-The [layout proposal](layout.md) retains the declared package and test roots, maps each component to a module and focused tests, and separates installed-command checks from live model checks. It places independent payload examples and compatibility images under `tmid/tests/fixtures/`. Keep the exploration notes until their final coverage check against the implementation tasks and other design documents.
+The accepted [layout](layout.md) retains the declared package and test roots, maps each component to a module and focused tests, and separates installed-command checks from live model checks. It places independent payload examples and compatibility images under `tmid/tests/fixtures/`. Keep the exploration notes until their final coverage check against the implementation tasks and other design documents.
 
 The [combined assessment](PLAN-REVIEW-REPORT.md#revision-2) identifies configuration work for implementation. Use `pyproject.toml` for runtime dependencies, testing, type checking and lint paths. Reconcile the two pytest configurations and verify collection and logging before retiring the nested file. No package, tool or test configuration has changed.
 
@@ -84,4 +84,4 @@ The starting point is `main` at `f40226c9f4896cbe74852f905d774962ef3d8be8`.
 
 ## Pending transitions
 
-Verify publication and pause for human review of [layout.md](layout.md) with the [combined assessment](PLAN-REVIEW-REPORT.md#revision-2). Before task generation, publish and verify the accepted layout, decision, review evidence and checked task, then close and verify [issue 7](https://github.com/pchemguy/TrustMarkID/issues/7).
+Before task generation, verify publication of the accepted layout, decision, review evidence and checked task, then close and verify [issue 7](https://github.com/pchemguy/TrustMarkID/issues/7).
