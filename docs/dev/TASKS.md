@@ -15,65 +15,65 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 ## Phase 1 — Numeric identifiers on PNG
 
-- [ ] Phase 1 — Numeric identifiers on PNG
-    - [ ] Milestone 1.1 — Preview an integer
-        - [ ] T-001 — Install the console entry point
+- [x] Phase 1 — Numeric identifiers on PNG
+    - [x] Milestone 1.1 — Preview an integer
+        - [x] T-001 — Install the console entry point
 
             Keep `__init__.py` empty. Define `main` in `cli.py` and declare Pillow and TrustMark in the [package metadata](layout.md#build-and-test-configuration). Use `test_install.py` to verify that the wheel supplies the importable package and `tmid --help` works outside the checkout without loading TrustMark.
-        - [ ] T-002 — Unify test discovery and tool paths
+        - [x] T-002 — Unify test discovery and tool paths
 
             _Requires T-001._ Align the root pytest, coverage, mypy and Ruff settings with `tmid`. Exclude generated outputs in `.gitignore`. Compare collection, import origins, logging and warnings from the root and `tmid/` before retiring `tmid/pytest.ini`. Keep the historical configuration link in the [plan review](PLAN-REVIEW-REPORT.md) valid by pinning it to the original revision. Recheck both locations and document the working commands.
-        - [ ] T-003 — Plan fixed-width integer identifiers
+        - [x] T-003 — Plan fixed-width integer identifiers
 
             _Requires T-002._ Implement the [codec values](DECOMPOSITION.md#identifier-codec) and integer `plan` in `codec.py`. Check trimming before and after stripping one matching pair of outer quotes. Reject empty and non-ASCII input. Exercise zero, the UInt36 to UInt64 transition at 2³⁶, the UInt64 maximum and overflow including long decimal strings. Compare the exact 40- and 68-bit results with independent frames. Keep `007` out of the integer path.
-        - [ ] T-004 — Preview integer plans without image access
+        - [x] T-004 — Preview integer plans without image access
 
             _Requires T-003._ Expose `plan` through `operations.py` and wire `embed --dry-run` in `cli.py`. Check [invocation](SPEC.md#invocation), help and JSON with a string ID. Reject zero, negative and nonfinite `--strength` values. In the installed CLI, preview `68719476736` against a missing image and an existing `-o` path. Require UInt64, 68 bits and `BCH_4` without touching either path or importing TrustMark. Unsupported text and bad arguments exit 2.
-        - [ ] T-005 — Review the installed integer preview
+        - [x] T-005 — Review the installed integer preview
 
-            _Requires T-001, T-002, T-003, T-004._ Apply the milestone review to packaging, collection, integer frames and the installed dry run. Compare the largest integer in JSON with the input digits and confirm that weights are unnecessary. Commit `docs/dev/reports/phases/1/1.1.md` and the handoff.
-    - [ ] Milestone 1.2 — Read a known mark
-        - [ ] T-006 — Validate independent integer frames
+            _Requires T-001, T-002, T-003, T-004._ Apply the milestone review to packaging, collection, integer frames and the installed dry run. Compare the largest integer in JSON with the input digits and confirm that weights are unnecessary. Commit [1.1.md](reports/phases/1/1.1.md) and the handoff.
+    - [x] Milestone 1.2 — Read a known mark
+        - [x] T-006 — Validate independent integer frames
 
             _Requires T-005._ Implement `unpack` for integer tags in `codec.py` using the detected scheme. Populate `fixtures/` from the [fixed frames](spec/PAYLOAD.md#fixed-frames). Check zero, high bits, wrong widths, nonbinary data, reserved tags and a UInt64 frame containing a small number. Retain its declared kind.
-        - [ ] T-007 — Load opaque PNG images safely
+        - [x] T-007 — Load opaque PNG images safely
 
             _Requires T-005._ Implement `load` and `ImageError` in `images.py`. Use temporary samples to verify content detection, single-frame RGB conversion, one application of EXIF orientation and closure of the read-only file. Reject transparent pixels, multiple frames, unreadable data and unsupported formats. Compare source bytes before and after loading.
-        - [ ] T-008 — Connect the model P decoder
+        - [x] T-008 — Connect the model P decoder
 
             _Requires T-006._ Establish and record a working Adobe distribution and weights. Implement lazy `ModelP` construction, `Detection` and `ModelError` in `model_p.py`. Assert [model settings](SPEC.md#model-boundary) of `model_type="P"`, `use_ECC=True` and `loadRemover=False`. Decode with `MODE="binary"`. Map the four returned versions to schemes and unknown versions to `None`. Exercise missing models, malformed response types and inference errors. Resolve dependency incompatibilities before embedding.
-        - [ ] T-009 — Classify decoded images through one operation
+        - [x] T-009 — Classify decoded images through one operation
 
             _Requires T-006, T-007, T-008._ Implement `inspect`, `inspect_image` and the [inspection results](DECOMPOSITION.md#inspection-and-verification) in `operations.py`. Drive the flag, version and frame combinations through controlled responses. Ignore bits on a negative flag. Classify unsupported frames as incompatible and propagate processing errors. Check cleanup on every path.
-        - [ ] T-010 — Read an independently marked PNG
+        - [x] T-010 — Read an independently marked PNG
 
             _Requires T-009._ Connect `read` in `cli.py`. In `test_live.py` embed known bits directly with Adobe model P in binary mode with error correction, independent of the wrapper encoder. Recover the ID with the installed CLI. Check [stream and status](SPEC.md#command-results) for a value, both no-value outcomes and processing errors. Suppress model chatter and document the limits of detection.
-        - [ ] T-011 — Review PNG inspection and live decoding
+        - [x] T-011 — Review PNG inspection and live decoding
 
-            _Requires T-006, T-007, T-008, T-009, T-010._ Apply the milestone review to PNG loading, the adapter and `read`. Retain a known marked sample with its origin and expected result. Confirm the live read and the failure matrix separately. Commit `docs/dev/reports/phases/1/1.2.md` and the handoff.
-    - [ ] Milestone 1.3 — Mark a copy
-        - [ ] T-012 — Encode the exact protected frame
+            _Requires T-006, T-007, T-008, T-009, T-010._ Apply the milestone review to PNG loading, the adapter and `read`. Retain a known marked sample with its origin and expected result. Confirm the live read and the failure matrix separately. Commit [1.2.md](reports/phases/1/1.2.md) and the handoff.
+    - [x] Milestone 1.3 — Mark a copy
+        - [x] T-012 — Encode the exact protected frame
 
             _Requires T-011._ Add `ModelP.encode` in `model_p.py`. Assert the plan's scheme in `encoding_type` and `MODE="binary"`. Check that `WM_STRENGTH` receives `1.5` or an override unchanged. Compare the plan length, contract capacity and Adobe `schemaCapacity()`. Require `ModelError` on a mismatch before encoding or creating a file. Check that the adapter returns a separate image.
-        - [ ] T-013 — Create PNG destinations exclusively
+        - [x] T-013 — Create PNG destinations exclusively
 
             _Requires T-011._ Implement `save_new` in `images.py`. Check case-insensitive PNG output, RGB dimensions and omitted metadata. Exercise unsupported suffixes, existing paths, source aliases and creation races. Inject write and close failures and verify [file retention](SPEC.md#image-files), resource release and enough error context to distinguish a partial file from a collision.
-        - [ ] T-014 — Verify the saved integer mark
+        - [x] T-014 — Verify the saved integer mark
 
             _Requires T-012, T-013._ Implement `embed` and `VerificationError` in `operations.py`. Inspect the closed and reopened file with the original model instance. Use the decoder's returned scheme even if it differs from the encoder's. Force different in-memory and reopened results. Reject mismatched kinds or values, incompatible frames and no detection. Propagate I/O and inference errors separately. Check source preservation, output disposition and image cleanup.
-        - [ ] T-015 — Embed and recover both integer widths
+        - [x] T-015 — Embed and recover both integer widths
 
             _Requires T-014._ Connect real `embed` in `cli.py` using one plan. Check missing output, invalid strength and early input rejection. Require capacity failures to exit 3 before any write. Verify the output path and creation state in failure diagnostics. For a transparent PNG require status 3 and no new file. Require `verified` only on a matching saved ID. In `test_live.py` read each width in a fresh process and retain representative PNGs. Compare source and marked images for visible damage.
-        - [ ] T-016 — Prepare the numeric PNG release candidate
+        - [x] T-016 — Prepare the numeric PNG release candidate
 
             _Requires T-015._ Prepare the `v0.1.0` release candidate. Verify the installed preview, embed and read example and document numeric-only support. Cover the independent empty-inventory check, including rejection of an extensionless versioned upload. Place any development utility in `tools/` and document invocation, dependencies, inputs, outputs and side effects in `tools/README.md`.
-        - [ ] T-017 — Review verified PNG embedding
+        - [x] T-017 — Review verified PNG embedding
 
-            _Requires T-012, T-013, T-014, T-015, T-016._ Apply the milestone review to the complete writer, file safety and candidate installation. Check that existing copies survive collisions and every failed save or verification reports the correct status and destination state. Commit `docs/dev/reports/phases/1/1.3.md` and the handoff.
-    - [ ] Milestone 1.4 — Phase review
-        - [ ] T-018 — Review, test and report phase 1
+            _Requires T-012, T-013, T-014, T-015, T-016._ Apply the milestone review to the complete writer, file safety and candidate installation. Check that existing copies survive collisions and every failed save or verification reports the correct status and destination state. Commit [1.3.md](reports/phases/1/1.3.md) and the handoff.
+    - [x] Milestone 1.4 — Phase review
+        - [x] T-018 — Review, test and report phase 1
 
-            _Requires T-005, T-011, T-017._ Run the phase review after 1.1–1.3 close. Repeat preview, marking and independent reading on fresh PNGs. Record recovery, visual comparisons, handling of unsupported inputs and evidence of source preservation for `v0.1.0`. Commit `docs/dev/reports/phases/1/PHASE-REPORT.md`.
+            _Requires T-005, T-011, T-017._ Run the phase review after 1.1–1.3 close. Repeat preview, marking and independent reading on fresh PNGs. Record recovery, visual comparisons, handling of unsupported inputs and evidence of source preservation for `v0.1.0`. Commit [PHASE-REPORT.md](reports/phases/1/PHASE-REPORT.md).
 
 ## Phase 2 — Text identifiers and inspection
 

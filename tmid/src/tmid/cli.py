@@ -1,0 +1,96 @@
+"""Console entry point for TrustMarkID."""
+
+import argparse
+import json
+import math
+import sys
+from collections.abc import Sequence
+from pathlib import Path
+
+from . import operations as ops
+
+
+def _strength(text: str) -> float:
+    strength = float(text)
+    if not math.isfinite(strength) or strength <= 0:
+        raise argparse.ArgumentTypeError("strength must be finite and positive")
+    return strength
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="tmid",
+        description="Work with short image identifiers.",
+        allow_abbrev=False,
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+    read = commands.add_parser("read", help="read an ID from a PNG", allow_abbrev=False)
+    read.add_argument("image", type=Path)
+    embed = commands.add_parser(
+        "embed", allow_abbrev=False, help="embed an unsigned integer ID in a new PNG"
+    )
+    embed.add_argument("image", type=Path)
+    embed.add_argument("identifier")
+    embed.add_argument("-o", dest="output", type=Path)
+    embed.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="show the plan without reading or writing files",
+    )
+    embed.add_argument(
+        "--strength",
+        type=_strength,
+        default=1.5,
+        help="embedding strength (default 1.5)",
+    )
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Print the command result and return its process exit status."""
+    try:
+        parser = _parser()
+        args = parser.parse_args(argv)
+        if args.command == "embed" and not args.dry_run and args.output is None:
+            parser.error("embed requires -o OUTPUT unless using --dry-run")
+    except SystemExit as exit_request:
+        return int(exit_request.code or 0)
+
+    try:
+        if args.command == "read":
+            result = ops.inspect(args.image)
+            if isinstance(result, ops.Identifier):
+                print(result.value)
+                return 0
+            print(
+                "not-detected"
+                if result is ops.InspectionStatus.NOT_DETECTED
+                else "incompatible",
+                file=sys.stderr,
+            )
+            return 1
+        planned = ops.plan(args.identifier)
+        if not args.dry_run:
+            ops.embed(args.image, args.output, planned, strength=args.strength)
+            print("verified")
+            return 0
+        print(
+            json.dumps(
+                {
+                    "identifier": str(planned.identifier.value),
+                    "encoding": planned.identifier.kind.name,
+                    "required_bits": planned.required_bits,
+                    "scheme": planned.scheme.name,
+                }
+            )
+        )
+        return 0
+    except ops.VerificationError as error:
+        print(f"tmid: {error}", file=sys.stderr)
+        return 1
+    except ops.IdentifierError as error:
+        print(f"tmid: {error}", file=sys.stderr)
+        return 2
+    except (ops.ImageError, ops.ModelError) as error:
+        print(f"tmid: {error}", file=sys.stderr)
+        return 3

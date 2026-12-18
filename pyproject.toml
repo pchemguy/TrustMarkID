@@ -4,12 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tmid"
-version = "0.0.0"
+version = "0.1.0"
 description = "Adobe TrustMark convenience wrapper."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "trustmark",
+    "Pillow",
+    "trustmark>=0.9.2,<0.10",
 ]
 
 [project.optional-dependencies]
@@ -17,7 +18,7 @@ dev = [
     "build",
     "hatchling",
     "mypy",
-    "pytest",
+    "pytest>=9",
     "pytest-cov",
     "pytest-asyncio",
     "pytest-timeout",
@@ -35,7 +36,7 @@ tools = [
 test = [
     "build",
     "hatchling",
-    "pytest",
+    "pytest>=9",
     "pytest-cov",
     "pytest-benchmark",
     "pytest-asyncio",
@@ -71,14 +72,16 @@ packages = ["tmid/src/tmid"]
 
 [tool.pytest]
 required_plugins = []
-addopts = ["-ra", "-q", "--strict-config", "--strict-markers", "--import-mode=importlib"]
+addopts = ["-ra", "-q", "--strict-config", "--strict-markers", "--import-mode=importlib", "-p", "no:logging"]
+filterwarnings = ["default"]
 pythonpath = ["tmid/src"]
 testpaths = ["tmid/tests"]
 asyncio_mode = "strict"
 asyncio_default_fixture_loop_scope = "function"
-timeout = "60"
+timeout = "90"
 markers = [
-    "integration: tests that start worker processes",
+    "integration: installed command and packaging checks",
+    "live: runs the Adobe model with real weights",
     "slow: tests with deliberately long skew or shutdown waits",
     "windows: Windows-specific behavior",
 ]
@@ -96,7 +99,7 @@ skip_covered = false
 line-length = 88
 indent-width = 4
 respect-gitignore = true
-src = ["tmid/src", "tmid/tests"]
+src = ["tmid/src", "tmid/tests", "tools"]
 # Keep CI noise down; allow intentional "unused" patterns.
 exclude = [
     ".git",
@@ -146,7 +149,7 @@ unfixable = [
 
 [tool.ruff.lint.per-file-ignores]
 # Tests can be looser.
-"tests/**/*.py" = [
+"tmid/tests/**/*.py" = [
     "E402",   # imports not at top (fixtures sometimes)
     "F811",   # redefinition (pytest param fixtures can trip this)
     "B018",   # useless expression (sometimes used as markers)
@@ -156,16 +159,17 @@ unfixable = [
 "**/__init__.py" = ["F401"]
 
 # Script-ish entrypoints / notebooks-exported files often need some flexibility.
-"scripts/**/*.py" = ["E402", "F401"]
+"tools/**/*.py" = ["E402", "F401"]
 
 [tool.ruff.lint.isort]
 # Keep imports stable across the repo; update if your top-level package differs.
-known-first-party = ["archive_stream"]
+known-first-party = ["tmid"]
 combine-as-imports = true
 
 [tool.mypy]
 strict = true
-files = ["src"]
+files = ["tmid/src/tmid"]
+mypy_path = "tmid/src"
 warn_unused_configs = true
 warn_return_any = true
 disallow_untyped_defs = true

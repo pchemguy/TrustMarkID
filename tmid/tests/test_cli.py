@@ -1,0 +1,169 @@
+from pathlib import Path
+
+"""Command results and diagnostics."""
+
+import json
+
+import pytest
+
+from tmid.cli import main
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        [],
+        ["bad"],
+        ["embed", "--dry-run", "img"],
+        ["embed", "--dry-run", "img", ""],
+        ["embed", "--dry-run", "img", "5", "extra"],
+        ["embed", "img", "5"],
+        ["embed", "--dry", "img", "1"],
+        ["embed", "--dry-run", "img", "5", "--unknown"],
+        *[
+            ["embed", "--dry-run", "img", "42", "--strength", v]
+            for v in ("0", "-1", "NaN", "inf", "1e500", "oops")
+        ],
+    ],
+)
+def test_invalid(args: list[str], capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(args) == 2
+    out, err = capsys.readouterr()
+    assert not out and err
+
+
+@pytest.mark.parametrize("args", [["-h"], ["embed", "--help"]])
+def test_help(args: list[str], capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(args) == 0
+    out, err = capsys.readouterr()
+    assert "usage: tmid" in out and not err
+
+
+def test_maximum(capsys: pytest.CaptureFixture[str]) -> None:
+    value = "18446744073709551615"
+    assert main(["embed", "no.png", value, "--dry-run", "--strength", "0.8"]) == 0
+    out, err = capsys.readouterr()
+    assert not err and out.count("\n") == 1
+    assert json.loads(out) == dict(
+        identifier=value, encoding="UInt64", required_bits=68, scheme="BCH_4"
+    )
+
+
+@pytest.mark.parametrize(
+    "state,code,stdout,stderr",
+    [
+        ("ok", 0, "42\n", ""),
+        ("absent", 1, "", "not-detected\n"),
+        ("bad", 1, "", "incompatible\n"),
+        ("failure", 3, "", "weights"),
+    ],
+)
+def test_read(
+    state: str,
+    code: int,
+    stdout: str,
+    stderr: str,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from unittest.mock import Mock
+
+    from tmid import operations as ops
+    from tmid.codec import Kind
+
+    inspect = Mock(
+        return_value={
+            "ok": ops.Identifier(Kind.UInt36, 42),
+            "absent": ops.InspectionStatus.NOT_DETECTED,
+            "bad": ops.InspectionStatus.INCOMPATIBLE,
+        }.get(state)
+    )
+    if state == "failure":
+        inspect.side_effect = ops.ModelError("weights")
+    monkeypatch.setattr(ops, "inspect", inspect)
+    assert main(["read", "example.png"]) == code
+    output = capsys.readouterr()
+    assert output.out == stdout
+    if code == 3:
+        assert stderr in output.err
+    else:
+        assert output.err == stderr
+
+
+@pytest.mark.parametrize("status", [0, 1, 3])
+def test_embed(
+    status: int, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from pathlib import Path
+    from unittest.mock import Mock
+
+    from tmid import operations as ops
+
+    embed = Mock()
+    if status == 1:
+        embed.side_effect = ops.VerificationError(
+            "out.png created, verification failed"
+        )
+    if status == 3:
+        embed.side_effect = ops.ModelError("capacity")
+    monkeypatch.setattr(ops, "embed", embed)
+    assert (
+        main(["embed", "in.png", "42", "-o", "out.png", "--strength", "0.8"]) == status
+    )
+    embed.assert_called_once_with(
+        Path("in.png"), Path("out.png"), ops.plan("42"), strength=0.8
+    )
+    out, err = capsys.readouterr()
+    assert out == ("verified\n" if status == 0 else "")
+    assert bool(err) == bool(status)
+    if status == 1:
+        assert "out.png created" in err
+    if status == 3:
+        assert "capacity" in err
+
+
+def test_early_rejection(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from PIL import Image
+
+    src, dst = tmp_path / "transparent.png", tmp_path / "copy.png"
+    with Image.new("RGBA", (10, 10), (25, 40, 1, 0)) as im:
+        im.save(src)
+    assert main(["embed", str(src), "42", "-o", str(dst)]) == 3
+    assert main(["embed", "missing", "18446744073709551616", "-o", str(dst)]) == 2
+    assert not dst.exists()
+    assert not capsys.readouterr().out
+
+
+def test_copy_retained(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from unittest.mock import MagicMock
+
+    from PIL import Image
+
+    from tmid import operations as ops
+    from tmid.model_p import Detection
+
+    source, dest = tmp_path / "source.png", tmp_path / "out.png"
+    with Image.new("RGB", (20, 20), "green") as sample:
+        sample.save(source)
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    model = factory.return_value
+    model.encode.side_effect = lambda im, *args, **kwargs: im.copy()
+    model.decode.return_value = Detection(False, "", None)
+    args = ["embed", str(source), "5", "-o", str(dest)]
+    assert main(args) == 1
+    out, err = capsys.readouterr()
+    assert not out and str(dest) in err and "created" in err
+    before = dest.read_bytes()
+    assert main(args) == 3
+    out, err = capsys.readouterr()
+    assert not out and str(dest) in err and "not created" in err
+    assert dest.read_bytes() == before and model.decode.call_count == 1
+    dest.unlink()
+    model.decode.side_effect = ops.ModelError("decode failure")
+    assert main(args) == 3
+    out, err = capsys.readouterr()
+    assert not out and str(dest) in err and "created" in err and "decode failure" in err
+    assert dest.is_file()

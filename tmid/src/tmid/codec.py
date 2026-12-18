@@ -1,0 +1,99 @@
+"""Encode identifiers for TrustMark's protected payload. No model or image imports."""
+
+from dataclasses import dataclass
+from enum import Enum
+
+
+class IdentifierError(ValueError):
+    """The supplied identifier cannot be represented."""
+
+
+class Kind(Enum):
+    UInt36 = "0001"
+    UInt64 = "0010"
+    ASCII5 = "0101"
+    ASCII6 = "0110"
+    ASCII7 = "0111"
+
+
+class Scheme(Enum):
+    """Iteration order is strongest to weakest error correction."""
+
+    BCH_SUPER = 40
+    BCH_5 = 61
+    BCH_4 = 68
+    BCH_3 = 75
+
+    @property
+    def capacity(self) -> int:
+        return self.value
+
+
+@dataclass(frozen=True, slots=True)
+class Identifier:
+    kind: Kind
+    value: int | str
+
+
+@dataclass(frozen=True, slots=True)
+class EncodingPlan:
+    identifier: Identifier
+    required_bits: int
+    scheme: Scheme
+    bits: str
+
+
+def _frame(identifier: Identifier, field: str) -> EncodingPlan:
+    bits = identifier.kind.value + field
+    for scheme in Scheme:
+        if len(bits) <= scheme.capacity:
+            return EncodingPlan(
+                identifier, len(bits), scheme, bits.ljust(scheme.capacity, "0")
+            )
+    raise IdentifierError(
+        f"identifier requires {len(bits)} bits, maximum {Scheme.BCH_3.capacity}"
+    )
+
+
+def plan(
+    identifier: str,
+    *,
+    case_sensitive: bool = False,
+    keep_spaces: bool = False,
+    keep_dashes: bool = False,
+) -> EncodingPlan:
+    """Normalize once and choose the strongest scheme that fits."""
+    text = identifier.strip()
+    if len(text) >= 2 and text[0] in ("'", '"') and text[-1] == text[0]:
+        text = text[1:-1].strip()
+    if not text or not text.isascii():
+        raise IdentifierError("identifier must be nonempty ASCII")
+    if text.isdecimal() and (text == "0" or not text.startswith("0")):
+        if len(text) > 20 or int(text) >= 1 << 64:
+            raise IdentifierError("integer identifier exceeds UInt64")
+        value = int(text)
+        kind, width = (Kind.UInt36, 36) if value < 1 << 36 else (Kind.UInt64, 64)
+        return _frame(Identifier(kind, value), f"{value:0{width}b}")
+    raise IdentifierError(
+        "this release supports only unsigned integers without leading zeros"
+    )
+
+
+class PayloadError(ValueError):
+    """A detected watermark is not a valid TrustMarkID payload."""
+
+
+def unpack(bits: str, scheme: Scheme) -> Identifier:
+    """Recover the declared type directly, without renormalizing the value."""
+    if len(bits) != scheme.capacity or set(bits) - {"0", "1"}:
+        raise PayloadError("invalid protected bit string")
+    try:
+        kind = Kind(bits[:4])
+    except ValueError as e:
+        raise PayloadError("unassigned type tag") from e
+    field = bits[4:]
+    if kind in (Kind.UInt36, Kind.UInt64):
+        if len(field) != (36 if kind is Kind.UInt36 else 64):
+            raise PayloadError("incorrect integer width")
+        return Identifier(kind, int(field, 2))
+    raise PayloadError("unsupported text tag")
