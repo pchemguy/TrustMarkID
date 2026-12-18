@@ -23,7 +23,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-002 — Unify test discovery and tool paths
 
             _Requires T-001._ Align the root pytest, coverage, mypy and Ruff settings with `tmid`. Exclude generated outputs in `.gitignore`. Compare collection, import origins, logging and warnings from the root and `tmid/` before retiring `tmid/pytest.ini`. Keep the historical configuration link in the [plan review](PLAN-REVIEW-REPORT.md) valid by pinning it to the original revision. Recheck both locations and document the working commands.
-        - [ ] T-003 — Plan fixed-width integer identifiers
+        - [x] T-003 — Plan fixed-width integer identifiers
 
             _Requires T-002._ Implement the [codec values](DECOMPOSITION.md#identifier-codec) and integer `plan` in `codec.py`. Check trimming before and after stripping one matching pair of outer quotes. Reject empty and non-ASCII input. Exercise zero, the UInt36 to UInt64 transition at 2³⁶, the UInt64 maximum and overflow including long decimal strings. Compare the exact 40- and 68-bit results with independent frames. Keep `007` out of the integer path.
         - [ ] T-004 — Preview integer plans without image access
