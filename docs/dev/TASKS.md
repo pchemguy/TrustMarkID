@@ -127,7 +127,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
             _Requires T-029, T-030._ Exercise JPEG-to-PNG embedding through `operations.py` and the installed CLI. Verify the [600 × 400 rotated case](SPEC.md#acceptance) produces a 400 × 600 RGB copy without source metadata or a second rotation. Compare source bytes and independently recover the saved ID. Apply the milestone review to input handling and the lossless destination. Commit [3.1.md](reports/phases/3/3.1.md) and the handoff.
     - [ ] Milestone 3.2 — Verify JPEG copies
-        - [ ] T-032 — Save RGB copies as JPEG
+        - [x] T-032 — Save RGB copies as JPEG
 
             _Requires T-031._ Extend `save_new` in `images.py` for `.jpg` and `.jpeg` in mixed case. Verify the actual format, oriented dimensions, metadata omission, exclusive creation and retained partial files. Repeat PNG and unsupported-extension checks.
         - [ ] T-033 — Detect changes introduced by saving

@@ -33,7 +33,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     read.add_argument("image", type=Path)
     embed = commands.add_parser(
-        "embed", allow_abbrev=False, help="embed an ID in a new PNG"
+        "embed", allow_abbrev=False, help="embed an ID in a new PNG or JPEG"
     )
     embed.add_argument("image", type=Path)
     embed.add_argument("identifier")

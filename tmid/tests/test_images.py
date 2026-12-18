@@ -51,15 +51,18 @@ def test_invalid_source(tmp_path: Path, case: str) -> None:
         load(src)
 
 
-def test_exclusive_png(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "suffix,fmt", [(".PnG", "PNG"), (".JpG", "JPEG"), (".jPeG", "JPEG")]
+)
+def test_exclusive_output(tmp_path: Path, suffix: str, fmt: str) -> None:
     from tmid.images import save_new
 
-    out = tmp_path / "copy.PnG"
+    out = tmp_path / ("copy" + suffix)
     with Image.new("RGB", (31, 19), "blue") as im:
         im.info["exif"] = b"metadata"
         save_new(out, im)
         with Image.open(out) as copy:
-            assert copy.format == "PNG" and copy.mode == "RGB" and copy.size == im.size
+            assert copy.format == fmt and copy.mode == "RGB" and copy.size == im.size
             assert "exif" not in copy.info
         before = out.read_bytes()
         for target in (out, out.parent / "." / out.name):
@@ -72,14 +75,19 @@ def test_exclusive_png(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize("kind", ["race", "write", "close"])
+@pytest.mark.parametrize("suffix,magic", [(".png", b"\x89PNG"), (".jpg", b"\xff\xd8")])
 def test_save_failure(
-    kind: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    suffix: str,
+    magic: bytes,
+    kind: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     from typing import BinaryIO
 
     from tmid.images import save_new
 
-    out = tmp_path / "x.png"
+    out = tmp_path / ("x" + suffix)
     original = Path.open
 
     class BadClose:
@@ -117,9 +125,7 @@ def test_save_failure(
         assert "not created" in str(exc.value) and out.read_bytes() == b"winner"
     else:
         assert "incomplete" in str(exc.value)
-        assert out.read_bytes().startswith(
-            b"partial" if kind == "write" else b"\x89PNG"
-        )
+        assert out.read_bytes().startswith(b"partial" if kind == "write" else magic)
     out.unlink()
 
 
