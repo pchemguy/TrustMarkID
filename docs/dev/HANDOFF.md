@@ -1,13 +1,13 @@
 # TrustMarkID handoff
 
-## Phase 2 integration
+## Phase 3 — JPEG input and output
 
-Reviewed normalization, framing, the one-plan write path and classification against the stored type. All three delivery reviews passed. Default folding can make several inputs share the same ID. The README shows both forms of acme-co and advises previewing the stored value. No incorrect preview or control-character output was observed. See the [phase report](reports/phases/2/PHASE-REPORT.md) and [task list](TASKS.md). All phase 2 milestones and issues have closed. The working branch `phase/2-text-identifiers` returns to its creation parent `main`. No parent workflow is suspended.
+The previous baseline is published on `main`. This checkpoint records the start of the phase. Confirm its tracking associations before executing the first unchecked task. Use [AGENTS.md](../../AGENTS.md) for repository guidance.
 
-The merge parents are [10816d99](https://github.com/pchemguy/TrustMarkID/commit/10816d990e0cc2279596742014512d7cb0d1c452) on `main` and the reviewed phase tip [0dfd0366](https://github.com/pchemguy/TrustMarkID/commit/0dfd0366af38788183c286ec6c880adf35091bf8). Only the handoff differs from the reviewed phase tree.
+## Scope and branches
 
-## Release and continuation
+The maintainer requested full implementation of [T-001 through T-043](TASKS.md) and publication of each [planned release](PLAN.md). The stop is the verified publication of `v0.4.0`. Preserve the [accepted contracts](SPEC.md), [layout](layout.md) and [preparation decisions](DOCS_PREPARATION.md).
 
-The maintainer requested [all four phases](PLAN.md), through publication of `v0.4.0`. Verify the published merge, the release commit, installed package, tag and [v0.2.0 release](https://github.com/pchemguy/TrustMarkID/releases/tag/v0.2.0). These actions follow this checkpoint. Read Git and GitHub before retrying any pending step.
+Phase 3 covers T-029 through T-035 on `phase/3-jpeg`. Its creation parent and integration target are `main` at [cffdb0b2](https://github.com/pchemguy/TrustMarkID/commit/cffdb0b2e09262a7a700189ec915587c156ce58f). No parent workflow is suspended.
 
-After publication, branch from the verified release on `main` for phase 3. Verify its GitHub label, milestones and issue associations before task work.
+Verify the phase label, milestones, issues and associations before starting each phase. Reconcile GitHub with the latest published commits and [checklist](TASKS.md) before resuming. Each delivery milestone and phase review records test evidence and remaining limitations. Verify the merged wheel and attachment inventory before tagging and publishing.
