@@ -39,3 +39,9 @@ Reviewed [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) `3add7b39ea6279324
 The delegated review accepts the full 16-entry matrix, all three mismatch masks and strict classification. Verified the boundary hex values and unchanged four-bit offset independently. The specification review has no unresolved finding.
 
 Reviewed [FEATURE-SPEC.md](FEATURE-SPEC.md) `81eec845ebce54226db4a058a6f09b735a25e66f`, [FEATURE-SPEC-REVIEW-REPORT.md](FEATURE-SPEC-REVIEW-REPORT.md) `bb31402f0505abd4911b3a20b03b659790ae9167`.
+
+### FDOCS-006 · [#87](https://github.com/pchemguy/TrustMarkID/issues/87)
+
+Accepted one delivery phase for protected selectors, with exact codec vectors and installed command outcomes as separate exits. A dedicated review ties the two together.
+
+Reviewed [FEATURE-PLAN.md](FEATURE-PLAN.md) `1d1434b80dd9386a0222cba600a8d2ff50e01679`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `6600f13d5820458c4961a39714a46777c80faa7e`.
