@@ -419,3 +419,89 @@ def test_remove_parser(capsys: pytest.CaptureFixture[str]) -> None:
         assert main(["remove", *args]) == 2
         out, err = capsys.readouterr()
         assert not out and err
+
+
+@pytest.mark.parametrize("verb", ["check", "read"])
+@pytest.mark.parametrize(
+    "kind,value,status,scheme",
+    [
+        ("ASCII6", "007", "compatible", Scheme.BCH_SUPER),
+        ("UInt64", 18446744073709551615, "compatible", Scheme.BCH_4),
+        ("ASCII7", "a\n\\\x00", "compatible", Scheme.BCH_5),
+        (None, None, "incompatible", Scheme.BCH_3),
+        (None, None, "incompatible", None),
+        (None, None, "not-detected", None),
+    ],
+)
+def test_stats_json(
+    verb: str,
+    kind: str | None,
+    value: int | str | None,
+    status: str,
+    scheme: Scheme | None,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from tmid.codec import Kind
+    from tmid.model_p import ReadStats
+
+    limit = {
+        Scheme.BCH_SUPER: 8,
+        Scheme.BCH_5: 5,
+        Scheme.BCH_4: 4,
+        Scheme.BCH_3: 3,
+        None: None,
+    }[scheme]
+    fields = dict(
+        mean_abs_logit=9.25,
+        p10_abs_logit=1.5,
+        schema_min_abs_logit=0.75,
+        corrected_bits=3 if limit else None,
+        correction_capacity=limit,
+        ecc_utilization=3 / limit if limit else None,
+    )
+    result = ops.Identifier(Kind[kind], value) if kind else ops.InspectionStatus(status)
+    measured = MagicMock(return_value=(result, scheme, ReadStats(**fields)))
+    monkeypatch.setattr(ops, "inspect_with_stats", measured)
+    plain = MagicMock()
+    monkeypatch.setattr(ops, "inspect", plain)
+    args = ["--stats", "input.jpg"] if verb == "read" else ["input.jpg", "--stats"]
+    assert main([verb, *args]) == int(verb == "read" and kind is None)
+    measured.assert_called_once_with(Path("input.jpg"))
+    plain.assert_not_called()
+    out, err = capsys.readouterr()
+    assert not err and out.endswith("\n") and out.count("\n") == 1
+    expected = dict(status=status, scheme=scheme.name if scheme else None, stats=fields)
+    if verb == "read":
+        expected.update(identifier=str(value) if kind else None, encoding=kind)
+    assert json.loads(out) == expected
+
+
+@pytest.mark.parametrize("verb", ["check", "read"])
+def test_stats_errors(
+    verb: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main([verb, "--stats", "absent.png"]) == 3
+    out, err = capsys.readouterr()
+    assert not out and "absent.png" in err
+    measured = MagicMock(side_effect=ops.ModelError("statistics unavailable"))
+    monkeypatch.setattr(ops, "inspect_with_stats", measured)
+    assert main([verb, "sample.png", "--stats"]) == 3
+    out, err = capsys.readouterr()
+    assert not out and "statistics unavailable" in err
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--stats"],
+        ["check", "--stat", "abc"],
+        ["read", "--stats"],
+        ["embed", "--dry-run", "abc", "7", "--stats"],
+        ["remove", "--stats", "abc", "-o", "out.png"],
+    ],
+)
+def test_stats_usage(args: list[str], capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(args) == 2
+    out, err = capsys.readouterr()
+    assert not out and err

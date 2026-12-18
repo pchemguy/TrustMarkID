@@ -267,3 +267,130 @@ def test_saved_removal(
         "independent check",
         status.strip(),
     )
+
+
+def test_stats_packets() -> None:
+    """Inject known decisions before Adobe's real correction step."""
+    from contextlib import closing
+
+    import torch
+    from trustmark.datalayer import DataLayer
+
+    from tmid.codec import Scheme
+    from tmid.images import load
+    from tmid.model_p import ModelP
+
+    model = ModelP()
+    head = model._model.decoder.decoder
+    source = Path(__file__).parent / "fixtures" / "007.png"
+    with closing(load(source)) as im:
+        # A real PNG with a known codeword exercises capture without substitution.
+        got, stats = model.decode_with_stats(im)
+        assert (
+            got == model.decode(im) and got.detected and stats.correction_capacity == 8
+        )
+        for version, (scheme, limit) in enumerate(
+            zip(Scheme, (8, 5, 4, 3), strict=True)
+        ):
+            bits = "10" * (scheme.capacity // 2) + "1" * (scheme.capacity % 2)
+            original = DataLayer(100, False, version).encode_binary([bits])[0]
+            packet = original.copy()
+            packet[[1, scheme.capacity + 1]] = 1 - packet[[1, scheme.capacity + 1]]
+            logits = torch.tensor(
+                [float((2 * bit - 1) * (i + 1)) for i, bit in enumerate(packet)]
+            ).unsqueeze(0)
+            with head.register_forward_hook(lambda m, x, y, values=logits: values):
+                result, stats = model.decode_with_stats(im)
+            assert result.detected and result.bits == bits and result.scheme is scheme
+            assert (
+                stats.corrected_bits,
+                stats.correction_capacity,
+                stats.ecc_utilization,
+            ) == (2, limit, 2 / limit)
+            assert (
+                stats.mean_abs_logit == 50.5
+                and stats.p10_abs_logit == pytest.approx(10.9)
+            )
+            assert stats.schema_min_abs_logit == 99
+        assert model.decode(im) == got
+
+
+def test_installed_stats(
+    installed: tuple[Path, dict[str, str]], tmp_path: Path
+) -> None:
+    """Compare installed JSON against separately captured scores and known bits."""
+    import json
+
+    import numpy as np
+    from trustmark import TrustMark
+
+    adobe = TrustMark(
+        model_type="P",
+        use_ECC=True,
+        loadRemover=False,
+        verbose=False,
+        encoding_type=TrustMark.Encoding.BCH_SUPER,
+    )
+    original_bits = f"{0x64105C0000:040b}"
+    original = adobe.ecc.encode_binary([original_bits])[0]
+    source = Path(__file__).parent / "fixtures" / "007.png"
+    compressed = tmp_path / "recompressed.jpg"
+    with Image.open(source) as im:
+        im.save(compressed, quality=20)
+    plain = tmp_path / "unmarked.png"
+    with cover() as im:
+        im.save(plain)
+
+    def capture(module: object, inputs: object, output: object) -> None:
+        observed.append(output.detach().cpu().numpy()[0].copy())
+
+    for path, verb in [(source, "check"), (compressed, "read"), (plain, "read")]:
+        observed = []
+        with (
+            Image.open(path) as im,
+            adobe.decoder.decoder.register_forward_hook(capture),
+        ):
+            bits, detected, version = adobe.decode(im, MODE="binary")
+        (raw,) = observed
+        result = _run(installed, tmp_path, verb, "--stats", str(path))
+        assert not result.stderr and result.stdout.count("\n") == 1
+        record = json.loads(result.stdout)
+        stats = record["stats"]
+        values = np.abs(raw.astype(np.float64))
+        assert stats["mean_abs_logit"] == pytest.approx(float(values.mean()), abs=1e-5)
+        assert stats["p10_abs_logit"] == pytest.approx(
+            float(np.percentile(values, 10)), abs=1e-5
+        )
+        assert stats["schema_min_abs_logit"] == pytest.approx(
+            float(min(values[-2:])), abs=1e-5
+        )
+        if path == plain:
+            assert not detected and result.returncode == 1
+            assert record["status"] == "not-detected" and record["identifier"] is None
+            assert record["scheme"] is None
+            assert all(
+                stats[key] is None
+                for key in ("corrected_bits", "correction_capacity", "ecc_utilization")
+            )
+        else:
+            if path == compressed and (
+                not detected or version != 0 or bits != original_bits
+            ):
+                # Destructive compression can change the result across platforms.
+                assert (
+                    record["status"]
+                    == invoke(installed, tmp_path, "check", str(path)).strip()
+                )
+                assert result.returncode == int(record["status"] != "compatible")
+                continue
+            assert detected and bits == original_bits and version == 0
+            assert result.returncode == 0 and record["status"] == "compatible"
+            assert record["scheme"] == "BCH_SUPER"
+            if verb == "check":
+                assert "identifier" not in record and "encoding" not in record
+            else:
+                assert record["identifier"] == "007" and record["encoding"] == "ASCII6"
+            differences = int(np.count_nonzero((raw[:96] > 0) != original[:96]))
+            assert stats["corrected_bits"] == differences
+            assert stats["correction_capacity"] == 8
+            assert stats["ecc_utilization"] == differences / 8

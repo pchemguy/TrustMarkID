@@ -85,4 +85,34 @@ A failed inspection produces a diagnostic and exits 3 without reporting either o
 
 `tmid read` prints the stored ID and exits 0. It escapes a backslash as `\\` and each control character as `\xHH`. A missing or unsupported mark gives `not-detected` or `incompatible` on standard error and exits 1. Usage errors exit 2. Image or model failures exit 3.
 
+## Inspecting read quality
+
+Add `--stats` to either inspection command for one line of JSON. A plain `check` or `read` keeps its usual output.
+
+```console
+tmid check --stats marked.png
+tmid read --stats recipient.jpg
+```
+
+Both commands return `status`, `scheme` and `stats`. Only `read` includes `identifier` and `encoding`. Here is an illustrative result for a compressed copy.
+
+```json
+{"status":"compatible","scheme":"BCH_SUPER","identifier":"007","encoding":"ASCII6","stats":{"mean_abs_logit":7.1,"p10_abs_logit":2.3,"schema_min_abs_logit":7.4,"corrected_bits":3,"correction_capacity":8,"ecc_utilization":0.375}}
+```
+
+| Field in `stats` | Interpretation |
+| --- | --- |
+| `mean_abs_logit` | Average distance from the bit decision threshold across all 100 scores. |
+| `p10_abs_logit` | Linearly interpolated tenth percentile of those distances. A low value indicates weak decisions near the lower end. |
+| `schema_min_abs_logit` | Smaller absolute score of the last two bits that select the BCH scheme. |
+| `corrected_bits` | Number of payload and parity errors the BCH decoder corrected in this read. |
+| `correction_capacity` | Maximum correctable bit count for the detected scheme, respectively 8, 5, 4 and 3 for BCH_SUPER, BCH_5, BCH_4 and BCH_3. |
+| `ecc_utilization` | Fraction of the limit used. Three corrections out of eight give 0.375, or 37.5%. |
+
+Larger absolute scores indicate stronger model preferences. These measurements cannot give a probability that the ID is correct. An error in the scheme bits can select the wrong decoder. The correction count describes what that decoder did.
+
+A known scheme with a successful decode reports correction use even if the frame is incompatible. With no detection or an unknown scheme, `scheme` and the three correction fields are `null`. The signal measurements remain available. A measured zero means no corrections were needed.
+
+A completed `check --stats` exits 0. If `read --stats` cannot return an ID, it emits the JSON record with null ID and encoding and exits 1. Errors exit 2 or 3 with a diagnostic on standard error and no JSON. Measurement uses the current Adobe decoder internals in the same inference. A missing or malformed measurement causes a processing error.
+
 See the [project brief](docs/dev/PROJECT.md) for the intended scope. Development uses [SDD Manager](SDD-MANAGER.md). See the [AI-assisted development disclosure](AI_DISCLOSURE.md).

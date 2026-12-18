@@ -2,6 +2,10 @@
 
 ## Current gate
 
+**Ready.** The five-phase plan and physical layout cover the inspection contract. See [Revision 3](#revision-3) for the reviewed inputs and disposition.
+
+## Original gate at project preparation
+
 **Ready for human review of the layout.** The accepted [PLAN.md](PLAN.md) at `ffa9947d16016e0ecd5afe6d431ef9e089f8c792` and [layout.md](layout.md) at `e626331c5454354672a37ca3b9f3aeed6affee08` pass combined review. P1 and P2 remain resolved. [Revision 2](#revision-2) covers physical placement. The [decision record](DOCS_PREPARATION.md#decisions-and-evidence) tracks layout acceptance before task generation.
 
 The following inputs were checked at [2ec59b3a](https://github.com/pchemguy/TrustMarkID/commit/2ec59b3a564c9f179ae6085e998c3ee7adcd74a8). The specification review covers the same contract and design blobs. Its two findings were resolved before acceptance.
@@ -69,3 +73,9 @@ Parsed the Python declarations in DECOMPOSITION and checked one owner for each o
 The [configuration map](layout.md#build-and-test-configuration) resolves three discrepancies for implementation. Both pytest configurations point at the same source and test paths but differ on logging, import mode and strict checks. The type checker points at root `src` and the linter names `archive_stream` as first party. The runtime list declares only TrustMark despite direct Pillow use in the design. The layout centralizes these settings in `pyproject.toml`. Verify collection and logging from both working directories before retiring `tmid/pytest.ini`.
 
 This is a placement review. The candidate paths, build settings and pytest behavior still need implementation and execution. No unresolved placement decision blocks the next stage after human acceptance.
+
+## Revision 3
+
+Reviewed phase 5 against the incorporated specification. Its two delivery milestones separate numerical and Adobe API risks from the shared classifier and public JSON. The separate review milestone is excluded from delivery counts. Both integration tests and independent packet checks have named owners. The CLI, operations and adapter remain within the existing package. No new deployment step or tool is needed. Phases 1–4 retain their prior exits.
+
+Reviewed [SPEC](SPEC.md) `1be5570adfe53e2c244f52273380b7807003de3e`, [DECOMPOSITION](DECOMPOSITION.md) `7967e716e75aee2498f39f44fd74ed209448c1a3`, [PLAN](PLAN.md) `ae239f4a9cc93abab387f4095d25b57da5429091`, [layout](layout.md) `333c280fe7986ec64b446c92f6f19858212a6dc0`. Earlier resolved findings remain closed. No new blocker. The [accepted change](https://github.com/pchemguy/TrustMarkID/tree/cbf27ec132c832ebbbded0552f8cb126a8b378a9/docs/dev) supplies the feature contract and acceptance criteria.

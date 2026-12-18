@@ -4,7 +4,7 @@ The [`tmid` command line](PROJECT.md#working-with-an-image) is the public interf
 
 ## Command line and application operations
 
-The console entry point `tmid.cli:main` reads the process arguments when `argv` is omitted. It parses paths and options, keeps the identifier as a string so that `007` survives, and translates results and failures into output and exit status. The application exposes `inspect`, `embed` and `remove` to the CLI and re-exports the codec's `plan` function.
+The console entry point `tmid.cli:main` reads the process arguments when `argv` is omitted. It parses paths and options, keeps the identifier as a string so that `007` survives, and translates results and failures into output and exit status. The application exposes `inspect`, `inspect_with_stats`, `embed` and `remove` to the CLI and re-exports the codec's `plan` function.
 
 ```python
 def main(argv: Sequence[str] | None = None) -> int: ...
@@ -19,6 +19,8 @@ def plan(
 
 def inspect(source: Path) -> Inspection: ...
 
+def inspect_with_stats(source: Path) -> tuple[Inspection, Scheme | None, ReadStats]: ...
+
 def embed(
     source: Path, output: Path, plan: EncodingPlan, *, strength: float = 1.5
 ) -> None: ...
@@ -30,6 +32,7 @@ def remove(source: Path, output: Path) -> Inspection: ...
 | --- | --- |
 | `check` | Call `inspect` and report the classification. |
 | `read` | Call `inspect` and display the stored value only for a compatible identifier. |
+| `check --stats` and `read --stats` | Call `inspect_with_stats` once and serialize the [measured result](SPEC.md#read-statistics). |
 | `embed --dry-run` | Call `plan` and report the stored value, kind, required bits and scheme. Stop before image I/O and model initialization. |
 | `embed` | Call `plan` once. Pass the resulting plan and embedding strength to `embed`. A normal return means the saved copy passed verification. |
 | `remove` | Call `remove` and report whether the saved copy still contains a detectable watermark. |
@@ -71,6 +74,7 @@ class ModelP:
     ) -> None: ...
 
     def decode(self, image: Image) -> Detection: ...
+    def decode_with_stats(self, image: Image) -> tuple[Detection, ReadStats]: ...
     def encode(self, image: Image, bits: str, *, strength: float) -> Image: ...
     def remove(self, image: Image) -> Image: ...
 ```
@@ -98,6 +102,17 @@ def inspect_image(image: Image, model: ModelP) -> Inspection: ...
 `inspect` loads the source and calls `inspect_image`. Both writing operations transform the source, call `save_new`, reload the output with `load` and call `inspect_image` with the same model instance. Embedding raises `VerificationError` if the result differs from `plan.identifier`. Removal returns the inspection result. Both `INCOMPATIBLE` and a decoded identifier mean a watermark remains detectable.
 
 Image I/O reports file and image failures as `ImageError`. The adapter reports model initialization, capacity and inference failures as `ModelError`. Both propagate to the CLI as processing errors, including during readback. A failed inspection cannot establish that a mark is absent.
+
+## Read statistics
+
+The optional data path keeps the [model boundary](#image-io-and-model-adapter) and uses the same classifier as ordinary inspection.
+
+- `model_p.py` owns an immutable `ReadStats` containing the six scalar fields defined by the [statistics contract](SPEC.md#statistics-fields). `ModelP.decode_with_stats(image) -> tuple[Detection, ReadStats]` calls `decode` once. During that call a temporary forward hook on the instance's decoder records the 100 scores before thresholding. Detach them from the tensor and remove the hook on every exit.
+- With a known positive detection, use Adobe's packet split on those same hard decisions to locate the selected BCH decoder. Read the correction locations immediately and check the scheme and limit. No second inference, correction attempt, weight load or global hook is needed. A change in the required Adobe internals is a model failure for statistics only.
+- `operations.inspect_with_stats(source) -> tuple[Inspection, Scheme | None, ReadStats]` owns the image and model lifetime. The ordinary path and this path share the flag-first classification of a `Detection`. For a negative result discard any scheme hint. Only a valid typed identifier can supply a value.
+- `cli.py` serializes the classification, scheme and statistics. Only a statistics read includes the identifier and encoding fields. The command-line layer receives ordinary Python values and stays independent of Adobe and PyTorch.
+
+The existing `decode`, `inspect` and saved-copy interfaces remain unchanged. Ordinary reads and verification never access the extra model internals.
 
 ## Independent checks
 

@@ -9,10 +9,10 @@ Source names are relative to `tmid/src/tmid/`. Test names are relative to `tmid/
 | Component | Source | Owns | Focused tests |
 | --- | --- | --- | --- |
 | [Command line](SPEC.md#invocation) | `cli.py` | `main`, argument validation, help, output formatting, diagnostics and exit status | `test_cli.py` |
-| [Application](DECOMPOSITION.md#inspection-and-verification) | `operations.py` | `inspect`, `inspect_image`, `embed`, `remove`, image lifetime, `Inspection`, `InspectionStatus` and `VerificationError` | `test_operations.py` |
+| [Application](DECOMPOSITION.md#inspection-and-verification) | `operations.py` | `inspect`, `inspect_image`, `inspect_with_stats`, `embed`, `remove`, image lifetime, `Inspection`, `InspectionStatus` and `VerificationError` | `test_operations.py` |
 | [Identifier codec](DECOMPOSITION.md#identifier-codec) | `codec.py` | `plan`, `unpack`, `Kind`, `Identifier`, `Scheme`, `EncodingPlan`, `IdentifierError` and `PayloadError` | `test_codec.py` |
 | [Image I/O](SPEC.md#image-files) | `images.py` | Pillow file handling, `load`, `save_new` and `ImageError` for both PNG and JPEG | `test_images.py` |
-| [TrustMark adapter](SPEC.md#model-boundary) | `model_p.py` | `ModelP`, `Detection`, `ModelError`, Adobe version mapping and all model calls | `test_model_p.py` |
+| [TrustMark adapter](SPEC.md#model-boundary) | `model_p.py` | `ModelP`, `Detection`, `ReadStats`, `ModelError`, single-decode score capture, BCH measurements, Adobe version mapping and all model calls | `test_model_p.py` |
 
 Keep `__init__.py` free of initialization work and public re-exports. Follow the [dependency direction](ARCHITECTURE.md#responsibilities-and-dependencies) when placing shared code.
 

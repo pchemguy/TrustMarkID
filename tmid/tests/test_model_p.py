@@ -149,3 +149,165 @@ def test_remover_is_optional(adobe: MagicMock) -> None:
     adobe.return_value.decoder = None
     with pytest.raises(ModelError, match="decoder"):
         ModelP(remover=True)
+
+
+def test_read_stats() -> None:
+    from tmid.model_p import ReadStats, _summarize
+
+    scores = [(-1.0) ** i * i for i in range(100)]
+    assert _summarize(scores, (3, 8)) == ReadStats(49.5, 9.9, 98.0, 3, 8, 0.375)
+    assert _summarize(scores[::-1], None) == ReadStats(49.5, 9.9, 0.0, None, None, None)
+    # The two reserved version bits do not select the scheme.
+    scores[-4:] = [0.0, 0.0, -8.0, -2.5]
+    assert _summarize(scores, (0, 5)).schema_min_abs_logit == 2.5
+
+
+@pytest.mark.parametrize("capacity", [8, 5, 4, 3])
+def test_usage_bounds(capacity: int) -> None:
+    from tmid.model_p import _summarize
+
+    for used in (0, 1, capacity):
+        measured = _summarize([-4.0] * 100, (used, capacity))
+        assert measured.mean_abs_logit == measured.p10_abs_logit == 4.0
+        assert measured.corrected_bits == used
+        assert measured.correction_capacity == capacity
+        assert measured.ecc_utilization == used / capacity
+
+
+@pytest.mark.parametrize(
+    "scores",
+    [
+        [0.0] * 99,
+        [0.0] * 101,
+        *[[1.0] * 99 + [float(x)] for x in ("inf", "-inf", "nan")],
+    ],
+)
+def test_invalid_scores(scores: list[float]) -> None:
+    from tmid.model_p import _summarize
+
+    with pytest.raises(ValueError, match="scores"):
+        _summarize(scores, None)
+
+
+@pytest.mark.parametrize("corrections", [(-1, 3), (4, 3), (0, 0), (1, -1)])
+def test_invalid_corrections(corrections: tuple[int, int]) -> None:
+    from tmid.model_p import _summarize
+
+    with pytest.raises(ValueError, match="correction"):
+        _summarize([1.0] * 100, corrections)
+
+
+def _mock_scores(adobe: MagicMock, scores: list[float]) -> MagicMock:
+    impl = adobe.return_value
+    head = impl.decoder.decoder
+    output = MagicMock(shape=(1, 100))
+    output.detach.return_value.cpu.return_value.tolist.return_value = [scores]
+
+    def decode(image: Image.Image, MODE: str) -> tuple[str, bool, int]:
+        assert MODE == "binary"
+        hook = head.register_forward_hook.call_args.args[0]
+        assert hook(head, (image,), output) is None
+        return ("0" * 40, True, 0)
+
+    impl.decode.side_effect = decode
+    state = SimpleNamespace(t=8, errloc=[2, 41])
+    impl.ecc.raw_payload_split.return_value = (
+        8,
+        "",
+        "",
+        SimpleNamespace(ECCstate=state),
+        0,
+    )
+    return output
+
+
+def test_single_decode(adobe: MagicMock) -> None:
+    from tmid.model_p import ReadStats
+
+    model = ModelP()
+    impl = adobe.return_value
+    register = impl.decoder.decoder.register_forward_hook
+    _mock_scores(adobe, [-1.0, 1.0] * 49 + [-2.0, -4.0])
+    with Image.new("RGB", (12, 12)) as im:
+        detection, stats = model.decode_with_stats(im)
+        assert detection == Detection(True, "0" * 40, Scheme.BCH_SUPER)
+        assert stats == ReadStats(1.04, 1.0, 2.0, 2, 8, 0.25)
+        impl.decode.assert_called_once_with(im, MODE="binary")
+        impl.ecc.raw_payload_split.assert_called_once_with([0, 1] * 49 + [0, 0])
+        register.return_value.remove.assert_called_once_with()
+        impl.decode.side_effect = None
+        impl.decode.return_value = ("0" * 40, True, 0)
+        assert model.decode(im) == detection
+        assert register.call_count == 1
+
+
+@pytest.mark.parametrize("flag,version", [(False, 0), (False, -1), (True, 99)])
+def test_unavailable_corrections(adobe: MagicMock, flag: bool, version: int) -> None:
+    impl = adobe.return_value
+    _mock_scores(adobe, [3.0] * 100)
+    decode = impl.decode.side_effect
+
+    def outcome(image: Image.Image, MODE: str) -> tuple[str, bool, int]:
+        decode(image, MODE)
+        return "bad", flag, version
+
+    impl.decode.side_effect = outcome
+    with Image.new("RGB", (12, 12)) as im:
+        got, stats = ModelP().decode_with_stats(im)
+    assert got.detected is flag
+    assert stats.mean_abs_logit == 3
+    assert (stats.corrected_bits, stats.correction_capacity, stats.ecc_utilization) == (
+        None,
+        None,
+        None,
+    )
+    impl.ecc.raw_payload_split.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        "inference",
+        "missing",
+        "multiple",
+        "shape",
+        "nan",
+        "wrong-scheme",
+        "wrong-limit",
+        "bad-locations",
+        "missing-bch",
+    ],
+)
+def test_statistics_failure(adobe: MagicMock, case: str) -> None:
+    impl = adobe.return_value
+    output = _mock_scores(adobe, [float("nan") if case == "nan" else 1.0] * 100)
+    decode = impl.decode.side_effect
+    if case == "inference":
+        impl.decode.side_effect = RuntimeError("bad image")
+    if case == "missing":
+        impl.decode.side_effect = None
+        impl.decode.return_value = ("", False, -1)
+    if case == "multiple":
+
+        def twice(image: Image.Image, MODE: str) -> tuple[str, bool, int]:
+            decode(image, MODE)
+            return decode(image, MODE)
+
+        impl.decode.side_effect = twice
+    if case == "shape":
+        output.shape = (100, 1)
+    split = impl.ecc.raw_payload_split.return_value
+    if case == "wrong-scheme":
+        impl.ecc.raw_payload_split.return_value = (*split[:-1], 1)
+    if case == "wrong-limit":
+        impl.ecc.raw_payload_split.return_value = (3, *split[1:])
+    if case == "bad-locations":
+        split[3].ECCstate.errloc = [0] * 9
+    if case == "missing-bch":
+        impl.ecc = None
+    with (
+        Image.new("RGB", (12, 12)) as im,
+        pytest.raises(ModelError, match="statistics"),
+    ):
+        ModelP().decode_with_stats(im)
+    impl.decoder.decoder.register_forward_hook.return_value.remove.assert_called_once_with()

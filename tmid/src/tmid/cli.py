@@ -5,6 +5,7 @@ import json
 import math
 import sys
 from collections.abc import Sequence
+from dataclasses import asdict
 from pathlib import Path
 
 from . import operations as ops
@@ -27,11 +28,16 @@ def _parser() -> argparse.ArgumentParser:
     check = commands.add_parser(
         "check", help="classify a PNG or JPEG watermark", allow_abbrev=False
     )
-    check.add_argument("image", type=Path)
     read = commands.add_parser(
         "read", help="read an ID from a PNG or JPEG", allow_abbrev=False
     )
-    read.add_argument("image", type=Path)
+    for command in (check, read):
+        command.add_argument("image", type=Path)
+        command.add_argument(
+            "--stats",
+            action="store_true",
+            help="report the result, signal magnitudes and BCH correction use as JSON",
+        )
     embed = commands.add_parser(
         "embed", allow_abbrev=False, help="embed an ID in a new PNG or JPEG"
     )
@@ -77,6 +83,22 @@ def _printable(value: str | int) -> str:
     )
 
 
+def _report_stats(image: Path, *, read: bool) -> int:
+    result, scheme, stats = ops.inspect_with_stats(image)
+    record: dict[str, object] = {
+        "status": "compatible" if isinstance(result, ops.Identifier) else result.value,
+        "scheme": scheme.name if scheme else None,
+        "stats": asdict(stats),
+    }
+    if read:
+        if isinstance(result, ops.Identifier):
+            record.update(identifier=str(result.value), encoding=result.kind.name)
+        else:
+            record.update(identifier=None, encoding=None)
+    print(json.dumps(record, allow_nan=False))
+    return int(read and not isinstance(result, ops.Identifier))
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Print the command result and return its process exit status."""
     try:
@@ -89,6 +111,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         if args.command in ("check", "read"):
+            if args.stats:
+                return _report_stats(args.image, read=args.command == "read")
             result = ops.inspect(args.image)
             if isinstance(result, ops.Identifier):
                 print(
