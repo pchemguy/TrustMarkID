@@ -16,7 +16,7 @@ The [delivery plan](FEATURE-PLAN.md) defines exits. Apply the [review and releas
         - [x] T-046 — Share classification between plain and measured reads
 
             _Requires T-045._ Implement `inspect_with_stats` in `operations.py` and verify the [component contracts](FEATURE_DECOMPOSITION.md#read-statistics) in `test_operations.py`. Check flag precedence, incompatible frames with known and unknown schemes, typed matches, one model and cleanup on failure. Preserve saved-copy inspection.
-        - [ ] T-047 — Report statistics from check and read
+        - [x] T-047 — Report statistics from check and read
 
             _Requires T-046._ Expose `--stats` in `cli.py` and help. In `test_cli.py` compare both [result shapes](FEATURE-SPEC.md#read-statistics), all statuses and streams, escaping, large integers and option placement. Reject the option on writers. Recheck ordinary output.
         - [ ] T-048 — Verify installed statistics on saved images
