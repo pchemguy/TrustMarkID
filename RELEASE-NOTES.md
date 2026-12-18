@@ -1,13 +1,13 @@
 ## Highlights
 
-TrustMarkID uses a four-bit protected prefix. Its high bit is the XOR of the two TrustMark version bits that select the ECC scheme. The other three bits identify the data type. A UInt64 payload uses prefix `1010` with `BCH_4`.
+TrustMarkID stores the two ECC scheme bits and two type bits in the protected `sstt` prefix. The four type codes represent ASCII5, unsigned integers, ASCII6 and ASCII7. The scheme determines integer width. `BCH_SUPER` carries UInt36 and `BCH_4` carries UInt64.
 
 ## Installation
 
-Use Python 3.11 or newer. From a checkout of `v0.6.0`, run `python -m pip install .` and then `tmid --help`. This source release has no uploaded attachments. The first image operation may download Adobe model P weights. Previewing an ID needs no weights.
+From the `v0.7.0` source tree, use Python 3.11 or newer and run `python -m pip install .` followed by `tmid --help`. The first image operation may download Adobe model P weights. A dry run needs no image or weights. The GitHub release distributes source without uploaded attachments.
 
 ## Interpretation and limits
 
-If Adobe detects a watermark but the prefix disagrees with the scheme, `tmid check` reports `incompatible` and exits 0. `tmid read` withholds the ID and exits 1. With `--stats`, both commands report the detected scheme and measurements. Embedding fails verification for such a mark and removal reports `detected`. Both commands retain the output copy.
+TrustMarkID requires an exact match between the protected selector and the detected scheme. A mismatch in either or both bits yields `incompatible`. `check` exits 0 and `read` withholds the identifier and exits 1. Both measured commands retain the detected scheme and available BCH statistics. A mismatched saved copy fails embedding verification and counts as a detection for removal.
 
-A single selector bit flip changes the expected parity. Two flips preserve it. Adobe can fail to recover the mark or recover a different payload. Parity cannot repair the selector or authenticate the image.
+The check depends on the recovered prefix. It cannot correct the selector or authenticate an image. Adobe may fail to detect a mark or recover another valid frame.

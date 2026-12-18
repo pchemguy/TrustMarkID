@@ -152,27 +152,51 @@ def test_text_copies(
     )
 
 
+@pytest.mark.parametrize(
+    "version,scheme,capacity", [(2, "BCH_4", 4), (0, "BCH_SUPER", 8)]
+)
 def test_installed_selector_mismatch(
-    installed: tuple[Path, dict[str, str]], tmp_path: Path
+    installed: tuple[Path, dict[str, str]],
+    tmp_path: Path,
+    version: int,
+    scheme: str,
+    capacity: int,
 ) -> None:
-    """BCH succeeds but the protected prefix disagrees with selector 10."""
+    """Require a real positive BCH decode with one or both selectors wrong."""
     import json
 
     from trustmark import TrustMark
 
-    source = Path(__file__).parent / "fixtures" / "parity-mismatch.png"
+    adobe = TrustMark(
+        model_type="P",
+        use_ECC=True,
+        loadRemover=False,
+        verbose=False,
+        encoding_type=TrustMark.Encoding.BCH_SUPER,
+    )
+    if version == 2:
+        source = Path(__file__).parent / "fixtures" / "parity-mismatch.png"
+        expected = "0010" + f"{1 << 36:064b}"
+    else:
+        # Valid ASCII6 "007" field, but ss=11 in a packet whose version ends in 00.
+        source = tmp_path / "double-mismatch.png"
+        expected = f"{0xE4105C0000:040b}"
+        with (
+            cover() as im,
+            adobe.encode(im, expected, MODE="binary", WM_STRENGTH=1.5) as marked,
+        ):
+            marked.save(source)
     before = source.read_bytes()
-    adobe = TrustMark(model_type="P", use_ECC=True, loadRemover=False, verbose=False)
     with Image.open(source) as im:
-        bits, detected, version = adobe.decode(im, MODE="binary")
-    assert detected and version == 2 and bits == "0010" + f"{1 << 36:064b}"
+        bits, detected, selected = adobe.decode(im, MODE="binary")
+    assert detected and selected == version and bits == expected
     assert invoke(installed, tmp_path, "check", str(source)) == "incompatible\n"
     result = _run(installed, tmp_path, "read", "--stats", str(source))
     assert result.returncode == 1 and not result.stderr
     record = json.loads(result.stdout)
-    assert record["status"] == "incompatible" and record["scheme"] == "BCH_4"
+    assert record["status"] == "incompatible" and record["scheme"] == scheme
     assert record["identifier"] is None and record["encoding"] is None
-    assert record["stats"]["correction_capacity"] == 4
+    assert record["stats"]["correction_capacity"] == capacity
     assert source.read_bytes() == before
 
 

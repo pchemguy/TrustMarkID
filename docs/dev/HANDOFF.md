@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 7.1 — Protected prefix
+## Milestone 7.2 — Inspection and saved copies
 
-The codec and full prefix matrix pass 157 focused cases and 358 offline tests. Adobe corrected all 384 individual protected-bit errors in the independent packet check. [Review](features/003_3db9529-sstt/7.1.md). Proceed to T-057 after milestone closure.
+Both readers and writers enforce selector equality. The isolated installation, 368 offline tests and three focused live cases pass. [Review](features/003_3db9529-sstt/7.2.md). Proceed to T-059 after milestone closure.
 
 ## Scope and control
 
