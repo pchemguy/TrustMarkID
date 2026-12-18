@@ -111,14 +111,14 @@ A **logit** is the raw, signed score that model P produces for one bit. Before e
 | `correction_capacity` | Maximum number of bit errors the detected scheme can correct. |
 | `ecc_utilization` | Fraction of the limit used. Three corrections out of eight give 0.375, or 37.5%. |
 
-TrustMark allocates four version bits at the end of each 100-bit watermark. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L65) ignores the first two and uses only the last two to select the ECC scheme.
+TrustMark allocates four version bits at the end of each 100-bit watermark. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L65) ignores the first two and uses only the last two to select the ECC scheme. In the table, each `x` represents an ignored bit that can be either `0` or `1`.
 
-| Last two version bits | ECC scheme | Payload capacity (bits) | ECC bits | Correction capacity (bits) |
+| Version bits | ECC scheme | Payload capacity (bits) | ECC bits | Correction capacity (bits) |
 | --- | --- | ---: | ---: | ---: |
-| `00` | `BCH_SUPER` | 40 | 56 | 8 |
-| `01` | `BCH_5` | 61 | 35 | 5 |
-| `10` | `BCH_4` | 68 | 28 | 4 |
-| `11` | `BCH_3` | 75 | 21 | 3 |
+| `xx00` | `BCH_SUPER` | 40 | 56 | 8 |
+| `xx01` | `BCH_5` | 61 | 35 | 5 |
+| `xx10` | `BCH_4` | 68 | 28 | 4 |
+| `xx11` | `BCH_3` | 75 | 21 | 3 |
 
 An error in either of the last two bits can select the wrong BCH decoder. The correction count describes what that decoder did.
 
