@@ -15,3 +15,9 @@ The maintainer requested the XOR of the two significant Adobe version bits in th
 Verified the main baseline, clean worktree, global campaign sequence, completed phase 5 and published v0.5.0. GitHub milestone 20 contains the nine qualified issues #68–76. The separate provenance setup remains in place. The delegated scope covers the brief through verified release.
 
 Reviewed [PROJECT.md](PROJECT.md) `cb65e77652a420be90b296c630f1f5360556d4d4`, [ARCHITECTURE.md](ARCHITECTURE.md) `f0e50c6410353b6944473b2c39bb887f63fa584e`, [DECOMPOSITION.md](DECOMPOSITION.md) `7967e716e75aee2498f39f44fd74ed209448c1a3`, [SPEC.md](SPEC.md) `1be5570adfe53e2c244f52273380b7807003de3e`, [PAYLOAD.md](spec/PAYLOAD.md) `99151d297c23412faea72fbe5972fdac40ed39b6`, [PLAN.md](PLAN.md) `ae239f4a9cc93abab387f4095d25b57da5429091`, [layout.md](layout.md) `333c280fe7986ec64b446c92f6f19858212a6dc0`, [TASKS.md](TASKS.md) `d8b92e231fd39a61a641d02208147efdba26d644`.
+
+### FDOCS-002 · [#69](https://github.com/pchemguy/TrustMarkID/issues/69)
+
+Accepted the feature brief under the maintainer's explicit delegation. The protected bit checks the two unprotected scheme decisions after Adobe decoding. A disagreement suppresses the ID without discarding detection or observed statistics. The prefix remains four bits, avoiding a capacity tradeoff. No compatibility exception is authorized.
+
+Reviewed [FEATURE.md](FEATURE.md) `bc2fd000f2ba345aba56d37628e25e5269507174`, [PROJECT.md](PROJECT.md) `cb65e77652a420be90b296c630f1f5360556d4d4`, [PAYLOAD.md](spec/PAYLOAD.md) `99151d297c23412faea72fbe5972fdac40ed39b6`.
