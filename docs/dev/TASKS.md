@@ -145,7 +145,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 - [ ] Phase 4 — Watermark removal
     - [ ] Milestone 4.1 — Exercise the remover
-        - [ ] T-036 — Load and call the remover only on request
+        - [x] T-036 — Load and call the remover only on request
 
             _Requires T-035._ Implement `ModelP.remove` and conditional remover loading in `model_p.py`. Verify `loadRemover=True` and the Adobe call to `remove_watermark` with its own strength default. Require a separate output image, preserve the borrowed input and check missing weights and inference failures. Confirm the other commands still work without remover weights.
         - [ ] T-037 — Inspect real remover output with the same model
