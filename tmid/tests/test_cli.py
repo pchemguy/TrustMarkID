@@ -132,3 +132,38 @@ def test_early_rejection(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> 
     assert main(["embed", "missing", "18446744073709551616", "-o", str(dst)]) == 2
     assert not dst.exists()
     assert not capsys.readouterr().out
+
+
+def test_copy_retained(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from unittest.mock import MagicMock
+
+    from PIL import Image
+
+    from tmid import operations as ops
+    from tmid.model_p import Detection
+
+    source, dest = tmp_path / "source.png", tmp_path / "out.png"
+    with Image.new("RGB", (20, 20), "green") as sample:
+        sample.save(source)
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    model = factory.return_value
+    model.encode.side_effect = lambda im, *args, **kwargs: im.copy()
+    model.decode.return_value = Detection(False, "", None)
+    args = ["embed", str(source), "5", "-o", str(dest)]
+    assert main(args) == 1
+    out, err = capsys.readouterr()
+    assert not out and str(dest) in err and "created" in err
+    before = dest.read_bytes()
+    assert main(args) == 3
+    out, err = capsys.readouterr()
+    assert not out and str(dest) in err and "not created" in err
+    assert dest.read_bytes() == before and model.decode.call_count == 1
+    dest.unlink()
+    model.decode.side_effect = ops.ModelError("decode failure")
+    assert main(args) == 3
+    out, err = capsys.readouterr()
+    assert not out and str(dest) in err and "created" in err and "decode failure" in err
+    assert dest.is_file()

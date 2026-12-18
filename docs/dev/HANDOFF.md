@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 1.2 — Read a known mark
+## Milestone 1.3 — Mark a copy
 
-The [review](reports/phases/1/1.2.md) passed with T-011. Continue with T-012 after milestone closure. Confirm publication and the issue and milestone states before advancing.
+The [review](reports/phases/1/1.3.md) passed with T-017. Continue with T-018 after milestone closure. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 

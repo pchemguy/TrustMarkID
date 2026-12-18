@@ -51,7 +51,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-011 — Review PNG inspection and live decoding
 
             _Requires T-006, T-007, T-008, T-009, T-010._ Apply the milestone review to PNG loading, the adapter and `read`. Retain a known marked sample with its origin and expected result. Confirm the live read and the failure matrix separately. Commit [1.2.md](reports/phases/1/1.2.md) and the handoff.
-    - [ ] Milestone 1.3 — Mark a copy
+    - [x] Milestone 1.3 — Mark a copy
         - [x] T-012 — Encode the exact protected frame
 
             _Requires T-011._ Add `ModelP.encode` in `model_p.py`. Assert the plan's scheme in `encoding_type` and `MODE="binary"`. Check that `WM_STRENGTH` receives `1.5` or an override unchanged. Compare the plan length, contract capacity and Adobe `schemaCapacity()`. Require `ModelError` on a mismatch before encoding or creating a file. Check that the adapter returns a separate image.
@@ -67,9 +67,9 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-016 — Prepare the numeric PNG release candidate
 
             _Requires T-015._ Prepare the `v0.1.0` release candidate. Verify the installed preview, embed and read example and document numeric-only support. Cover the independent empty-inventory check, including rejection of an extensionless versioned upload. Place any development utility in `tools/` and document invocation, dependencies, inputs, outputs and side effects in `tools/README.md`.
-        - [ ] T-017 — Review verified PNG embedding
+        - [x] T-017 — Review verified PNG embedding
 
-            _Requires T-012, T-013, T-014, T-015, T-016._ Apply the milestone review to the complete writer, file safety and candidate installation. Check that existing copies survive collisions and every failed save or verification reports the correct status and destination state. Commit `docs/dev/reports/phases/1/1.3.md` and the handoff.
+            _Requires T-012, T-013, T-014, T-015, T-016._ Apply the milestone review to the complete writer, file safety and candidate installation. Check that existing copies survive collisions and every failed save or verification reports the correct status and destination state. Commit [1.3.md](reports/phases/1/1.3.md) and the handoff.
     - [ ] Milestone 1.4 — Phase review
         - [ ] T-018 — Review, test and report phase 1
 
