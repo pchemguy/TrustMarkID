@@ -14,7 +14,7 @@ GitHub [milestone 16](https://github.com/pchemguy/TrustMarkID/milestone/16) and 
 
 ## Decisions
 
-The user specified the five named measurements and ECC utilization. Output placement, missing values, precision and compatibility checks are delegated to this campaign.
+The brief fixes an opt-in JSON record and preserves unflagged behavior. The agent selected a single stdout object for scripting, raw signal magnitudes for one inference and a ratio for ECC utilization. Absence of a successful BCH read cannot justify a zero correction count. The three signal measurements remain useful even then.
 
 The [project](PROJECT.md), [architecture](ARCHITECTURE.md), [component design](DECOMPOSITION.md), [specification](SPEC.md), [plan](PLAN.md), [layout](layout.md) and [tasks](TASKS.md) at the opening commit govern retained behavior. Active changes live alongside these sources. The [documentation checklist](FEATURE_DOCS_TASKS.md) owns the preparation checkoffs.
 
@@ -23,7 +23,8 @@ The [project](PROJECT.md), [architecture](ARCHITECTURE.md), [component design](D
 | Stage | Source, decision and review |
 | --- | --- |
 | FDOCS-001 | Verified the clean v0.4.0 baseline, integrated manual provenance, published branch ancestry, reusable package layout, absence of another active feature and all nine campaign associations. Earlier releases and tasks remain closed. |
+| FDOCS-002 | [FEATURE](FEATURE.md) `39a236e2f9721132aa68bc9bbb8a648987fd353f`. Accepted under the delegated scope. Both readers need signal and correction measurements without an extra decode or changes to the writer. A classification must not expose an identifier. |
 
 ## Pending transitions
 
-Next step is FDOCS-002 after verified publication and issue closure. Verify hosted state before proceeding. No unresolved scope decision.
+Next step is FDOCS-003 after verified publication and issue closure. Verify hosted state before proceeding. No unresolved scope decision.
