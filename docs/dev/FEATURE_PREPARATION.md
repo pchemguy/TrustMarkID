@@ -27,3 +27,9 @@ Reviewed [FEATURE.md](FEATURE.md) `086177330052c31ead144290f60ce511dae076b4`.
 The codec owns selector comparison and field interpretation. The adapter reports the independently detected scheme. Each command uses shared classification. The delegated review confirms that a detected mismatch withholds the ID and preserves available BCH measurements.
 
 Reviewed [FEATURE_ARCHITECTURE.md](FEATURE_ARCHITECTURE.md) `2b9f1795a8b851c31bd425dad5dbd5b5c65dd8f9`, [ARCHITECTURE.md](ARCHITECTURE.md) `c8cfa8ad059590bf834063df33aa4d6cbb41c690`.
+
+### FDOCS-004 · [#85](https://github.com/pchemguy/TrustMarkID/issues/85)
+
+Accepted the component design. The four wire codes represent five distinct typed identifiers, so a shared integer code must preserve distinct UInt36 and UInt64 identities. Validation precedes dispatch. Keep error handling and statistics at their existing component boundaries.
+
+Reviewed [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) `3add7b39ea6279324ec224495df9ded8eac99fad`, [DECOMPOSITION.md](DECOMPOSITION.md) `44c488200af5d33437a507dccc84d451ef1f3176`.
