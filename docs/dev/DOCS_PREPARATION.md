@@ -30,14 +30,21 @@ Before implementing each eligible phase, verify the phase label, milestones, tas
 | Pass 1 | Status |
 | --- | --- |
 | DOCS-001 | Published [78271e4b](https://github.com/pchemguy/TrustMarkID/commit/78271e4b8e743d3c9c428cb612df8948c4c1aa00). Verified its branch, parent and tree, then confirmed [issue 1](https://github.com/pchemguy/TrustMarkID/issues/1) closed as completed with evidence. |
-| DOCS-002 | The maintainer accepted [PROJECT.md](PROJECT.md) as presented in [e679c5b2](https://github.com/pchemguy/TrustMarkID/commit/e679c5b2c891bfd1922cc34b28fe668a91f4ddf6), blob `a621be9e9e4d8213c09c40a3dd5398e058677549`. The accepted brief has no child documents. |
-| DOCS-003 through DOCS-009 | No decisions yet. |
+| DOCS-002 | The maintainer accepted [PROJECT.md](PROJECT.md) as presented in [e679c5b2](https://github.com/pchemguy/TrustMarkID/commit/e679c5b2c891bfd1922cc34b28fe668a91f4ddf6), blob `a621be9e9e4d8213c09c40a3dd5398e058677549`. Verified [approval commit 4ecf8086](https://github.com/pchemguy/TrustMarkID/commit/4ecf80860204852ec6b701468c1c86af24365c53) and [issue 2](https://github.com/pchemguy/TrustMarkID/issues/2) closed as completed with evidence. |
+| DOCS-003 | [ARCHITECTURE.md](ARCHITECTURE.md), blob `a4cee17d0bf6b997b8752eb02003f40cd309fbd4`, proposed for human review. No child documents. [Issue 3](https://github.com/pchemguy/TrustMarkID/issues/3) remains open. |
+| DOCS-004 through DOCS-009 | No decisions yet. |
 
 ### Brief review
 
 Checked the four commands, identifier priorities and preservation switches, saved-image checks and detection limits against the exploration notes. Recalculated the text limits for all four protected capacities and the bit counts and scheme choices for all 11 examples, including the 76-bit rejection. Checked the cited [capacity table](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/CONFIG.md#L49-L60), [model P strength adjustment](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/trustmark.py#L465-L487) and [binary input handling](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L118-L125). These are document and source checks. Image operations have yet to be implemented or tested.
 
 The acceptance includes both file handling decisions. A dry run requires neither model weights nor an output path. Embedding and removal refuse to overwrite an existing destination. The detailed format, padding rules and acceptance examples remain in the notes for subsequent design work.
+
+### Architecture review
+
+Traced all four commands and the dry run against the accepted brief and exploration notes. Checked ownership of normalization, framing, scheme selection, model settings, image files and verification. The inspection path separates processing errors, no detection and both kinds of positive detection. The same distinction lets removal report a surviving watermark even when its identifier cannot be decoded.
+
+Checked the linked Adobe sources for model initialization, scheme capacity, binary input handling and strength scaling. The proposal keeps model loading outside the codec and uses exclusive file creation to enforce the overwrite policy. An output can be visible before verification completes. This is a design review. No model inference or filesystem behavior has been tested.
 
 ## Initialization
 
@@ -49,4 +56,4 @@ The starting point is `main` at `f40226c9f4896cbe74852f905d774962ef3d8be8`.
 
 ## Pending transitions
 
-Verify publication of the accepted brief, then close [issue 2](https://github.com/pchemguy/TrustMarkID/issues/2) with evidence and confirm its state before preparing the architecture proposal.
+Verify publication of the architecture proposal and pause for human review. Before component design, publish and verify the accepted architecture with its decision and checked task, then close and verify [issue 3](https://github.com/pchemguy/TrustMarkID/issues/3).
