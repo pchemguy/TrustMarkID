@@ -45,3 +45,9 @@ Reviewed [FEATURE-SPEC.md](FEATURE-SPEC.md) `81eec845ebce54226db4a058a6f09b735a2
 Accepted one delivery phase for protected selectors, with exact codec vectors and installed command outcomes as separate exits. A dedicated review ties the two together.
 
 Reviewed [FEATURE-PLAN.md](FEATURE-PLAN.md) `1d1434b80dd9386a0222cba600a8d2ff50e01679`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `6600f13d5820458c4961a39714a46777c80faa7e`.
+
+### FDOCS-007 · [#88](https://github.com/pchemguy/TrustMarkID/issues/88)
+
+The main layout assigns all required responsibilities and tests. Reuse that allocation and name both protected selector bits explicitly in its codec description. The combined review confirms coverage and no outstanding issue.
+
+Reviewed [layout.md](layout.md) `39db591b1b1be6a45fb1a42d2a82c90025008eb5`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `86cb928fccb50823ab85b2b9f53a6ee5b7e38560`.
