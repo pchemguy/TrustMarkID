@@ -71,3 +71,40 @@ def test_model_failures(adobe: MagicMock) -> None:
     adobe.side_effect = ImportError("torch")
     with pytest.raises(ModelError, match="torch"):
         ModelP()
+
+
+@pytest.mark.parametrize(
+    "scheme,strength", [(Scheme.BCH_SUPER, 1.5), (Scheme.BCH_4, 0.8)]
+)
+def test_encode(adobe: MagicMock, scheme: Scheme, strength: float) -> None:
+    model = ModelP(scheme=scheme)
+    assert adobe.call_args.kwargs["encoding_type"] == getattr(
+        adobe.Encoding, scheme.name
+    )
+    impl = adobe.return_value
+    impl.schemaCapacity.return_value = scheme.capacity
+    bits = "0" * scheme.capacity
+    with Image.new("RGB", (20, 20)) as original, original.copy() as copy:
+        impl.encode.return_value = copy
+        assert model.encode(original, bits, strength=strength) is copy
+        impl.encode.assert_called_once_with(
+            original, bits, MODE="binary", WM_STRENGTH=strength
+        )
+        impl.encode.return_value = original
+        with pytest.raises(ModelError):
+            model.encode(original, bits, strength=strength)
+
+
+@pytest.mark.parametrize("count,capacity", [(39, 40), (41, 40), (40, 61), (61, 61)])
+def test_never_truncate(adobe: MagicMock, count: int, capacity: int) -> None:
+    adobe.return_value.schemaCapacity.return_value = capacity
+    with Image.new("RGB", (6, 6)) as im, pytest.raises(ModelError, match="capacity"):
+        ModelP(scheme=Scheme.BCH_SUPER).encode(im, "1" * count, strength=1.5)
+    adobe.return_value.encode.assert_not_called()
+
+
+def test_encoder_required_for_write(adobe: MagicMock) -> None:
+    adobe.return_value.encoder = None
+    ModelP()
+    with pytest.raises(ModelError, match="encoder"):
+        ModelP(scheme=Scheme.BCH_4)

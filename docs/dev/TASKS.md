@@ -52,7 +52,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
             _Requires T-006, T-007, T-008, T-009, T-010._ Apply the milestone review to PNG loading, the adapter and `read`. Retain a known marked sample with its origin and expected result. Confirm the live read and the failure matrix separately. Commit [1.2.md](reports/phases/1/1.2.md) and the handoff.
     - [ ] Milestone 1.3 — Mark a copy
-        - [ ] T-012 — Encode the exact protected frame
+        - [x] T-012 — Encode the exact protected frame
 
             _Requires T-011._ Add `ModelP.encode` in `model_p.py`. Assert the plan's scheme in `encoding_type` and `MODE="binary"`. Check that `WM_STRENGTH` receives `1.5` or an override unchanged. Compare the plan length, contract capacity and Adobe `schemaCapacity()`. Require `ModelError` on a mismatch before encoding or creating a file. Check that the adapter returns a separate image.
         - [ ] T-013 — Create PNG destinations exclusively

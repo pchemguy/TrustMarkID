@@ -43,11 +43,23 @@ class ModelP:
         with _model_call("initialization"):
             factory = import_module("trustmark").TrustMark
             self._versions = {getattr(factory.Encoding, s.name): s for s in Scheme}
+            self._scheme = scheme
+            options = (
+                {"encoding_type": getattr(factory.Encoding, scheme.name)}
+                if scheme
+                else {}
+            )
             self._model = factory(
-                model_type="P", use_ECC=True, loadRemover=False, verbose=False
+                model_type="P",
+                use_ECC=True,
+                loadRemover=False,
+                verbose=False,
+                **options,
             )
             if self._model.decoder is None:
                 raise ValueError("missing decoder weights")
+            if scheme is not None and self._model.encoder is None:
+                raise ValueError("missing encoder weights")
 
     def decode(self, image: Image.Image) -> Detection:
         """Leave malformed bit strings for inspection to classify."""
@@ -63,3 +75,20 @@ class ModelP:
             ):
                 raise ValueError("invalid decode response types")
             return Detection(flag, bits, self._versions.get(version))
+
+    def encode(self, image: Image.Image, bits: str, *, strength: float) -> Image.Image:
+        """Validate exact protected length before Adobe can truncate or pad."""
+        with _model_call("encode"):
+            scheme = self._scheme
+            if (
+                scheme is None
+                or len(bits) != scheme.capacity
+                or self._model.schemaCapacity() != scheme.capacity
+            ):
+                raise ValueError("protected payload capacity mismatch")
+            result = self._model.encode(
+                image, bits, MODE="binary", WM_STRENGTH=strength
+            )
+            if not isinstance(result, Image.Image) or result is image:
+                raise ValueError("expected a separate encoded image")
+            return result
