@@ -232,3 +232,57 @@ def test_printable_read(
     monkeypatch.setattr(ops, "inspect", lambda path: ops.Identifier(Kind.ASCII7, value))
     assert main(["read", "sample.png"]) == 0
     assert capsys.readouterr() == (printed + "\n", "")
+
+
+@pytest.mark.parametrize(
+    "flags,stored,kind,required,capacity,strength",
+    [
+        ([], "ACME_CO", "ASCII5", 40, 40, 1.5),
+        (["--keep-dashes", "--strength", "0.8"], "ACME-CO", "ASCII6", 46, 61, 0.8),
+        (["--case-sensitive"], "acme-co", "ASCII7", 54, 61, 1.5),
+    ],
+)
+def test_embed_uses_preview(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    flags: list[str],
+    stored: str,
+    kind: str,
+    required: int,
+    capacity: int,
+    strength: float,
+) -> None:
+    src, dest = tmp_path / "input.png", tmp_path / "copy.png"
+    with Image.new("RGB", (16, 16)) as im:
+        im.save(src)
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    model = factory.return_value
+    model.encode.side_effect = lambda im, *a, **kw: im.copy()
+    args = ["embed", str(src), "acme-co", *flags]
+    assert main([*args, "--dry-run"]) == 0
+    preview, err = capsys.readouterr()
+    assert not err and not factory.called
+    assert json.loads(preview) == dict(
+        identifier=stored,
+        encoding=kind,
+        required_bits=required,
+        scheme=Scheme(capacity).name,
+    )
+    expected = ops.plan(
+        "acme-co",
+        case_sensitive="--case-sensitive" in flags,
+        keep_dashes="--keep-dashes" in flags,
+    )
+    model.decode.return_value = Detection(True, expected.bits, expected.scheme)
+    planner = MagicMock(wraps=ops.plan)
+    monkeypatch.setattr(ops, "plan", planner)
+    assert main([*args, "-o", str(dest)]) == 0
+    assert capsys.readouterr() == ("verified\n", "")
+    planner.assert_called_once()
+    factory.assert_called_once_with(scheme=Scheme(capacity))
+    model.encode.assert_called_once()
+    assert model.encode.call_args.args[1] == expected.bits
+    assert model.encode.call_args.kwargs == {"strength": strength}
+    assert dest.is_file()
