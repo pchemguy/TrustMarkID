@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 6.1 — Protected frames
+## Milestone 6.2 — Command behavior
 
-The four protected prefixes agree with the Adobe selectors. Independent positive and negative frames covered the five types. The codec passed 112 cases and the offline suite passed 304. [Review](features/002_4b1d977-scheme-parity/6.1.md). Proceed to T-052 after milestone closure.
+The installed CLI verifies both integer widths and withholds the ID on a real BCH-positive parity mismatch. [Review](features/002_4b1d977-scheme-parity/6.2.md). Proceed to T-054 after milestone closure.
 
 ## Scope and evidence
 

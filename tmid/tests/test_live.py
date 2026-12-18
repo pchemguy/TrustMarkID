@@ -98,6 +98,17 @@ def test_integer_copies(
     assert source.read_bytes() == before
     assert invoke(installed, tmp_path, "read", str(dest)) == value + "\n"
 
+    from trustmark import TrustMark
+
+    adobe = TrustMark(model_type="P", use_ECC=True, loadRemover=False, verbose=False)
+    with Image.open(dest) as marked:
+        bits, detected, version = adobe.decode(marked, MODE="binary")
+    expected = {
+        "68719476735": (0, "0001" + "1" * 36),
+        "68719476736": (2, "1010" + f"{1 << 36:064b}"),
+    }
+    assert detected and (version, bits) == expected[value]
+
 
 @pytest.mark.parametrize(
     "raw,flags,stored,scheme",
@@ -141,6 +152,30 @@ def test_text_copies(
     )
 
 
+def test_installed_parity_mismatch(
+    installed: tuple[Path, dict[str, str]], tmp_path: Path
+) -> None:
+    """BCH succeeds but the protected prefix disagrees with selector 10."""
+    import json
+
+    from trustmark import TrustMark
+
+    source = Path(__file__).parent / "fixtures" / "parity-mismatch.png"
+    before = source.read_bytes()
+    adobe = TrustMark(model_type="P", use_ECC=True, loadRemover=False, verbose=False)
+    with Image.open(source) as im:
+        bits, detected, version = adobe.decode(im, MODE="binary")
+    assert detected and version == 2 and bits == "0010" + f"{1 << 36:064b}"
+    assert invoke(installed, tmp_path, "check", str(source)) == "incompatible\n"
+    result = _run(installed, tmp_path, "read", "--stats", str(source))
+    assert result.returncode == 1 and not result.stderr
+    record = json.loads(result.stdout)
+    assert record["status"] == "incompatible" and record["scheme"] == "BCH_4"
+    assert record["identifier"] is None and record["encoding"] is None
+    assert record["stats"]["correction_capacity"] == 4
+    assert source.read_bytes() == before
+
+
 def test_jpeg_inspection(
     installed: tuple[Path, dict[str, str]],
     tmp_path: Path,
@@ -158,7 +193,7 @@ def test_jpeg_inspection(
         (marked, "compatible", "42"),
         (plain, "not-detected", None),
         (fixtures / "007.png", "compatible", "007"),
-        (fixtures / "68719476736.png", "compatible", "68719476736"),
+        (fixtures / "68719476735.png", "compatible", "68719476735"),
     ]:
         before = path.read_bytes()
         assert main(["check", str(path)]) == 0

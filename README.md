@@ -39,49 +39,54 @@ You can combine the three switches. The [payload format](docs/dev/spec/PAYLOAD.m
 
 ### TrustMarkID data type tags
 
-The first four bits of the [ECC-protected payload](docs/dev/spec/PAYLOAD.md#framing) identify the stored data type. TrustMarkID selects `UInt64` only for decimal integers that exceed the `UInt36` maximum. It rejects integers above the `UInt64` maximum. All ranges are inclusive.
+The [ECC-protected payload](docs/dev/spec/PAYLOAD.md#framing) starts with a four-bit prefix `pttt`. The high bit `p` checks the ECC scheme. The other three bits `ttt` identify the data type. The identifier begins at the fifth bit.
 
-| Four-bit tag | Data type | Decimal value or character range | End bit required? |
-| --- | --- | --- | --- |
-| `0001` | `UInt36` | `0` through `68719476735` | No |
-| `0010` | `UInt64` | `68719476736` through `18446744073709551615` | No |
-| `0101` | `ASCII5` | `0x40`–`0x5F` (`@` through `_`) | Yes |
-| `0110` | `ASCII6` | `0x20`–`0x5F` (space through `_`) | No |
-| `0111` | `ASCII7` | `0x00`–`0x7F` (NUL through DEL) | Yes |
+To compute `p`, take the XOR of the last two bits of TrustMark's separate, unprotected version field. Equal bits (`00` or `11`) give `0`. Different bits (`01` or `10`) give `1`. The [scheme table](#inspecting-read-quality) lists the corresponding capacities.
+
+| Type code | Protected prefix | Data type | Decimal input or character range | End bit required? |
+| --- | --- | --- | --- | --- |
+| `001` | `0001` | `UInt36` | `0` through `68719476735` | No |
+| `010` | `1010` | `UInt64` | `68719476736` through `18446744073709551615` | No |
+| `101` | `0101` or `1101` | `ASCII5` | `0x40`–`0x5F` (`@` through `_`) | Yes |
+| `110` | `0110` or `1110` | `ASCII6` | `0x20`–`0x5F` (space through `_`) | No |
+| `111` | `0111` or `1111` | `ASCII7` | `0x00`–`0x7F` (NUL through DEL) | Yes |
+
+Each integer type fills exactly one scheme. TrustMarkID selects `UInt64` only for decimal integers above the `UInt36` maximum and rejects integers above the `UInt64` maximum. Ranges are inclusive. For text, the selected scheme determines which prefix applies. Codes `000`, `011` and `100` are reserved.
+
 
 ### Integer payload examples
 
-TrustMarkID writes the four-bit tag followed by the unsigned integer, most significant bit first. The value occupies every bit after the tag, including any leading zeros. Neither integer type needs an end bit or trailing padding. Spaces separate groups of four bits for readability.
+TrustMarkID writes the four-bit prefix followed by the unsigned integer, most significant bit first. The value occupies every bit after the prefix, including any leading zeros. Neither integer type needs an end bit or trailing padding. Spaces separate groups of four bits for readability.
 
-**UInt36.** The largest 36-bit integer is `68719476735` (2³⁶ − 1). All 36 value bits are set to `1`. With the tag, the complete `BCH_SUPER` payload is 40 bits.
+**UInt36.** The largest 36-bit integer is `68719476735` (2³⁶ − 1). All 36 value bits are set to `1`. With the prefix, the complete `BCH_SUPER` payload is 40 bits.
 
-| Data type tag (4 bits) | Integer value (36 bits) |
+| Parity + type (4 bits) | Integer value (36 bits) |
 | --- | --- |
 | `0001` | `1111 1111 1111 1111 1111 1111 1111 1111 1111` |
 
-**UInt64.** The next integer, `68719476736` (2³⁶), needs 37 bits. TrustMarkID stores it in a 64-bit field with 27 leading zeros. With the tag, the complete `BCH_4` payload is 68 bits.
+**UInt64.** The next integer, `68719476736` (2³⁶), needs 37 bits. TrustMarkID stores it in a 64-bit field with 27 leading zeros. With the prefix, the complete `BCH_4` payload is 68 bits.
 
-| Data type tag (4 bits) | Integer value (64 bits) |
+| Parity + type (4 bits) | Integer value (64 bits) |
 | --- | --- |
-| `0010` | `0000 0000 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0000` |
+| `1010` | `0000 0000 0000 0000 0000 0000 0001 0000 0000 0000 0000 0000 0000 0000 0000 0000` |
 
 ### How the decoder distinguishes text from padding
 
-Each table shows a complete 40-bit `BCH_SUPER` payload. The first four bits identify the data type. TrustMarkID fills any unused bits on the right with zeros. Spaces separate bit groups for readability.
+Each table shows a complete 40-bit `BCH_SUPER` payload. The scheme bits are `00`, so the prefix starts with `0`. TrustMarkID fills any unused bits on the right with zeros. Spaces separate bit groups for readability.
 
 **ASCII5 and ASCII7.** In ASCII5, `00000` encodes `@`. In ASCII7, `0000000` encodes NUL. Both are valid final characters. Without an end bit, `A` and `A@` would have identical zero-padded ASCII5 payloads.
 
 The encoder appends a single `1` after the last character. In ASCII5, `A@` uses 10 bits for the characters and one end bit, leaving 25 bits for padding.
 
-| Data type tag (4 bits) | `A` (5 bits) | `@` (5 bits) | End bit | Padding (25 bits) |
+| Parity + type (4 bits) | `A` (5 bits) | `@` (5 bits) | End bit | Padding (25 bits) |
 | --- | --- | --- | --- | --- |
 | `0101` | `00001` | `00000` | `1` | `00000 00000 00000 00000 00000` |
 
-The decoder treats the rightmost `1` after the tag as the end bit and discards it along with any following zeros. The bits between the tag and the end bit must form one or more complete characters. This preserves the five zeros for `@`.
+The decoder treats the rightmost `1` after the prefix as the end bit and discards it along with any following zeros. The bits between the prefix and the end bit must form one or more complete characters. This preserves the five zeros for `@`.
 
 For an ASCII7 example, consider `A` followed by a NUL character.
 
-| Data type tag (4 bits) | `A` (7 bits) | NUL (7 bits) | End bit | Padding (21 bits) |
+| Parity + type (4 bits) | `A` (7 bits) | NUL (7 bits) | End bit | Padding (21 bits) |
 | --- | --- | --- | --- | --- |
 | `0111` | `1000001` | `0000000` | `1` | `0000000 0000000 0000000` |
 
@@ -89,11 +94,11 @@ The decoder removes the rightmost `1` and the 21 zeros after it. The seven zeros
 
 **ASCII6.** The group `000000` encodes a space. TrustMarkID trims outer whitespace before encoding, even with `--keep-spaces`, so a stored ID cannot end in a space. This makes an end bit unnecessary.
 
-The decoder reads six-bit groups starting immediately after the tag. If a partial group remains, the decoder checks that it contains only zeros and discards it. It then removes whole `000000` groups from the end. At least one character must remain.
+The decoder reads six-bit groups starting immediately after the prefix. If a partial group remains, the decoder checks that it contains only zeros and discards it. It then removes whole `000000` groups from the end. At least one character must remain.
 
 In ASCII6, `A 0` uses 18 bits for three characters, leaving 18 bits for padding.
 
-| Data type tag (4 bits) | `A` (6 bits) | Space (6 bits) | `0` (6 bits) | Padding (18 bits) |
+| Parity + type (4 bits) | `A` (6 bits) | Space (6 bits) | `0` (6 bits) | Padding (18 bits) |
 | --- | --- | --- | --- | --- |
 | `0110` | `100001` | `000000` | `010000` | `000000 000000 000000` |
 
@@ -149,7 +154,7 @@ A failed inspection produces a diagnostic and exits 3 without reporting either o
 
 ## Inspecting read quality
 
-Add `--stats` to either inspection command for one line of JSON. A plain `check` or `read` keeps its usual output.
+Add `--stats` to either inspection command for one line of JSON. Omit `--stats` for plain text.
 
 ```console
 tmid check --stats marked.png
@@ -169,28 +174,30 @@ A **logit** is the raw, signed score that model P produces for one bit. Before e
 | `mean_abs_logit` | Mean of the 100 absolute decoder scores. |
 | `p10_abs_logit` | 10th percentile of the 100 absolute decoder scores, calculated by linear interpolation. |
 | `schema_min_abs_logit` | Smaller of the two absolute decoder scores for the bits that select the ECC scheme. |
-| `corrected_bits` | Number of payload and parity errors the BCH decoder corrected in this read. |
+| `corrected_bits` | Number of bits the BCH decoder corrected in the 96 payload and ECC bits, including any correction to the protected prefix. |
 | `correction_capacity` | Maximum number of bit errors the detected scheme can correct. |
 | `ecc_utilization` | Fraction of the limit used. Three corrections out of eight give 0.375, or 37.5%. |
 
-In each 100-bit TrustMark watermark, the payload and ECC bits always add up to 96. TrustMarkID stores its [four-bit data type tag](#trustmarkid-data-type-tags) at the start of the ECC-protected payload. Identifier capacity is the payload capacity minus the four tag bits.
+In each 100-bit TrustMark watermark, the payload and ECC bits always add up to 96. The ECC-protected payload contains the [four-bit prefix](#trustmarkid-data-type-tags) and the identifier field. Subtract the parity bit and the three type bits from payload capacity to get identifier capacity.
 
 The final four bits of the watermark form TrustMark's separate version field, which ECC does not protect. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L100) ignores the first two version bits and uses only the last two to select the ECC scheme. In the table, each `x` represents an ignored bit that can be either `0` or `1`.
 
 The last three columns show the maximum number of characters that fit in each scheme. ASCII5 and ASCII7 reserve one bit to mark the end of the text. ASCII6 uses no end bit. Any unused bits are zero padding.
 
-| Version bits | ECC scheme | Payload capacity (bits) | Identifier capacity (bits) | ECC bits | Correction capacity (bits) | Integer type | ASCII5 max | ASCII6 max | ASCII7 max |
-| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
-| `xx00` | `BCH_SUPER` | 40 | 36 | 56 | 8 | `UInt36` | 7 | 6 | 5 |
-| `xx01` | `BCH_5` | 61 | 57 | 35 | 5 | — | 11 | 9 | 8 |
-| `xx10` | `BCH_4` | 68 | 64 | 28 | 4 | `UInt64` | 12 | 10 | 9 |
-| `xx11` | `BCH_3` | 75 | 71 | 21 | 3 | — | 14 | 11 | 10 |
+| Version bits | ECC scheme | Parity `p` | Payload capacity (bits) | Identifier capacity (bits) | ECC bits | Correction capacity (bits) | Integer type | ASCII5 max | ASCII6 max | ASCII7 max |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| `xx00` | `BCH_SUPER` | 0 | 40 | 36 | 56 | 8 | `UInt36` | 7 | 6 | 5 |
+| `xx01` | `BCH_5` | 1 | 61 | 57 | 35 | 5 | — | 11 | 9 | 8 |
+| `xx10` | `BCH_4` | 1 | 68 | 64 | 28 | 4 | `UInt64` | 12 | 10 | 9 |
+| `xx11` | `BCH_3` | 0 | 75 | 71 | 21 | 3 | — | 14 | 11 | 10 |
 
-An error in either of the last two bits can select the wrong BCH decoder. The correction count describes what that decoder did.
+An error in either selector bit can choose the wrong BCH decoder. If Adobe detects a mark, TrustMarkID checks the recovered parity bit against the detected scheme. A mismatch gives `incompatible`. For example, `BCH_4` requires `p = 1`, so a UInt64 prefix of `0010` fails even if BCH decoding succeeds.
+
+Flipping one selector bit changes the expected parity. Flipping both leaves it unchanged. The check cannot repair the selector or guarantee that Adobe recovered the intended payload. The correction count describes only the BCH decoder's work.
 
 Larger absolute scores indicate stronger model preferences. These measurements cannot give a probability that the ID is correct.
 
-A known scheme with a successful decode reports correction use even if the frame is incompatible. With no detection or an unknown scheme, `scheme` and the three correction fields are `null`. The signal measurements remain available. A measured zero means no corrections were needed.
+A successful BCH decode with a known scheme reports correction use even when the parity check fails or the payload is otherwise incompatible. With no detection or an unknown scheme, `scheme` and the three correction fields are `null`. The signal measurements remain available. A measured zero means no corrections were needed.
 
 A completed `check --stats` exits 0. If `read --stats` cannot return an ID, it emits the JSON record with null ID and encoding and exits 1. Errors exit 2 or 3 with a diagnostic on standard error and no JSON. Measurement uses the current Adobe decoder internals in the same inference. A missing or malformed measurement causes a processing error.
 
