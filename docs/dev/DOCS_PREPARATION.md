@@ -33,8 +33,9 @@ Before implementing each eligible phase, verify the phase label, milestones, tas
 | DOCS-002 | The maintainer accepted [PROJECT.md](PROJECT.md) as presented in [e679c5b2](https://github.com/pchemguy/TrustMarkID/commit/e679c5b2c891bfd1922cc34b28fe668a91f4ddf6), blob `a621be9e9e4d8213c09c40a3dd5398e058677549`. Verified [approval commit 4ecf8086](https://github.com/pchemguy/TrustMarkID/commit/4ecf80860204852ec6b701468c1c86af24365c53) and [issue 2](https://github.com/pchemguy/TrustMarkID/issues/2) closed as completed with evidence. |
 | DOCS-003 | The maintainer accepted [ARCHITECTURE.md](ARCHITECTURE.md) as presented in [2ead4038](https://github.com/pchemguy/TrustMarkID/commit/2ead403857ea10896521358076d89a6b52ea3ff4), blob `a4cee17d0bf6b997b8752eb02003f40cd309fbd4`. Verified [approval commit 88dfd270](https://github.com/pchemguy/TrustMarkID/commit/88dfd270eeb1bc1d4097c398656d528f562941b4) and [issue 3](https://github.com/pchemguy/TrustMarkID/issues/3) closed as completed with evidence. |
 | DOCS-004 | The maintainer accepted [DECOMPOSITION.md](DECOMPOSITION.md) as presented in [458e993b](https://github.com/pchemguy/TrustMarkID/commit/458e993b9477a877ff81b1618cbf321be6f7cb9d), blob `512234fd28e364038605a6bbd270c6a596fb866c`, including its inline data model and API signatures. See the [component design review](#component-design-review). Verified [approval commit 9ec3ad66](https://github.com/pchemguy/TrustMarkID/commit/9ec3ad66f327bd3e63959d2a62ccec8378e8b0c1) and [issue 4](https://github.com/pchemguy/TrustMarkID/issues/4) closed as completed with evidence. |
-| DOCS-005 | The maintainer accepted [SPEC.md](SPEC.md) at `0214435daa5d2a60816160e82abe1c84f893f302` and [spec/PAYLOAD.md](spec/PAYLOAD.md) at `99151d297c23412faea72fbe5972fdac40ed39b6` together as presented in [881024c9](https://github.com/pchemguy/TrustMarkID/commit/881024c9b6641a0e9696fc1389e37a0e49fe6b02). The [conformance report](SPEC-REVIEW-REPORT.md) at `360fe300bad70d1d58286c15bf8788ca86101e82` covers both contracts. |
-| DOCS-006 through DOCS-009 | No decisions yet. |
+| DOCS-005 | The maintainer accepted [SPEC.md](SPEC.md) at `0214435daa5d2a60816160e82abe1c84f893f302` and [spec/PAYLOAD.md](spec/PAYLOAD.md) at `99151d297c23412faea72fbe5972fdac40ed39b6` together as presented in [881024c9](https://github.com/pchemguy/TrustMarkID/commit/881024c9b6641a0e9696fc1389e37a0e49fe6b02). The [conformance report](SPEC-REVIEW-REPORT.md) at `360fe300bad70d1d58286c15bf8788ca86101e82` covers both contracts. Verified [approval commit 2ec59b3a](https://github.com/pchemguy/TrustMarkID/commit/2ec59b3a564c9f179ae6085e998c3ee7adcd74a8) and [issue 5](https://github.com/pchemguy/TrustMarkID/issues/5) closed as completed with evidence. |
+| DOCS-006 | [PLAN.md](PLAN.md) at `ffa9947d16016e0ecd5afe6d431ef9e089f8c792` proposed for human review. The [review report](PLAN-REVIEW-REPORT.md) at `99d2f71f8114bd3a7798a015a86f654cc2934f23` covers delivery strategy only. [Issue 6](https://github.com/pchemguy/TrustMarkID/issues/6) remains open. |
+| DOCS-007 through DOCS-009 | No decisions yet. |
 
 ### Brief review
 
@@ -60,6 +61,12 @@ The [specification](SPEC.md) covers the four commands, dry run, model calls and 
 
 The accepted specification retains the image argument for dry runs, reports the plan as JSON and assigns distinct statuses to unsuccessful outcomes, invalid input and processing errors. It accepts finite positive strength values. It limits image handling to opaque single-frame PNG and JPEG, applies EXIF orientation and omits source metadata. It keeps created files on failure and warns about incomplete writes.
 
+### Delivery plan review
+
+The [plan](PLAN.md) proposes four cumulative source releases. Numeric IDs on PNG provide the first verified round trip. Text and `check` follow, then JPEG, then removal. The [strategy review](PLAN-REVIEW-REPORT.md) traces the contracts, exploration examples, ten delivery milestones and four phase reviews. It records the order of text decoding and writing, and separates review from integration and release. Layout and combined review are pending.
+
+Keep the exploration notes for the layout and task coverage checks. The release proposal uses version tags and GitHub notes without separate uploads. No phase has been activated.
+
 ## Initialization
 
 The starting point is `main` at `f40226c9f4896cbe74852f905d774962ef3d8be8`.
@@ -70,4 +77,4 @@ The starting point is `main` at `f40226c9f4896cbe74852f905d774962ef3d8be8`.
 
 ## Pending transitions
 
-Before planning, verify publication of the accepted contracts, decision, review evidence and checked task, then close and verify [issue 5](https://github.com/pchemguy/TrustMarkID/issues/5).
+Verify publication of [PLAN.md](PLAN.md) and pause for human review. Before layout work, publish and verify the accepted strategy, decision, review evidence and checked task, then close and verify [issue 6](https://github.com/pchemguy/TrustMarkID/issues/6).
