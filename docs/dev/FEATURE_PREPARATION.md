@@ -25,7 +25,8 @@ The [project](PROJECT.md), [architecture](ARCHITECTURE.md), [component design](D
 | FDOCS-001 | Verified the clean v0.4.0 baseline, integrated manual provenance, published branch ancestry, reusable package layout, absence of another active feature and all nine campaign associations. Earlier releases and tasks remain closed. |
 | FDOCS-002 | [FEATURE](FEATURE.md) `39a236e2f9721132aa68bc9bbb8a648987fd353f`. Accepted under the delegated scope. Both readers need signal and correction measurements without an extra decode or changes to the writer. A classification must not expose an identifier. |
 | FDOCS-003 | [ARCHITECTURE](ARCHITECTURE.md) `a4cee17d0bf6b997b8752eb02003f40cd309fbd4`. Reuse the main architecture at the pinned baseline. The single-process CLI, shared classifier and model adapter already isolate inference from presentation. A scoped observation of one decode changes no dependency direction, filesystem operation or deployment boundary. |
+| FDOCS-004 | [FEATURE_DECOMPOSITION](FEATURE_DECOMPOSITION.md) `a188796708ccc43d0e69c2877d128523e011cdf9`. Accepted under the delegation. The typed record, lifetime, ownership and two internal interfaces are defined inline. Existing adapter and application consumers retain their signatures. No separate API artifact is needed. |
 
 ## Pending transitions
 
-Next step is FDOCS-004 after verified publication and issue closure. Verify hosted state before proceeding. No unresolved scope decision.
+Next step is FDOCS-005 after verified publication and issue closure. Verify hosted state before proceeding. No unresolved scope decision.
