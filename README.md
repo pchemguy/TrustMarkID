@@ -39,12 +39,12 @@ You can combine the three switches. The [payload format](docs/dev/spec/PAYLOAD.m
 
 ### TrustMarkID data type tags
 
-The first four bits of the [ECC-protected payload](docs/dev/spec/PAYLOAD.md#framing) identify the stored data type. Character ranges are inclusive.
+The first four bits of the [ECC-protected payload](docs/dev/spec/PAYLOAD.md#framing) identify the stored data type. TrustMarkID selects `UInt64` only for decimal integers that exceed the `UInt36` maximum. It rejects integers above the `UInt64` maximum. All ranges are inclusive.
 
-| Four-bit tag | Data type | Stored value or character range | End bit required? |
+| Four-bit tag | Data type | Decimal value or character range | End bit required? |
 | --- | --- | --- | --- |
-| `0001` | `UInt36` | Unsigned 36-bit integer | No |
-| `0010` | `UInt64` | Unsigned 64-bit integer | No |
+| `0001` | `UInt36` | `0` through `68719476735` | No |
+| `0010` | `UInt64` | `68719476736` through `18446744073709551615` | No |
 | `0101` | `ASCII5` | `0x40`–`0x5F` (`@` through `_`) | Yes |
 | `0110` | `ASCII6` | `0x20`–`0x5F` (space through `_`) | No |
 | `0111` | `ASCII7` | `0x00`–`0x7F` (NUL through DEL) | Yes |
