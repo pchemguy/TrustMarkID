@@ -111,16 +111,18 @@ A **logit** is the raw, signed score that model P produces for one bit. Before e
 | `correction_capacity` | Maximum number of bit errors the detected scheme can correct. |
 | `ecc_utilization` | Fraction of the limit used. Three corrections out of eight give 0.375, or 37.5%. |
 
-In each 100-bit TrustMark watermark, the payload and ECC bits always add up to 96. TrustMarkID stores its [four-bit data type tag](docs/dev/spec/PAYLOAD.md#framing) at the start of the ECC-protected payload. Identifier capacity is the payload capacity minus the four tag bits. For text, any required end bit and padding use part of that space.
+In each 100-bit TrustMark watermark, the payload and ECC bits always add up to 96. TrustMarkID stores its [four-bit data type tag](docs/dev/spec/PAYLOAD.md#framing) at the start of the ECC-protected payload. Identifier capacity is the payload capacity minus the four tag bits.
 
 The final four bits of the watermark form TrustMark's separate version field, which ECC does not protect. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L100) ignores the first two version bits and uses only the last two to select the ECC scheme. In the table, each `x` represents an ignored bit that can be either `0` or `1`.
 
-| Version bits | ECC scheme | Payload capacity (bits) | Identifier capacity (bits) | ECC bits | Correction capacity (bits) |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `xx00` | `BCH_SUPER` | 40 | 36 | 56 | 8 |
-| `xx01` | `BCH_5` | 61 | 57 | 35 | 5 |
-| `xx10` | `BCH_4` | 68 | 64 | 28 | 4 |
-| `xx11` | `BCH_3` | 75 | 71 | 21 | 3 |
+The last three columns show the maximum number of characters that fit in each scheme. ASCII5 and ASCII7 reserve one bit to mark the end of the text. ASCII6 uses no end bit. Any unused bits are zero padding.
+
+| Version bits | ECC scheme | Payload capacity (bits) | Identifier capacity (bits) | ECC bits | Correction capacity (bits) | ASCII5 max | ASCII6 max | ASCII7 max |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `xx00` | `BCH_SUPER` | 40 | 36 | 56 | 8 | 7 | 6 | 5 |
+| `xx01` | `BCH_5` | 61 | 57 | 35 | 5 | 11 | 9 | 8 |
+| `xx10` | `BCH_4` | 68 | 64 | 28 | 4 | 12 | 10 | 9 |
+| `xx11` | `BCH_3` | 75 | 71 | 21 | 3 | 14 | 11 | 10 |
 
 An error in either of the last two bits can select the wrong BCH decoder. The correction count describes what that decoder did.
 
