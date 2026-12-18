@@ -37,6 +37,18 @@ The command trims outer whitespace, removes one matching pair of quotes and trim
 
 You can combine the three switches. The [payload format](docs/dev/spec/PAYLOAD.md) allows up to 14 ASCII5, 11 ASCII6 or 10 ASCII7 characters. Oversized values fail before image access.
 
+### TrustMarkID data type tags
+
+The first four bits of the [ECC-protected payload](docs/dev/spec/PAYLOAD.md#framing) identify the stored data type. Character ranges are inclusive. When an end bit is required, TrustMarkID writes a single `1` after the last character and before any zero padding.
+
+| Four-bit tag | Data type | Stored value or character range | End bit required? |
+| --- | --- | --- | --- |
+| `0001` | `UInt36` | Unsigned 36-bit integer | No |
+| `0010` | `UInt64` | Unsigned 64-bit integer | No |
+| `0101` | `ASCII5` | `0x40`–`0x5F` (`@` through `_`) | Yes |
+| `0110` | `ASCII6` | `0x20`–`0x5F` (space through `_`) | No |
+| `0111` | `ASCII7` | `0x00`–`0x7F` (NUL through DEL) | Yes |
+
 ## Marking a copy
 
 ```console
@@ -111,7 +123,7 @@ A **logit** is the raw, signed score that model P produces for one bit. Before e
 | `correction_capacity` | Maximum number of bit errors the detected scheme can correct. |
 | `ecc_utilization` | Fraction of the limit used. Three corrections out of eight give 0.375, or 37.5%. |
 
-In each 100-bit TrustMark watermark, the payload and ECC bits always add up to 96. TrustMarkID stores its [four-bit data type tag](docs/dev/spec/PAYLOAD.md#framing) at the start of the ECC-protected payload. Identifier capacity is the payload capacity minus the four tag bits.
+In each 100-bit TrustMark watermark, the payload and ECC bits always add up to 96. TrustMarkID stores its [four-bit data type tag](#trustmarkid-data-type-tags) at the start of the ECC-protected payload. Identifier capacity is the payload capacity minus the four tag bits.
 
 The final four bits of the watermark form TrustMark's separate version field, which ECC does not protect. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L100) ignores the first two version bits and uses only the last two to select the ECC scheme. In the table, each `x` represents an ignored bit that can be either `0` or `1`.
 
