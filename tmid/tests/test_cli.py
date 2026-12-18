@@ -1,3 +1,5 @@
+from pathlib import Path
+
 """Command results and diagnostics."""
 
 import json
@@ -86,3 +88,47 @@ def test_read(
         assert stderr in output.err
     else:
         assert output.err == stderr
+
+
+@pytest.mark.parametrize("status", [0, 1, 3])
+def test_embed(
+    status: int, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from pathlib import Path
+    from unittest.mock import Mock
+
+    from tmid import operations as ops
+
+    embed = Mock()
+    if status == 1:
+        embed.side_effect = ops.VerificationError(
+            "out.png created, verification failed"
+        )
+    if status == 3:
+        embed.side_effect = ops.ModelError("capacity")
+    monkeypatch.setattr(ops, "embed", embed)
+    assert (
+        main(["embed", "in.png", "42", "-o", "out.png", "--strength", "0.8"]) == status
+    )
+    embed.assert_called_once_with(
+        Path("in.png"), Path("out.png"), ops.plan("42"), strength=0.8
+    )
+    out, err = capsys.readouterr()
+    assert out == ("verified\n" if status == 0 else "")
+    assert bool(err) == bool(status)
+    if status == 1:
+        assert "out.png created" in err
+    if status == 3:
+        assert "capacity" in err
+
+
+def test_early_rejection(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from PIL import Image
+
+    src, dst = tmp_path / "transparent.png", tmp_path / "copy.png"
+    with Image.new("RGBA", (10, 10), (25, 40, 1, 0)) as im:
+        im.save(src)
+    assert main(["embed", str(src), "42", "-o", str(dst)]) == 3
+    assert main(["embed", "missing", "18446744073709551616", "-o", str(dst)]) == 2
+    assert not dst.exists()
+    assert not capsys.readouterr().out

@@ -70,3 +70,24 @@ def test_independent_mark(
     ):
         marked.save(tmp_path / "adobe42.png")
     assert invoke(installed, tmp_path, "read", "adobe42.png") == "42\n"
+
+
+@pytest.mark.parametrize("value", ["68719476735", "68719476736"])
+def test_integer_copies(
+    installed: tuple[Path, dict[str, str]],
+    tmp_path: Path,
+    value: str,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from tmid.cli import main
+
+    source = tmp_path / "original.png"
+    dest = tmp_path / (value + ".png")
+    with cover() as original:
+        original.save(source)
+    before = source.read_bytes()
+    assert main(["embed", str(source), value, "-o", str(dest)]) == 0
+    out, err = capsys.readouterr()
+    assert (out, err) == ("verified\n", "")
+    assert source.read_bytes() == before
+    assert invoke(installed, tmp_path, "read", str(dest)) == value + "\n"

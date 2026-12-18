@@ -61,7 +61,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-014 — Verify the saved integer mark
 
             _Requires T-012, T-013._ Implement `embed` and `VerificationError` in `operations.py`. Inspect the closed and reopened file with the original model instance. Use the decoder's returned scheme even if it differs from the encoder's. Force different in-memory and reopened results. Reject mismatched kinds or values, incompatible frames and no detection. Propagate I/O and inference errors separately. Check source preservation, output disposition and image cleanup.
-        - [ ] T-015 — Embed and recover both integer widths
+        - [x] T-015 — Embed and recover both integer widths
 
             _Requires T-014._ Connect real `embed` in `cli.py` using one plan. Check missing output, invalid strength and early input rejection. Require capacity failures to exit 3 before any write. Verify the output path and creation state in failure diagnostics. For a transparent PNG require status 3 and no new file. Require `verified` only on a matching saved ID. In `test_live.py` read each width in a fresh process and retain representative PNGs. Compare source and marked images for visible damage.
         - [ ] T-016 — Prepare the numeric PNG release candidate

@@ -27,7 +27,7 @@ def _parser() -> argparse.ArgumentParser:
     read = commands.add_parser("read", help="read an ID from a PNG", allow_abbrev=False)
     read.add_argument("image", type=Path)
     embed = commands.add_parser(
-        "embed", allow_abbrev=False, help="preview an unsigned integer ID"
+        "embed", allow_abbrev=False, help="embed an unsigned integer ID in a new PNG"
     )
     embed.add_argument("image", type=Path)
     embed.add_argument("identifier")
@@ -35,7 +35,6 @@ def _parser() -> argparse.ArgumentParser:
     embed.add_argument(
         "--dry-run",
         action="store_true",
-        required=True,
         help="show the plan without reading or writing files",
     )
     embed.add_argument(
@@ -50,7 +49,10 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     """Print the command result and return its process exit status."""
     try:
-        args = _parser().parse_args(argv)
+        parser = _parser()
+        args = parser.parse_args(argv)
+        if args.command == "embed" and not args.dry_run and args.output is None:
+            parser.error("embed requires -o OUTPUT unless using --dry-run")
     except SystemExit as exit_request:
         return int(exit_request.code or 0)
 
@@ -68,6 +70,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             return 1
         planned = ops.plan(args.identifier)
+        if not args.dry_run:
+            ops.embed(args.image, args.output, planned, strength=args.strength)
+            print("verified")
+            return 0
         print(
             json.dumps(
                 {
@@ -79,6 +85,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         )
         return 0
+    except ops.VerificationError as error:
+        print(f"tmid: {error}", file=sys.stderr)
+        return 1
     except ops.IdentifierError as error:
         print(f"tmid: {error}", file=sys.stderr)
         return 2
