@@ -1,0 +1,17 @@
+# Protected selector preparation
+
+## Identity and scope
+
+Campaign `003_3db9529` is based on [main at 3db9529a](https://github.com/pchemguy/TrustMarkID/commit/3db9529a584e12ca124c9bd6f1733831a94a9c61). The preparation branch is `design-docs/003_3db9529-sstt`. The implementation branch `feature/003_3db9529-sstt` starts at the verified preparation merge on `main`. Both integrate into `main`.
+
+The maintainer specifies the two-bit scheme copy followed by the two-bit type code, with integer width determined by the scheme. Only `sstt` decoding is in scope. The maintainer delegates the full campaign, including document decisions and implementation, in one autonomous pass (`autodoc/onepass`) through publication. Strict scope applies. Product documents describe the supported design.
+
+## Controls
+
+[Preparation tracking](https://github.com/pchemguy/TrustMarkID/milestone/24) covers nine documentation tasks. [FEATURE_DOCS_TASKS.md](FEATURE_DOCS_TASKS.md) owns their status. [HANDOFF.md](HANDOFF.md) records the execution boundary. The governing inputs are the [brief](PROJECT.md), [architecture](ARCHITECTURE.md), [components](DECOMPOSITION.md), [contract](SPEC.md), [payload rules](spec/PAYLOAD.md), [delivery plan](PLAN.md), [layout](layout.md) and [implementation tasks](TASKS.md). No parallel work or document decision is pending.
+
+## Decisions and evidence
+
+### FDOCS-001 · [#82](https://github.com/pchemguy/TrustMarkID/issues/82)
+
+Verified the main release, published tree and branch ownership, the clean checkout and the nine preparation issue associations. The existing disclosure and logging setup applies. The scope covers the exact selector, four type codes, image fixtures and measured inspection.

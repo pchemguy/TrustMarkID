@@ -1,11 +1,11 @@
 # TrustMarkID handoff
 
-## ECC scheme parity
+## Protected scheme selector
 
-The phase review passes and the [main checklist](TASKS.md#phase-6--ecc-scheme-parity) owns T-050 through T-054. The [implementation report](features/002_4b1d977-scheme-parity/IMPLEMENTATION-REPORT.md) states the tested scope and limits. The [tracking milestone](https://github.com/pchemguy/TrustMarkID/milestone/23) covers the phase review. The publication boundary requires the approved tree on main, a verified release commit, matching tag and notes, an empty attachment inventory and confirmation of the latest GitHub release. A matching published release completes this work.
+Preparation tracking is verified. The brief, design, specification, plan, task review and package checks control implementation eligibility.
 
-## Scope and evidence
+## Scope and control
 
-Campaign `002_4b1d977` covers the protected scheme parity bit and three-bit type code. The maintainer delegated the complete feature including review decisions, incorporation and release, with strict decoding. Product documentation describes the current design. Stop at verified publication of v0.6.0.
+Campaign `003_3db9529` covers the protected `sstt` prefix, shared unsigned type and exact selector validation. The maintainer delegates decisions from feature brief through verified publication of v0.7.0. The scope is strict and has no other pending work.
 
-Preparation uses `design-docs/002_4b1d977-scheme-parity` from [main at 4b1d977c](https://github.com/pchemguy/TrustMarkID/commit/4b1d977c278a18332dda6c3e0a677a6d72f4b25c). Implementation uses `feature/002_4b1d977-scheme-parity` from [main at 7909ec7f](https://github.com/pchemguy/TrustMarkID/commit/7909ec7fbc34b5900823c26f01035e1a29c06fd1). Both target `main`. Consult the [campaign records](features/002_4b1d977-scheme-parity/README.md) and [task owner](TASKS.md). Verify actual branch heads, GitHub issues, milestones and the [release](https://github.com/pchemguy/TrustMarkID/releases) before repeating any step. No other active work is suspended.
+Preparation uses `design-docs/003_3db9529-sstt` from [main](https://github.com/pchemguy/TrustMarkID/commit/3db9529a584e12ca124c9bd6f1733831a94a9c61). Implementation uses `feature/003_3db9529-sstt` from the verified preparation merge. Both target `main`. [Decision record](FEATURE_PREPARATION.md) and [preparation tasks](FEATURE_DOCS_TASKS.md) identify the owners. Check the live heads, tracking and [publication](https://github.com/pchemguy/TrustMarkID/releases/tag/v0.7.0) when resuming. A matching published release completes this scope.
