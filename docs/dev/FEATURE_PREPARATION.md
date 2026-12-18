@@ -27,3 +27,9 @@ Reviewed [FEATURE.md](FEATURE.md) `bc2fd000f2ba345aba56d37628e25e5269507174`, [P
 Accepted reuse of the architecture. The codec owns frame construction and validation. The existing adapter already translates the detected version to a named scheme, and inspection already maps a payload failure to incompatible. No second model call, trust boundary or service is warranted. The current architecture text will specify the prefix in the encoding and inspection sections.
 
 Reviewed [ARCHITECTURE.md](ARCHITECTURE.md) `f0e50c6410353b6944473b2c39bb887f63fa584e`, [FEATURE.md](FEATURE.md) `bc2fd000f2ba345aba56d37628e25e5269507174`.
+
+### FDOCS-004 · [#71](https://github.com/pchemguy/TrustMarkID/issues/71)
+
+Accepted the component design. Use explicit scheme selectors and one pure XOR helper for both directions. The low three bits select Kind and the value starts at offset four. The adapter remains the sole owner of Adobe interaction. Production changes fit in the codec.
+
+Reviewed [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) `2b3f88c6a44fde48a0ed30451ded76f44e3fade2`, [DECOMPOSITION.md](DECOMPOSITION.md) `7967e716e75aee2498f39f44fd74ed209448c1a3`.
