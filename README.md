@@ -57,6 +57,14 @@ TrustMarkID pads the payload on the right with zeros. The examples below omit th
 
 The encoder appends a single `1` after the last character. For example, `A@` becomes `00001 00000 1` before padding. The decoder treats the rightmost `1` after the tag as the end bit and discards it along with any following zeros. The bits between the tag and the end bit must form one or more complete characters. This preserves the five zeros for `@`.
 
+For an ASCII7 example, consider `A` followed by a NUL character. In a 40-bit `BCH_SUPER` payload, the four-bit tag leaves 36 bits.
+
+| `A` (7 bits) | NUL (7 bits) | End bit | Padding (21 bits) |
+| --- | --- | --- | --- |
+| `1000001` | `0000000` | `1` | `0000000 0000000 0000000` |
+
+The decoder removes the rightmost `1` and the 21 zeros after it. The seven zeros immediately before that `1` remain part of the text. They decode to NUL, so `tmid read` prints `A\x00`.
+
 **ASCII6.** The group `000000` encodes a space. TrustMarkID trims outer whitespace before encoding, even with `--keep-spaces`, so a stored ID cannot end in a space. This makes an end bit unnecessary.
 
 The decoder reads six-bit groups starting immediately after the tag. If a partial group remains, the decoder checks that it contains only zeros and discards it. It then removes whole `000000` groups from the end. At least one character must remain.
