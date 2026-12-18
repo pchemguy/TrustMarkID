@@ -27,7 +27,8 @@ The [project](PROJECT.md), [architecture](ARCHITECTURE.md), [component design](D
 | FDOCS-003 | [ARCHITECTURE](ARCHITECTURE.md) `a4cee17d0bf6b997b8752eb02003f40cd309fbd4`. Reuse the main architecture at the pinned baseline. The single-process CLI, shared classifier and model adapter already isolate inference from presentation. A scoped observation of one decode changes no dependency direction, filesystem operation or deployment boundary. |
 | FDOCS-004 | [FEATURE_DECOMPOSITION](FEATURE_DECOMPOSITION.md) `a188796708ccc43d0e69c2877d128523e011cdf9`. Accepted under the delegation. The typed record, lifetime, ownership and two internal interfaces are defined inline. Existing adapter and application consumers retain their signatures. No separate API artifact is needed. |
 | FDOCS-005 | [FEATURE-SPEC](FEATURE-SPEC.md) `3aef4d55ebec1688eed8232fa08117e811bdf7f6`, [FEATURE-SPEC-REVIEW-REPORT](FEATURE-SPEC-REVIEW-REPORT.md) `e60c4561c91aab84658357da8d9033ff9f13fb31`. The delegated contract is inline. Its JSON record, classification, limits, missing-value rules and exits passed the specification review. |
+| FDOCS-006 | [FEATURE-PLAN](FEATURE-PLAN.md) `80de3dc9eff389e139411fc80e603d699909ce98`, [FEATURE-PLAN-REVIEW-REPORT](FEATURE-PLAN-REVIEW-REPORT.md) `8db8e2581abaab805c4757959774541b0f9139af`. Accepted the delegated strategy. A single release follows two delivery milestones and a separate cross-component review, preserving the earlier tasks. |
 
 ## Pending transitions
 
-Next step is FDOCS-006 after verified publication and issue closure. Verify hosted state before proceeding. No unresolved scope decision.
+Next step is FDOCS-007 after verified publication and issue closure. Verify hosted state before proceeding. No unresolved scope decision.
