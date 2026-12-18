@@ -297,6 +297,7 @@ def test_embed_uses_preview(
         ("absent", 1, "no detection"),
         ("empty", 1, "incompatible"),
         ("selector", 1, "incompatible payload"),
+        ("both", 1, "incompatible payload"),
         ("altered", 1, "mismatch"),
         ("inference", 3, "inference"),
         ("reopen", 3, "cannot reopen"),
@@ -332,9 +333,10 @@ def test_jpeg_failure(
             return Detection(True, ops.plan("7").bits, Scheme.BCH_SUPER)
         if case == "inference":
             raise ops.ModelError("inference failure")
-        if case == "selector":
-            # Same integer, length and data type as the pending embed.
-            return Detection(True, f"{0x9000000007:040b}", Scheme.BCH_SUPER)
+        if case in ("selector", "both"):
+            # Recover the planned integer with one or both selector bits wrong.
+            prefix = "1001" if case == "selector" else "1101"
+            return Detection(True, prefix + f"{7:036b}", Scheme.BCH_SUPER)
         return Detection(
             case != "absent",
             "0" * 40 if case == "empty" else ops.plan("8").bits,
@@ -359,6 +361,7 @@ def test_jpeg_failure(
         ("compatible", 1, "detected\n"),
         ("incompatible", 1, "detected\n"),
         ("selector", 1, "detected\n"),
+        ("both", 1, "detected\n"),
         ("error", 3, ""),
         ("exists", 3, ""),
     ],
@@ -381,9 +384,11 @@ def test_remove_command(
     model.remove.side_effect = lambda im: im.copy()
     model.decode.return_value = Detection(
         case != "absent",
-        {"incompatible": "0" * 40, "selector": f"{0x9000000007:040b}"}.get(
-            case, ops.plan("7").bits
-        ),
+        {
+            "incompatible": "0" * 40,
+            "selector": f"{0x9000000007:040b}",
+            "both": f"{0xD000000007:040b}",
+        }.get(case, ops.plan("7").bits),
         Scheme.BCH_SUPER,
     )
     if case == "error":
@@ -486,8 +491,20 @@ def test_stats_json(
 
 
 @pytest.mark.parametrize("verb", ["check", "read"])
+@pytest.mark.parametrize(
+    "scheme,wrong,limit",
+    [
+        (Scheme.BCH_SUPER, "11", 8),
+        (Scheme.BCH_5, "00", 5),
+        (Scheme.BCH_4, "00", 4),
+        (Scheme.BCH_3, "00", 3),
+    ],
+)
 def test_selector_mismatch(
     verb: str,
+    scheme: Scheme,
+    wrong: str,
+    limit: int,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
@@ -499,11 +516,12 @@ def test_selector_mismatch(
         im.save(path)
     factory = MagicMock()
     monkeypatch.setattr(ops, "ModelP", factory)
-    # The protected selector is 00 but the detected scheme requires 10.
-    got = Detection(True, f"{0x20000001000000000:068b}", Scheme.BCH_4)
+    # A complete ASCII6 "007" field with an incorrect protected selector.
+    bits = (wrong + "10" + "010000010000010111").ljust(scheme.capacity, "0")
+    got = Detection(True, bits, scheme)
     model = factory.return_value
     model.decode.return_value = got
-    model.decode_with_stats.return_value = got, ReadStats(8, 3, 2, 1, 4, 0.25)
+    model.decode_with_stats.return_value = got, ReadStats(8, 3, 2, 1, limit, 1 / limit)
     read = verb == "read"
     assert main([verb, str(path)]) == int(read)
     assert capsys.readouterr() == (
@@ -513,8 +531,8 @@ def test_selector_mismatch(
     out, err = capsys.readouterr()
     assert not err
     record = json.loads(out)
-    assert record["status"] == "incompatible" and record["scheme"] == "BCH_4"
-    assert record["stats"]["ecc_utilization"] == 0.25
+    assert record["status"] == "incompatible" and record["scheme"] == scheme.name
+    assert record["stats"]["ecc_utilization"] == 1 / limit
     if read:
         assert record["identifier"] is None and record["encoding"] is None
     else:

@@ -13,7 +13,7 @@ Use the [plan](FEATURE-PLAN.md) and [completion criteria](TASKS.md#completion-cr
 
             _Requires T-055._ Exercise all matching and nonmatching selectors, invalid integer widths, high-bit errors and text field boundaries in `test_codec.py`. Review both directions and the fixtures. Record the review and checks in [7.1.md](features/003_3db9529-sstt/7.1.md) and the handoff.
     - [ ] Milestone 7.2 — Inspection and saved copies
-        - [ ] T-057 — Test scheme mismatches through readers and writers
+        - [x] T-057 — Test scheme mismatches through readers and writers
 
             _Requires T-056._ Verify [the classification rules](FEATURE-SPEC.md#classification) through the CLI and operation tests. Check both selector bits flipping, measured and plain results, negative detection, ID suppression, saved-copy rejection and retention. Resolve any failure in its owning layer.
         - [ ] T-058 — Verify the installed format and document the command results

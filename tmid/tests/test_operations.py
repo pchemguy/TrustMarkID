@@ -34,7 +34,7 @@ def source(tmp_path: Path) -> Path:
         (Detection(False, "ignored", None), ops.InspectionStatus.NOT_DETECTED),
         (Detection(True, "unknown", None), ops.InspectionStatus.INCOMPATIBLE),
         (
-            Detection(True, "0" * 40, Scheme.BCH_SUPER),
+            Detection(True, "short", Scheme.BCH_SUPER),
             ops.InspectionStatus.INCOMPATIBLE,
         ),
         (
@@ -258,6 +258,14 @@ def test_remove_saved(
             ops.InspectionStatus.INCOMPATIBLE,
         ),
         (Detection(True, "short", Scheme.BCH_3), ops.InspectionStatus.INCOMPATIBLE),
+        (
+            Detection(True, f"{0x24105C0000:040b}".ljust(75, "0"), Scheme.BCH_3),
+            ops.InspectionStatus.INCOMPATIBLE,
+        ),
+        (
+            Detection(False, f"{0x24105C0000:040b}".ljust(75, "0"), Scheme.BCH_3),
+            ops.InspectionStatus.NOT_DETECTED,
+        ),
         (
             Detection(False, f"{0x20000001000000000:068b}", Scheme.BCH_4),
             ops.InspectionStatus.NOT_DETECTED,
