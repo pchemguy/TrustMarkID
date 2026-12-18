@@ -2,7 +2,7 @@
 
 ## Current gate
 
-**Ready.** [TASKS.md](TASKS.md) owns T-001 through T-054. [FEATURE-TASKS.md](FEATURE-TASKS.md) owns T-055 through T-059. Each task has one owner. All prerequisites refer to lower task numbers.
+**Ready.** [TASKS.md](TASKS.md) owns all 59 tasks. Each task has one owner. All prerequisites refer to lower task numbers.
 
 ## Checks and disposition
 
@@ -18,5 +18,4 @@
 | [PLAN.md](PLAN.md) | `6a6c8d33c53c13f956a675c329f2cfa53e7fcf5c` |
 | [layout.md](layout.md) | `43a29daa9b0448c14876b1e2c655cbd2c58f99a6` |
 | [PLAN-REVIEW-REPORT.md](PLAN-REVIEW-REPORT.md) | `2993af20aac873b7d7ab76b573f667eaf791e731` |
-| [TASKS.md](TASKS.md) | `527bf04c1b8e5d38e0e07ee7ebff7db61b818b47` |
-| [FEATURE-TASKS.md](FEATURE-TASKS.md) | `1c3c418fc09a3725148fa222a6ff36752417d259` |
+| [TASKS.md](TASKS.md) | `b8bc66ff8354703aebb5137250ac0c493426bbdd` |

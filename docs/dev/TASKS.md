@@ -220,3 +220,25 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-054 — Review, test and report phase 6
 
             _Requires T-051, T-053._ After the delivery milestones close, review all [phase exits](PLAN.md#phase-6--protected-frame-validation). Incorporate the current design, run full regressions, check examples and release readiness, record dispositions and commit [PHASE-REPORT.md](features/002_4b1d977-scheme-parity/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/002_4b1d977-scheme-parity/IMPLEMENTATION-REPORT.md) and the handoff.
+
+## Phase 7 — Protected scheme selector
+
+- [x] Phase 7 — Protected scheme selector
+    - [x] Milestone 7.1 — Protected prefix
+        - [x] T-055 — Encode and validate the protected scheme and type codes
+
+            _Requires T-054._ Implement the [protected prefix](spec/PAYLOAD.md#framing) in `codec.py` with distinct typed integers. Use independently specified frame expectations and the exact detected width. Align the format-dependent tests and fixtures, including the two `007` images. Check raw Adobe payloads, the integer boundaries and offline regressions.
+        - [x] T-056 — Verify the complete selector and type matrix
+
+            _Requires T-055._ Exercise all matching and nonmatching selectors, invalid integer widths, high-bit errors and text field boundaries in `test_codec.py`. Review both directions and the fixtures. Record the review and checks in [7.1.md](features/003_3db9529-sstt/7.1.md) and the handoff.
+    - [x] Milestone 7.2 — Inspection and saved copies
+        - [x] T-057 — Test scheme mismatches through readers and writers
+
+            _Requires T-056._ Verify [the classification rules](SPEC.md#inspection) through the CLI and operation tests. Check both selector bits flipping, measured and plain results, negative detection, ID suppression, saved-copy rejection and retention. Resolve any failure in its owning layer.
+        - [x] T-058 — Verify the installed format and document the command results
+
+            _Requires T-057._ Use live model P and a clean installation to check valid and mismatched frames, JPEG readback and the command examples. Verify the README tables, candidate metadata, notes and source-only inventory. Commit the [command review](features/003_3db9529-sstt/7.2.md) and handoff.
+    - [x] Milestone 7.3 — Phase review
+        - [x] T-059 — Review, test and report phase 7
+
+            _Requires T-056, T-058._ Review all [phase outcomes](PLAN.md#phase-7--protected-scheme-selector) after the delivery milestones close. Reconcile the design and examples, verify packaging and run the full suite. Commit [PHASE-REPORT.md](features/003_3db9529-sstt/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/003_3db9529-sstt/IMPLEMENTATION-REPORT.md) and the handoff.
