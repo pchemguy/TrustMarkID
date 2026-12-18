@@ -17,7 +17,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 - [ ] Phase 1 — Numeric identifiers on PNG
     - [ ] Milestone 1.1 — Preview an integer
-        - [ ] T-001 — Install the console entry point
+        - [x] T-001 — Install the console entry point
 
             Keep `__init__.py` empty. Define `main` in `cli.py` and declare Pillow and TrustMark in the [package metadata](layout.md#build-and-test-configuration). Use `test_install.py` to verify that the wheel supplies the importable package and `tmid --help` works outside the checkout without loading TrustMark.
         - [ ] T-002 — Unify test discovery and tool paths
