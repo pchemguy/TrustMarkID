@@ -64,7 +64,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-015 — Embed and recover both integer widths
 
             _Requires T-014._ Connect real `embed` in `cli.py` using one plan. Check missing output, invalid strength and early input rejection. Require capacity failures to exit 3 before any write. Verify the output path and creation state in failure diagnostics. For a transparent PNG require status 3 and no new file. Require `verified` only on a matching saved ID. In `test_live.py` read each width in a fresh process and retain representative PNGs. Compare source and marked images for visible damage.
-        - [ ] T-016 — Prepare the numeric PNG release candidate
+        - [x] T-016 — Prepare the numeric PNG release candidate
 
             _Requires T-015._ Prepare the `v0.1.0` release candidate. Verify the installed preview, embed and read example and document numeric-only support. Cover the independent empty-inventory check, including rejection of an extensionless versioned upload. Place any development utility in `tools/` and document invocation, dependencies, inputs, outputs and side effects in `tools/README.md`.
         - [ ] T-017 — Review verified PNG embedding
