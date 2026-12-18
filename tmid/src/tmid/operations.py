@@ -11,11 +11,12 @@ from .codec import (
     Identifier as Identifier,
     IdentifierError as IdentifierError,
     PayloadError,
+    Scheme,
     plan as plan,
     unpack,
 )
 from .images import ImageError as ImageError, load, save_new
-from .model_p import ModelError as ModelError, ModelP
+from .model_p import Detection, ModelError as ModelError, ModelP, ReadStats
 
 
 class InspectionStatus(Enum):
@@ -26,9 +27,8 @@ class InspectionStatus(Enum):
 Inspection = Identifier | InspectionStatus
 
 
-def inspect_image(image: Image.Image, model: ModelP) -> Inspection:
-    """Classify a borrowed image. The detection flag takes precedence."""
-    result = model.decode(image)
+def _classify(result: Detection) -> Inspection:
+    """The detection flag takes precedence over payload and version."""
     if not result.detected:
         return InspectionStatus.NOT_DETECTED
     if result.scheme is None:
@@ -37,6 +37,18 @@ def inspect_image(image: Image.Image, model: ModelP) -> Inspection:
         return unpack(result.bits, result.scheme)
     except PayloadError:
         return InspectionStatus.INCOMPATIBLE
+
+
+def inspect_image(image: Image.Image, model: ModelP) -> Inspection:
+    """Classify a borrowed image without collecting statistics."""
+    return _classify(model.decode(image))
+
+
+def inspect_with_stats(source: Path) -> tuple[Inspection, Scheme | None, ReadStats]:
+    """Classify and measure one source decode, ignoring negative scheme hints."""
+    with closing(load(source)) as image:
+        result, stats = ModelP().decode_with_stats(image)
+        return _classify(result), result.scheme if result.detected else None, stats
 
 
 def inspect(source: Path) -> Inspection:

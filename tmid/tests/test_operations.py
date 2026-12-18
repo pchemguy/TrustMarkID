@@ -243,3 +243,62 @@ def test_remove_saved(
     ):
         with pytest.raises(ValueError):
             im.getpixel((0, 0))
+
+
+@pytest.mark.parametrize(
+    "got,expected",
+    [
+        (
+            Detection(False, "0001" + "0" * 36, Scheme.BCH_SUPER),
+            ops.InspectionStatus.NOT_DETECTED,
+        ),
+        (Detection(True, "", None), ops.InspectionStatus.INCOMPATIBLE),
+        (
+            Detection(True, "0" * 40, Scheme.BCH_SUPER),
+            ops.InspectionStatus.INCOMPATIBLE,
+        ),
+        (Detection(True, "short", Scheme.BCH_3), ops.InspectionStatus.INCOMPATIBLE),
+        (
+            Detection(True, f"{0x64105C0000:040b}", Scheme.BCH_SUPER),
+            Identifier(Kind.ASCII6, "007"),
+        ),
+    ],
+)
+def test_measured_inspection(
+    source: Path, monkeypatch: pytest.MonkeyPatch, got: Detection, expected: object
+) -> None:
+    from tmid.model_p import ReadStats
+
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    model = factory.return_value
+    ordinary = MagicMock()
+    ordinary.decode.return_value = got
+    with Image.new("RGB", (8, 8)) as im:
+        assert ops.inspect_image(im, ordinary) == expected
+    ordinary.decode_with_stats.assert_not_called()
+    scheme = got.scheme if got.detected else None
+    limit = 3 if scheme is Scheme.BCH_3 else 8
+    stats = (
+        ReadStats(3.0, 2.0, 4.0, 0, limit, 0.0)
+        if scheme
+        else ReadStats(3.0, 2.0, 4.0, None, None, None)
+    )
+    model.decode_with_stats.return_value = (got, stats)
+    before = source.read_bytes()
+    assert ops.inspect_with_stats(source) == (expected, scheme, stats)
+    factory.assert_called_once_with()
+    model.decode_with_stats.assert_called_once()
+    model.decode.assert_not_called()
+    assert source.read_bytes() == before
+    with pytest.raises(ValueError):
+        model.decode_with_stats.call_args.args[0].getpixel((0, 0))
+
+
+def test_measured_inspection_failure(source: Path, model: MagicMock) -> None:
+    model.decode_with_stats.side_effect = ModelError("missing decoder hook")
+    with pytest.raises(ModelError, match="missing decoder hook"):
+        ops.inspect_with_stats(source)
+    model.decode.assert_not_called()
+    with pytest.raises(ValueError):
+        model.decode_with_stats.call_args.args[0].getpixel((0, 0))

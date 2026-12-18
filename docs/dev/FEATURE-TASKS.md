@@ -13,7 +13,7 @@ The [delivery plan](FEATURE-PLAN.md) defines exits. Apply the [review and releas
 
             _Requires T-044._ Capture the raw scores and selected BCH result in `ModelP.decode_with_stats`. Verify all four scheme limits with controlled data and parity errors, negative and unknown results, missing internals and cleanup. Exercise the real decoder with `test_live.py`. Review the adapter and ordinary path and commit [5.1.md](features/001_53f6fd0-read-stats/5.1.md) and the handoff.
     - [ ] Milestone 5.2 — Installed command results
-        - [ ] T-046 — Share classification between plain and measured reads
+        - [x] T-046 — Share classification between plain and measured reads
 
             _Requires T-045._ Implement `inspect_with_stats` in `operations.py` and verify the [component contracts](FEATURE_DECOMPOSITION.md#read-statistics) in `test_operations.py`. Check flag precedence, incompatible frames with known and unknown schemes, typed matches, one model and cleanup on failure. Preserve saved-copy inspection.
         - [ ] T-047 — Report statistics from check and read
