@@ -111,7 +111,9 @@ A **logit** is the raw, signed score that model P produces for one bit. Before e
 | `correction_capacity` | Maximum number of bit errors the detected scheme can correct. |
 | `ecc_utilization` | Fraction of the limit used. Three corrections out of eight give 0.375, or 37.5%. |
 
-TrustMark allocates four version bits at the end of each 100-bit watermark. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L65) ignores the first two and uses only the last two to select the ECC scheme. In the table, each `x` represents an ignored bit that can be either `0` or `1`.
+In each 100-bit TrustMark watermark, the payload and ECC bits always add up to 96. The final four version bits are not protected by ECC.
+
+[Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L100) ignores the first two version bits and uses only the last two to select the ECC scheme. In the table, each `x` represents an ignored bit that can be either `0` or `1`.
 
 | Version bits | ECC scheme | Payload capacity (bits) | ECC bits | Correction capacity (bits) |
 | --- | --- | ---: | ---: | ---: |
