@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 5.1 — Decoder measurements
+## Milestone 5.2 — Installed command results
 
-A single inference supplied all six measurements. Adobe corrected both injected errors in each of the four schemes. [Review](features/001_53f6fd0-read-stats/5.1.md). Continue with T-046 only after the milestone closes.
+Both installed readers agreed with ordinary classification, model scores and the known codeword. The isolated 0.5.0 candidate passed the outcome and stream checks. [Review](features/001_53f6fd0-read-stats/5.2.md). Continue with T-049 only after the milestone closes.
 
 ## Campaign and continuation
 

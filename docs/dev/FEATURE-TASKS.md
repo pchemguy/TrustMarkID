@@ -12,16 +12,16 @@ The [delivery plan](FEATURE-PLAN.md) defines exits. Apply the [review and releas
         - [x] T-045 — Observe one real model P decode
 
             _Requires T-044._ Capture the raw scores and selected BCH result in `ModelP.decode_with_stats`. Verify all four scheme limits with controlled data and parity errors, negative and unknown results, missing internals and cleanup. Exercise the real decoder with `test_live.py`. Review the adapter and ordinary path and commit [5.1.md](features/001_53f6fd0-read-stats/5.1.md) and the handoff.
-    - [ ] Milestone 5.2 — Installed command results
+    - [x] Milestone 5.2 — Installed command results
         - [x] T-046 — Share classification between plain and measured reads
 
             _Requires T-045._ Implement `inspect_with_stats` in `operations.py` and verify the [component contracts](FEATURE_DECOMPOSITION.md#read-statistics) in `test_operations.py`. Check flag precedence, incompatible frames with known and unknown schemes, typed matches, one model and cleanup on failure. Preserve saved-copy inspection.
         - [x] T-047 — Report statistics from check and read
 
             _Requires T-046._ Expose `--stats` in `cli.py` and help. In `test_cli.py` compare both [result shapes](FEATURE-SPEC.md#read-statistics), all statuses and streams, escaping, large integers and option placement. Reject the option on writers. Recheck ordinary output.
-        - [ ] T-048 — Verify installed statistics on saved images
+        - [x] T-048 — Verify installed statistics on saved images
 
-            _Requires T-047._ Prepare the `v0.5.0` candidate and document the six fields. Verify help and diagnostics in `test_install.py` and compare measured and ordinary reads of real PNG and JPEG samples in `test_live.py`. Include a compressed copy, distinguish a negative from zero corrections and exercise an isolated install. Review both commands and commit `docs/dev/features/001_53f6fd0-read-stats/5.2.md` and the handoff.
+            _Requires T-047._ Prepare the `v0.5.0` candidate and document the six fields. Verify help and diagnostics in `test_install.py` and compare measured and ordinary reads of real PNG and JPEG samples in `test_live.py`. Include a compressed copy, distinguish a negative from zero corrections and exercise an isolated install. Review both commands and commit [5.2.md](features/001_53f6fd0-read-stats/5.2.md) and the handoff.
     - [ ] Milestone 5.3 — Phase review
         - [ ] T-049 — Review, test and report phase 5
 

@@ -138,3 +138,33 @@ def test_installed_commands(
         )
         assert run.returncode == code and not run.stdout and cause in run.stderr
     assert not list(tmp_path.iterdir())
+
+
+def test_installed_stats_options(
+    installed: tuple[Path, dict[str, str]], tmp_path: Path
+) -> None:
+    script, env = installed
+    for verb in ("check", "read", "embed", "remove"):
+        help_result = subprocess.run(
+            [script, verb, "--help"],
+            env=env,
+            cwd=tmp_path,
+            text=True,
+            capture_output=True,
+            check=True,
+        )
+        assert ("--stats" in help_result.stdout) == (verb in ("check", "read"))
+        assert not help_result.stderr
+    for argv, code, needle in [
+        (["check", "--stats", "missing.png"], 3, "missing.png"),
+        (["read", "missing.jpg", "--stats"], 3, "missing.jpg"),
+        (["embed", "--stats", "--dry-run", "input", "42"], 2, "--stats"),
+        (["remove", "input", "--stats", "-o", "out.png"], 2, "--stats"),
+    ]:
+        failed = subprocess.run(
+            [script, *argv], env=env, cwd=tmp_path, text=True, capture_output=True
+        )
+        assert (
+            failed.returncode == code and not failed.stdout and needle in failed.stderr
+        )
+    assert not list(tmp_path.iterdir())
