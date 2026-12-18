@@ -104,6 +104,47 @@ def test_text_under_each_scheme(
     assert unpack(bits, scheme) == Identifier(kind, value)
 
 
+@pytest.mark.parametrize("scheme,selector", list(SELECTORS.items()))
+@pytest.mark.parametrize("prefix", [f"{n:04b}" for n in range(16)])
+def test_prefix_matrix(scheme: Scheme, selector: str, prefix: str) -> None:
+    """Exercise each of the 16 protected prefixes at all four detected widths."""
+    from tmid.codec import PayloadError, unpack
+
+    code = prefix[2:]
+    # A small integer checks that width comes only from the detected scheme.
+    fields = {
+        "00": "000001",  # @ and its end bit
+        "01": f"{7:0{scheme.capacity - 4}b}",
+        "10": "010111",  # 7
+        "11": "00000001",  # NUL and its end bit
+    }
+    bits = (prefix + fields[code]).ljust(scheme.capacity, "0")
+    if prefix[:2] != selector:
+        with pytest.raises(PayloadError, match="selector mismatch"):
+            unpack(bits, scheme)
+    elif prefix in ("0101", "1101"):
+        with pytest.raises(PayloadError, match="integer width"):
+            unpack(bits, scheme)
+    else:
+        expected = {
+            "00": Identifier(Kind.ASCII5, "@"),
+            "01": Identifier(Kind.UInt36 if selector == "00" else Kind.UInt64, 7),
+            "10": Identifier(Kind.ASCII6, "7"),
+            "11": Identifier(Kind.ASCII7, "\x00"),
+        }
+        assert unpack(bits, scheme) == expected[code]
+
+
+def test_integer_kinds_have_distinct_identity() -> None:
+    from tmid.codec import unpack
+
+    narrow = unpack("0001" + "0" * 36, Scheme.BCH_SUPER)
+    wide = unpack("1001" + "0" * 64, Scheme.BCH_4)
+    assert narrow != wide
+    assert narrow.kind is Kind.UInt36 and wide.kind is Kind.UInt64
+    assert narrow.value == wide.value == 0
+
+
 def fixed_frame(hx: str) -> str:
     return f"{int(hx, 16):040b}"
 

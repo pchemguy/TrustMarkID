@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Protected selector implementation
+## Milestone 7.1 — Protected prefix
 
-The [accepted package](https://github.com/pchemguy/TrustMarkID/tree/9e5c9f453de7a65bfd1bb0e8edabe616dfa97dbf/docs/dev) is on main. Preparation issue and milestone closure are verified. Phase 7 uses `sdd-phase-7-Protected-scheme-selector`. Verified the open milestones [7.1](https://github.com/pchemguy/TrustMarkID/milestone/25), [7.2](https://github.com/pchemguy/TrustMarkID/milestone/26), [7.3](https://github.com/pchemguy/TrustMarkID/milestone/27) and the five issue associations for T-055 through T-059. Begin with T-055. The phase ends with the installed command review, integrated source and release checks.
+The codec and full prefix matrix pass 157 focused cases and 358 offline tests. Adobe corrected all 384 individual protected-bit errors in the independent packet check. [Review](features/003_3db9529-sstt/7.1.md). Proceed to T-057 after milestone closure.
 
 ## Scope and control
 

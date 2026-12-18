@@ -5,11 +5,11 @@ Use the [plan](FEATURE-PLAN.md) and [completion criteria](TASKS.md#completion-cr
 ## Phase 7 — Protected scheme selector
 
 - [ ] Phase 7 — Protected scheme selector
-    - [ ] Milestone 7.1 — Protected prefix
+    - [x] Milestone 7.1 — Protected prefix
         - [x] T-055 — Encode and validate the protected scheme and type codes
 
             _Requires T-054._ Implement the [protected prefix](FEATURE-SPEC.md#protected-prefix) in `codec.py` with distinct typed integers. Use independently specified frame expectations and the exact detected width. Align the format-dependent tests and fixtures, including the two `007` images. Check raw Adobe payloads, the integer boundaries and offline regressions.
-        - [ ] T-056 — Verify the complete selector and type matrix
+        - [x] T-056 — Verify the complete selector and type matrix
 
             _Requires T-055._ Exercise all matching and nonmatching selectors, invalid integer widths, high-bit errors and text field boundaries in `test_codec.py`. Review both directions and the fixtures. Record the review and checks in [7.1.md](features/003_3db9529-sstt/7.1.md) and the handoff.
     - [ ] Milestone 7.2 — Inspection and saved copies
