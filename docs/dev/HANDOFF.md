@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Phase 1 — Numeric identifiers on PNG
+## Milestone 1.1 — Preview an integer
 
-The previous baseline is published on `main`. This checkpoint records the start of the phase. Confirm its tracking associations before executing the first unchecked task. Use [AGENTS.md](../../AGENTS.md) for repository guidance.
+The [review](reports/phases/1/1.1.md) passed with T-005. Continue with T-006 after milestone closure. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 

@@ -16,7 +16,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 ## Phase 1 — Numeric identifiers on PNG
 
 - [ ] Phase 1 — Numeric identifiers on PNG
-    - [ ] Milestone 1.1 — Preview an integer
+    - [x] Milestone 1.1 — Preview an integer
         - [x] T-001 — Install the console entry point
 
             Keep `__init__.py` empty. Define `main` in `cli.py` and declare Pillow and TrustMark in the [package metadata](layout.md#build-and-test-configuration). Use `test_install.py` to verify that the wheel supplies the importable package and `tmid --help` works outside the checkout without loading TrustMark.
@@ -29,9 +29,9 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-004 — Preview integer plans without image access
 
             _Requires T-003._ Expose `plan` through `operations.py` and wire `embed --dry-run` in `cli.py`. Check [invocation](SPEC.md#invocation), help and JSON with a string ID. Reject zero, negative and nonfinite `--strength` values. In the installed CLI, preview `68719476736` against a missing image and an existing `-o` path. Require UInt64, 68 bits and `BCH_4` without touching either path or importing TrustMark. Unsupported text and bad arguments exit 2.
-        - [ ] T-005 — Review the installed integer preview
+        - [x] T-005 — Review the installed integer preview
 
-            _Requires T-001, T-002, T-003, T-004._ Apply the milestone review to packaging, collection, integer frames and the installed dry run. Compare the largest integer in JSON with the input digits and confirm that weights are unnecessary. Commit `docs/dev/reports/phases/1/1.1.md` and the handoff.
+            _Requires T-001, T-002, T-003, T-004._ Apply the milestone review to packaging, collection, integer frames and the installed dry run. Compare the largest integer in JSON with the input digits and confirm that weights are unnecessary. Commit [1.1.md](reports/phases/1/1.1.md) and the handoff.
     - [ ] Milestone 1.2 — Read a known mark
         - [ ] T-006 — Validate independent integer frames
 
