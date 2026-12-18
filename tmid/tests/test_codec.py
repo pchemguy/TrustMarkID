@@ -137,3 +137,35 @@ def test_ascii6_bad_padding(scheme: Scheme) -> None:
     for i in range((scheme.capacity - 4) % 6):
         with pytest.raises(PayloadError):
             unpack(good[: -(i + 1)] + "1" + "0" * i, scheme)
+
+
+@pytest.mark.parametrize(
+    "raw,options,kind,value",
+    [
+        ('   " acme-co "   ', {}, Kind.ASCII5, "ACME_CO"),
+        ("a-b 7", {}, Kind.ASCII6, "A-B 7"),
+        ("'a-b c'", {"keep_dashes": True}, Kind.ASCII6, "A-B C"),
+        ("a-b c", {"keep_spaces": True}, Kind.ASCII6, "A-B C"),
+        ("a-b c", {"case_sensitive": True}, Kind.ASCII7, "a-b c"),
+        (
+            " a-b c ",
+            {"case_sensitive": True, "keep_dashes": True, "keep_spaces": True},
+            Kind.ASCII7,
+            "a-b c",
+        ),
+        (" A-B C ", {"keep_spaces": True, "keep_dashes": True}, Kind.ASCII6, "A-B C"),
+        ("a-B", {"keep_spaces": True}, Kind.ASCII5, "A_B"),
+        ("'\"7\"'", {}, Kind.ASCII6, '"7"'),
+        (" +1 ", {}, Kind.ASCII6, "+1"),
+        ("-7", {}, Kind.ASCII6, "-7"),
+        ("007", {}, Kind.ASCII6, "007"),
+        ("a\tb", {}, Kind.ASCII7, "A\tB"),
+        ("\u200342 ", {}, Kind.UInt36, 42),
+    ],
+)
+def test_selection(
+    raw: str, options: dict[str, bool], kind: Kind, value: str | int
+) -> None:
+    from tmid.codec import _select
+
+    assert _select(raw, **options) == Identifier(kind, value)

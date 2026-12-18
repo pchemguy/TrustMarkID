@@ -89,7 +89,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
             _Requires T-019, T-020._ Wire `check` and text `read` through `operations.py` and `cli.py`. Test all [inspection outcomes](SPEC.md#inspection), flag precedence, unknown versions, invalid frames and processing errors. Compare a decoded NUL with a literal `\x00` sequence. Verify one-line output, status and case preservation. Apply the milestone review, including integer fixtures from phase 1. Commit [2.1.md](reports/phases/2/2.1.md) and the handoff.
     - [ ] Milestone 2.2 — Preview a text ID
-        - [ ] T-022 — Select the stored text representation
+        - [x] T-022 — Select the stored text representation
 
             _Requires T-021._ Implement [text selection](spec/PAYLOAD.md#choosing-the-stored-identifier) in `codec.py`. Cover mixed case, leading zeros, signs, outer whitespace, quotes, empty and non-ASCII input. Check individual and combined preservation switches. Verify that `a-b 7` restores both separators when ASCII5 fails.
         - [ ] T-023 — Frame text and select error correction
