@@ -79,7 +79,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 - [ ] Phase 2 — Text identifiers and inspection
     - [ ] Milestone 2.1 — Read and classify
-        - [ ] T-019 — Decode text frames with end bits
+        - [x] T-019 — Decode text frames with end bits
 
             _Requires T-018._ Extend `codec.py` and independent fixtures for ASCII5 and ASCII7. Check [frame validation](spec/PAYLOAD.md#reading-a-frame) for trailing `@` and NUL, missing or misaligned end bits, empty values and nonminimal valid schemes. Return the stored characters unchanged.
         - [ ] T-020 — Decode ASCII6 without losing the last character

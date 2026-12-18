@@ -76,3 +76,36 @@ def test_bad_frames(bits: str, scheme: Scheme) -> None:
 
     with pytest.raises(PayloadError):
         unpack(bits, scheme)
+
+
+def fixed_frame(hx: str) -> str:
+    return f"{int(hx, 16):040b}"
+
+
+@pytest.mark.parametrize(
+    "hx,kind,value",
+    [("5082000000", Kind.ASCII5, "A@"), ("7820200000", Kind.ASCII7, "A\x00")],
+)
+def test_terminated_frames(hx: str, kind: Kind, value: str) -> None:
+    from tmid.codec import unpack
+
+    for scheme in Scheme:
+        assert unpack(
+            fixed_frame(hx).ljust(scheme.capacity, "0"), scheme
+        ) == Identifier(kind, value)
+
+
+@pytest.mark.parametrize("tag", ["0101", "0111"])
+@pytest.mark.parametrize("field", ["", "1", "01", "1111", "00000000001" + "1"])
+def test_invalid_end_bit(tag: str, field: str) -> None:
+    from tmid.codec import PayloadError, unpack
+
+    with pytest.raises(PayloadError):
+        unpack((tag + field).ljust(40, "0"), Scheme.BCH_SUPER)
+
+
+def test_read_keeps_stored_case() -> None:
+    from tmid.codec import unpack
+
+    bits = "0111" + "1100001" + "1" + "0" * 28
+    assert unpack(bits, Scheme.BCH_SUPER) == Identifier(Kind.ASCII7, "a")

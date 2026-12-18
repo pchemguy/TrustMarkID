@@ -16,6 +16,10 @@ class Kind(Enum):
     ASCII7 = "0111"
 
 
+# Character width and the ASCII value represented by an all-zero group.
+_TEXT = {Kind.ASCII5: (5, 64), Kind.ASCII6: (6, 32), Kind.ASCII7: (7, 0)}
+
+
 class Scheme(Enum):
     """Iteration order is strongest to weakest error correction."""
 
@@ -96,4 +100,13 @@ def unpack(bits: str, scheme: Scheme) -> Identifier:
         if len(field) != (36 if kind is Kind.UInt36 else 64):
             raise PayloadError("incorrect integer width")
         return Identifier(kind, int(field, 2))
-    raise PayloadError("unsupported text tag")
+    if kind is Kind.ASCII6:
+        raise PayloadError("unsupported text tag")
+    width, offset = _TEXT[kind]
+    end = field.rfind("1")
+    if end <= 0 or end % width:
+        raise PayloadError("missing or misaligned text terminator")
+    value = "".join(
+        chr(offset + int(field[i : i + width], 2)) for i in range(0, end, width)
+    )
+    return Identifier(kind, value)
