@@ -158,7 +158,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-039 — Report removal outcomes on the command line
 
             _Requires T-038._ Add `remove IMAGE -o OUTPUT` in `cli.py`. Reject embedding options and missing output. Verify `not-detected` with status 0 and `detected` with status 1 for either surviving mark. Require status 3 and no classification on processing failure. Check output retention and diagnostics.
-        - [ ] T-040 — Compare saved removal outcomes with independent checks
+        - [x] T-040 — Compare saved removal outcomes with independent checks
 
             _Requires T-039._ Run installed `remove` on PNG and JPEG samples in `test_live.py`. Recheck destinations with a separate `check` invocation and verify source bytes. Record surviving detections, visual differences and whether the result describes the saved copy accurately. Do not assume removal always succeeds.
         - [ ] T-041 — Prepare the complete command-line release candidate
