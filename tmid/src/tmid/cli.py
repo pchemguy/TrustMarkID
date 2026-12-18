@@ -25,10 +25,12 @@ def _parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser(
-        "check", help="classify a PNG watermark", allow_abbrev=False
+        "check", help="classify a PNG or JPEG watermark", allow_abbrev=False
     )
     check.add_argument("image", type=Path)
-    read = commands.add_parser("read", help="read an ID from a PNG", allow_abbrev=False)
+    read = commands.add_parser(
+        "read", help="read an ID from a PNG or JPEG", allow_abbrev=False
+    )
     read.add_argument("image", type=Path)
     embed = commands.add_parser(
         "embed", allow_abbrev=False, help="embed an ID in a new PNG"

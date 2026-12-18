@@ -117,7 +117,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 - [ ] Phase 3 — JPEG input and output
     - [ ] Milestone 3.1 — Read JPEGs and mark PNG copies
-        - [ ] T-029 — Load JPEG content and honor orientation
+        - [x] T-029 — Load JPEG content and honor orientation
 
             _Requires T-028._ Extend `images.py` with JPEG input identified by content. Test misleading suffixes, corrupt input, RGB conversion and EXIF orientation. Regress transparent and multi-frame PNG rejection, read-only file access and cleanup.
         - [ ] T-030 — Inspect marked and unmarked JPEGs

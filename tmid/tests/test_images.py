@@ -121,3 +121,37 @@ def test_save_failure(
             b"partial" if kind == "write" else b"\x89PNG"
         )
     out.unlink()
+
+
+@pytest.mark.parametrize("mode", ["RGB", "L", "CMYK"])
+def test_jpeg_content(tmp_path: Path, mode: str) -> None:
+    path = tmp_path / "input.png"
+    exif = Image.Exif()
+    exif[274] = 6
+    exif[270] = "description"
+    with Image.new("RGB", (60, 40), "white") as chart:
+        chart.paste("black", (0, 0, 30, 40))
+        with chart.convert(mode) as im:
+            im.save(path, "JPEG", exif=exif)
+    before = path.read_bytes()
+    path.chmod(0o444)
+    try:
+        with load(path) as im:
+            assert im.size == (40, 60) and im.mode == "RGB"
+            assert max(im.getpixel((15, 10))) < 8
+            assert min(im.getpixel((15, 50))) > 245
+            assert not im.getexif() and "exif" not in im.info
+        assert path.read_bytes() == before
+    finally:
+        path.chmod(0o644)
+    path.unlink()
+
+
+def test_truncated_jpeg(tmp_path: Path) -> None:
+    path = tmp_path / "bad.jpg"
+    with Image.new("RGB", (160, 120), "brown") as im:
+        im.save(path)
+    path.write_bytes(path.read_bytes()[:-30])
+    with pytest.raises(ImageError, match="bad.jpg"):
+        load(path)
+    path.unlink()

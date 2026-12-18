@@ -12,7 +12,7 @@ class ImageError(Exception):
 def load(path: Path) -> Image.Image:
     """Leave the caller an owned image, with no open file or source metadata."""
     try:
-        with Image.open(path, formats=("PNG",)) as source:
+        with Image.open(path, formats=("PNG", "JPEG")) as source:
             if getattr(source, "n_frames", 1) != 1:
                 raise ValueError("expected a single frame")
             if "A" in source.getbands() or "transparency" in source.info:
