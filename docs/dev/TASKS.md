@@ -36,7 +36,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-006 — Validate independent integer frames
 
             _Requires T-005._ Implement `unpack` for integer tags in `codec.py` using the detected scheme. Populate `fixtures/` from the [fixed frames](spec/PAYLOAD.md#fixed-frames). Check zero, high bits, wrong widths, nonbinary data, reserved tags and a UInt64 frame containing a small number. Retain its declared kind.
-        - [ ] T-007 — Load opaque PNG images safely
+        - [x] T-007 — Load opaque PNG images safely
 
             _Requires T-005._ Implement `load` and `ImageError` in `images.py`. Use temporary samples to verify content detection, single-frame RGB conversion, one application of EXIF orientation and closure of the read-only file. Reject transparent pixels, multiple frames, unreadable data and unsupported formats. Compare source bytes before and after loading.
         - [ ] T-008 — Connect the model P decoder
