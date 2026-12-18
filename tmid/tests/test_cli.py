@@ -185,7 +185,9 @@ def test_copy_retained(
         (True, "7820200000", True, "compatible", r"A\x00"),
     ],
 )
+@pytest.mark.parametrize("suffix", [".png", ".jpeg"])
 def test_inspect_commands(
+    suffix: str,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
@@ -195,7 +197,7 @@ def test_inspect_commands(
     status: str,
     read: str | None,
 ) -> None:
-    source = tmp_path / "in.png"
+    source = tmp_path / ("in" + suffix)
     with Image.new("RGB", (16, 16)) as im:
         im.save(source)
     factory = MagicMock()

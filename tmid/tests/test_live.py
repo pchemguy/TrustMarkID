@@ -133,3 +133,33 @@ def test_text_copies(
     assert (
         invoke(installed, tmp_path, "read", str(dest)) == preview["identifier"] + "\n"
     )
+
+
+def test_jpeg_inspection(
+    installed: tuple[Path, dict[str, str]],
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    from tmid.cli import main
+
+    fixtures = Path(__file__).parent / "fixtures"
+    marked, plain = tmp_path / "marked.jpg", tmp_path / "unmarked.jpg"
+    with Image.open(fixtures / "adobe42.png") as sample:
+        sample.save(marked, quality=95, subsampling=0)
+    with cover() as chart:
+        chart.save(plain, quality=95, subsampling=0)
+    for path, status, read in [
+        (marked, "compatible", "42"),
+        (plain, "not-detected", None),
+        (fixtures / "007.png", "compatible", "007"),
+        (fixtures / "68719476736.png", "compatible", "68719476736"),
+    ]:
+        before = path.read_bytes()
+        assert main(["check", str(path)]) == 0
+        assert capsys.readouterr() == (status + "\n", "")
+        if read is None:
+            assert main(["read", str(path)]) == 1
+            assert capsys.readouterr() == ("", "not-detected\n")
+        else:
+            assert invoke(installed, tmp_path, "read", str(path)) == read + "\n"
+        assert path.read_bytes() == before

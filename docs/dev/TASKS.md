@@ -120,7 +120,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-029 — Load JPEG content and honor orientation
 
             _Requires T-028._ Extend `images.py` with JPEG input identified by content. Test misleading suffixes, corrupt input, RGB conversion and EXIF orientation. Regress transparent and multi-frame PNG rejection, read-only file access and cleanup.
-        - [ ] T-030 — Inspect marked and unmarked JPEGs
+        - [x] T-030 — Inspect marked and unmarked JPEGs
 
             _Requires T-029._ Exercise `check` and `read` through the shared loader in `test_live.py` and `test_cli.py`. Recover a known mark and compare the commands' results. Check negative, incompatible and failed inspections under controlled responses and repeat representative PNG reads.
         - [ ] T-031 — Embed from JPEG into an oriented PNG
