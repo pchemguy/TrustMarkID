@@ -88,16 +88,16 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-021 — Classify marks and print stored text
 
             _Requires T-019, T-020._ Wire `check` and text `read` through `operations.py` and `cli.py`. Test all [inspection outcomes](SPEC.md#inspection), flag precedence, unknown versions, invalid frames and processing errors. Compare a decoded NUL with a literal `\x00` sequence. Verify one-line output, status and case preservation. Apply the milestone review, including integer fixtures from phase 1. Commit [2.1.md](reports/phases/2/2.1.md) and the handoff.
-    - [ ] Milestone 2.2 — Preview a text ID
+    - [x] Milestone 2.2 — Preview a text ID
         - [x] T-022 — Select the stored text representation
 
             _Requires T-021._ Implement [text selection](spec/PAYLOAD.md#choosing-the-stored-identifier) in `codec.py`. Cover mixed case, leading zeros, signs, outer whitespace, quotes, empty and non-ASCII input. Check individual and combined preservation switches. Verify that `a-b 7` restores both separators when ASCII5 fails.
         - [x] T-023 — Frame text and select error correction
 
             _Requires T-022._ Complete text `plan` in `codec.py`. Write tag and character fields most significant bit first. Check the single end bit for ASCII5 and ASCII7, zero padding alone for ASCII6, counts before padding and exact final lengths. Exercise all 12 [character limits](spec/PAYLOAD.md#framing) and the next lengths. Confirm selection of the strongest fitting scheme, rejection above 75 bits and agreement with independent bit patterns.
-        - [ ] T-024 — Preview every reference identifier
+        - [x] T-024 — Preview every reference identifier
 
-            _Requires T-022, T-023._ Expose `--case-sensitive`, `--keep-spaces` and `--keep-dashes` in `cli.py`. Compare the installed dry-run JSON or rejection with all 11 [reference cases](spec/PAYLOAD.md#acceptance-examples). Check `--` for an ID beginning with a hyphen. Require status 2 and a diagnostic reporting 76 required bits against 75 for `012345678901` before image or model access. Apply the milestone review to selection, framing and CLI previews. Commit `docs/dev/reports/phases/2/2.2.md` and the handoff.
+            _Requires T-022, T-023._ Expose `--case-sensitive`, `--keep-spaces` and `--keep-dashes` in `cli.py`. Compare the installed dry-run JSON or rejection with all 11 [reference cases](spec/PAYLOAD.md#acceptance-examples). Check `--` for an ID beginning with a hyphen. Require status 2 and a diagnostic reporting 76 required bits against 75 for `012345678901` before image or model access. Apply the milestone review to selection, framing and CLI previews. Commit [2.2.md](reports/phases/2/2.2.md) and the handoff.
     - [ ] Milestone 2.3 — Embed the previewed text
         - [ ] T-025 — Pass the previewed text plan to the PNG writer
 

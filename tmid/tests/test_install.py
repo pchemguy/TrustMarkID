@@ -64,3 +64,48 @@ def test_release_inventory(tmp_path: Path) -> None:
             ).returncode
             == 0
         ) == success
+
+
+def test_reference_previews(
+    installed: tuple[Path, dict[str, str]], tmp_path: Path
+) -> None:
+    import json
+
+    script, env = installed
+    cases = [
+        ('" acme-co "', [], "ACME_CO", "ASCII5", 40, "BCH_SUPER"),
+        ("acme co", ["--keep-spaces"], "ACME CO", "ASCII6", 46, "BCH_5"),
+        ("acme-co", ["--keep-dashes"], "ACME-CO", "ASCII6", 46, "BCH_5"),
+        ("acme-7", [], "ACME-7", "ASCII6", 40, "BCH_SUPER"),
+        ("Acme-Co", ["--case-sensitive"], "Acme-Co", "ASCII7", 54, "BCH_5"),
+        ("A@", [], "A@", "ASCII5", 15, "BCH_SUPER"),
+        ("007", [], "007", "ASCII6", 22, "BCH_SUPER"),
+        ("68719476735", [], "68719476735", "UInt36", 40, "BCH_SUPER"),
+        ("68719476736", [], "68719476736", "UInt64", 68, "BCH_4"),
+        ("ABCDEFGHIJKLMN", [], "ABCDEFGHIJKLMN", "ASCII5", 75, "BCH_3"),
+        ("-7", ["--"], "-7", "ASCII6", 16, "BCH_SUPER"),
+    ]
+    for raw, flags, value, kind, bits, scheme in cases:
+        run = subprocess.run(
+            [script, "embed", "--dry-run", *flags, "missing", raw],
+            env=env,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert run.returncode == 0, run.stderr
+        assert not run.stderr and run.stdout.count("\n") == 1
+        assert json.loads(run.stdout) == dict(
+            identifier=value, encoding=kind, required_bits=bits, scheme=scheme
+        )
+    for flags in (["--dry-run"], []):
+        run = subprocess.run(
+            [script, "embed", *flags, "missing", "012345678901", "-o", "out.png"],
+            env=env,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert run.returncode == 2 and not run.stdout
+        assert "76" in run.stderr and "75" in run.stderr
+    assert not list(tmp_path.iterdir())
