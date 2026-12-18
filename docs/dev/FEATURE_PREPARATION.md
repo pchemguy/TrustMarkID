@@ -1,0 +1,17 @@
+# Scheme parity preparation
+
+## Scope and control
+
+Campaign `002_4b1d977` starts on [main at 4b1d977c278a18332dda6c3e0a677a6d72f4b25c](https://github.com/pchemguy/TrustMarkID/commit/4b1d977c278a18332dda6c3e0a677a6d72f4b25c). Preparation runs on `design-docs/002_4b1d977-scheme-parity`. Implementation runs on `feature/002_4b1d977-scheme-parity` from the verified preparation merge. Both target `main`. Active sources are the FEATURE documents in `docs/dev/`. The [preparation checklist](FEATURE_DOCS_TASKS.md) owns nine documentation tasks. Reserve `docs/dev/features/002_4b1d977-scheme-parity/` for reports and archive.
+
+The maintainer requested the XOR of the two significant Adobe version bits in the protected prefix, with the low three bits identifying the type. No backward compatibility is required. Documentation must describe the current design and feature set without a change narrative. The maintainer delegated all stages from the brief through implementation, including reviews, package checks and publication. This is a single autonomous pass. The decisions here are delegated assessments, not individual human signoffs. Stop at verified v0.6.0 publication.
+
+[Milestone 20](https://github.com/pchemguy/TrustMarkID/milestone/20) and all nine issue associations were verified before repository writes. Preparation and product tracking are separate. The main brief, architecture, component design, payload specification, plan, layout and task list at the pinned baseline govern retained behavior. No additional manual log setup is needed.
+
+## Decisions and verification
+
+### FDOCS-001 · [#68](https://github.com/pchemguy/TrustMarkID/issues/68)
+
+Verified the main baseline, clean worktree, global campaign sequence, completed phase 5 and published v0.5.0. GitHub milestone 20 contains the nine qualified issues #68–76. The separate provenance setup remains in place. The delegated scope covers the brief through verified release.
+
+Reviewed [PROJECT.md](PROJECT.md) `cb65e77652a420be90b296c630f1f5360556d4d4`, [ARCHITECTURE.md](ARCHITECTURE.md) `f0e50c6410353b6944473b2c39bb887f63fa584e`, [DECOMPOSITION.md](DECOMPOSITION.md) `7967e716e75aee2498f39f44fd74ed209448c1a3`, [SPEC.md](SPEC.md) `1be5570adfe53e2c244f52273380b7807003de3e`, [PAYLOAD.md](spec/PAYLOAD.md) `99151d297c23412faea72fbe5972fdac40ed39b6`, [PLAN.md](PLAN.md) `ae239f4a9cc93abab387f4095d25b57da5429091`, [layout.md](layout.md) `333c280fe7986ec64b446c92f6f19858212a6dc0`, [TASKS.md](TASKS.md) `d8b92e231fd39a61a641d02208147efdba26d644`.
