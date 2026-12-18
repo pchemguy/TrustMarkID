@@ -1,13 +1,11 @@
 # TrustMarkID handoff
 
-## Phase 4 integration
+## Statistics preparation integration
 
-Reviewed the integrated CLI, model adapter, codec, file handling and tests. All operations use model P. The remover loads only on request, retains Adobe's own strength and does not require a readable source ID. Both transformations use the same exclusive writer and inspect the saved bytes with the transforming instance. All inspection failures propagate to status 3. No unresolved finding prevents release. See the [phase report](reports/phases/4/PHASE-REPORT.md) and [task list](TASKS.md). All phase 4 milestones and issues have closed. The working branch `phase/4-removal` returns to its creation parent `main`. No parent workflow is suspended.
+[Package review](FEATURE-QC-REPORT.md) passed. All nine stages are published and closed. Verify the merge to main, close the preparation milestone and activate the phase 5 label, three milestones and six task issues before implementation. Use [the feature plan](FEATURE-PLAN.md) and [task list](FEATURE-TASKS.md).
 
-The merge parents are [249f12ee](https://github.com/pchemguy/TrustMarkID/commit/249f12ee975f81182c5bae11bf8355f67c5885fa) on `main` and the reviewed phase tip [6117009b](https://github.com/pchemguy/TrustMarkID/commit/6117009b8656a6fb941665036d500c628ceb661d). Only the handoff differs from the reviewed phase tree.
+## Campaign and continuation
 
-## Release and continuation
+The maintainer delegated the complete `--stats` campaign for `check` and `read` from the brief through implementation, including reviews and publication. The boundary is the verified v0.5.0 release. Campaign `001_53f6fd0` opened on `main` at [53f6fd0864d9fa628547bcfba2b19b1a673784f1](https://github.com/pchemguy/TrustMarkID/commit/53f6fd0864d9fa628547bcfba2b19b1a673784f1). No other campaign is suspended.
 
-The maintainer requested [all four phases](PLAN.md), through publication of `v0.4.0`. Verify the published merge, the release commit, installed package, tag and [v0.4.0 release](https://github.com/pchemguy/TrustMarkID/releases/tag/v0.4.0). These actions follow this checkpoint. Read Git and GitHub before retrying any pending step.
-
-The [implementation report](reports/IMPLEMENTATION-REPORT.md) covers the full range. Stop when publication and latest-release checks pass.
+Preparation uses `design-docs/001_53f6fd0-read-stats` from `main` at [53f6fd0864d9fa628547bcfba2b19b1a673784f1](https://github.com/pchemguy/TrustMarkID/commit/53f6fd0864d9fa628547bcfba2b19b1a673784f1). The creation parent is the integration target. Consult the [preparation record](FEATURE_PREPARATION.md) and [preparation checklist](FEATURE_DOCS_TASKS.md). Reconcile GitHub with the recorded commits, task issues, milestone state and published [releases](https://github.com/pchemguy/TrustMarkID/releases) before repeating any operation.
