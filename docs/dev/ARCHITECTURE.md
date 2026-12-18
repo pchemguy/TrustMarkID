@@ -18,7 +18,7 @@ The application passes images in memory between image I/O and the TrustMark adap
 
 The codec applies the integer rules first. For text, it treats separator substitutions as provisional until the whole identifier fits ASCII5. For example, the digit in `acme-7` rules out ASCII5, so the codec retains the hyphen and stores `ACME-7` in ASCII6.
 
-The codec counts the four-bit type tag, value and any end bit before padding. It selects the strongest scheme that fits from a single table of protected capacities shared by encoding and decoding. It rejects overflow before model initialization. TrustMarkID supplies the protected payload. Adobe adds the scheme and error correction bits.
+The codec counts the four-bit prefix, value and any end bit before padding. It selects the strongest scheme that fits from a single table of protected capacities shared by encoding and decoding. It rejects overflow before model initialization. The codec writes the XOR of the chosen scheme's two selector bits followed by the three-bit type code and the value field. BCH protects the [entire prefix](spec/PAYLOAD.md#framing). Adobe supplies the BCH bits and the four unprotected version bits.
 
 - `embed --dry-run` reports the plan's normalized value, encoding, required bit count and scheme. It needs no output path or model weights.
 - `embed` passes the plan's padded bits and scheme to the adapter. The adapter checks that the padded length matches the [configured capacity](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/trustmark.py#L135-L139) before encoding. This guards against [silent truncation](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L118-L125) if upstream capacities change.
@@ -27,19 +27,19 @@ The adapter keeps error correction enabled and uses binary mode for encoding and
 
 ## One inspection operation
 
-The adapter returns the detection flag, detected scheme and binary payload. The application consults the flag first. When a watermark is detected, the codec uses the detected scheme to validate the payload length, type tag and type-specific framing. It returns the stored value without applying input normalization again. This preserves significant leading zeros and case.
+The adapter returns the detection flag, detected scheme and binary payload. The application consults the flag first. When a watermark is detected, the codec uses the detected scheme to validate the binary payload length, scheme parity, type code and type-specific framing. It returns the stored value without applying input normalization again. This preserves significant leading zeros and case.
 
 | Model result | Codec result | Inspection result |
 | --- | --- | --- |
 | No detection | Skipped | No model P watermark detected |
-| Detected | Unsupported scheme or tag, or malformed payload | Watermark detected without a usable identifier |
-| Detected | Valid type and value | Compatible payload with its typed identifier |
+| Detected | Unknown scheme, parity mismatch, reserved code or malformed payload | Watermark detected without a usable identifier |
+| Detected | Matching parity and valid type and value | Compatible payload with its typed identifier |
 
 `check` reports the classification. `read` can return an identifier only in the last case. Errors opening a file, loading a model or running inference interrupt inspection. They cannot produce a negative detection result.
 
 ### Optional inspection statistics
 
-On `check --stats` or `read --stats` the adapter observes the scores before thresholding and the correction state from that same inference. The application reuses its classifier and the CLI emits [the measured result](SPEC.md#read-statistics). Ordinary inspection and both writers bypass measurement. Only the adapter depends on Adobe's internal decoder structure.
+On `check --stats` or `read --stats` the adapter observes the scores before thresholding and the correction state from that same inference. The application reuses its classifier and the CLI emits [the measured result](SPEC.md#read-statistics). A parity mismatch suppresses the ID and preserves the measurements of the detected scheme. Ordinary inspection and both writers bypass measurement. Only the adapter depends on Adobe's internal decoder structure.
 
 ## Saved copies
 

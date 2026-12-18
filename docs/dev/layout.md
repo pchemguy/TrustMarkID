@@ -1,6 +1,6 @@
 # TrustMarkID repository layout
 
-The repository root is the Python build root. [pyproject.toml](../../pyproject.toml) maps the public `tmid` command to `tmid.cli:main`, selects `tmid/src/tmid/` for the wheel and points pytest at `tmid/tests/`. The [initial `tmid/` directory](https://github.com/pchemguy/TrustMarkID/tree/9c83ea2b96e0ce137418f991d8ffccb498105be7/tmid) contains only `pytest.ini`. The module and test paths below describe the intended package.
+The repository root is the Python build root. [pyproject.toml](../../pyproject.toml) maps the public `tmid` command to `tmid.cli:main`, selects `tmid/src/tmid/` for the wheel and points pytest at `tmid/tests/`.
 
 ## Package and component tests
 
@@ -17,7 +17,7 @@ Source names are relative to `tmid/src/tmid/`. Test names are relative to `tmid/
 Keep `__init__.py` free of initialization work and public re-exports. Follow the [dependency direction](ARCHITECTURE.md#responsibilities-and-dependencies) when placing shared code.
 
 - `cli.py` depends on `operations.py`. The application re-exports `plan` and exposes the original result and error types needed by the CLI.
-- `codec.py` uses only the standard library. It owns the single implementation of the [payload format](spec/PAYLOAD.md), including tag and capacity tables. The adapter uses the codec's `Scheme` when translating Adobe versions.
+- `codec.py` uses only the standard library. It owns the single implementation of the [payload format](spec/PAYLOAD.md), including the type codes, scheme selectors, protected parity bit and capacity rules. The adapter uses the codec's `Scheme` when translating Adobe versions.
 - `operations.py` passes images between `images.py` and `model_p.py`. Within the package, only the adapter imports TrustMark, on demand. Image format handling stays in `images.py` for both embedding and removal.
 
 ## Integration tests and fixtures
@@ -35,7 +35,7 @@ Derive expected bits independently of the codec under test. Use pytest temporary
 
 [pyproject.toml](../../pyproject.toml) owns the version, Python requirement, direct runtime dependencies, console script, Hatchling package selection and development tool settings. Declare Pillow alongside TrustMark for the direct image imports. Align coverage and type checking with `tmid/src/tmid/`, first-party import sorting with `tmid` and lint paths with `tmid/src/`, `tmid/tests/` and `tools/`.
 
-Consolidate pytest settings in the root configuration. Reconcile the nested file's logging and warning options with the root's strict checks. Retire `tmid/pytest.ini` after verifying that runs from the repository root and from `tmid/` collect the same tests, import the intended package and preserve the required logging behavior.
+The root configuration governs pytest discovery, imports, logging and warnings. Running pytest from the repository root or `tmid/` selects the same test suite.
 
 ## Documentation, tools and generated files
 
@@ -43,4 +43,4 @@ Consolidate pytest settings in the root configuration. Reconcile the nested file
 - Root `tools/` holds development utilities. Document each in `tools/README.md` with its purpose, invocation, dependencies, inputs, outputs and side effects. Keep the installed package independent of this directory.
 - Place local builds in `dist/`. Use [.gitignore](../../.gitignore) to exclude local builds, caches and generated test output. Keep the [release notes](PLAN.md#review-and-release) in root `RELEASE-NOTES.md`. GitHub distributes the tagged source.
 
-Store milestone and phase reports in `docs/dev/reports/phases/<phase-id>/` as `<milestone-id>.md` and `PHASE-REPORT.md`. The final report lives in `docs/dev/reports/IMPLEMENTATION-REPORT.md`.
+Store milestone and phase reports in `docs/dev/reports/phases/<phase-id>/` as `<milestone-id>.md` and `PHASE-REPORT.md`. The project report lives in `docs/dev/reports/IMPLEMENTATION-REPORT.md`. Each feature directory under `docs/dev/features/` groups its scope, review evidence and implementation report.

@@ -1,6 +1,6 @@
 # TrustMarkID identifier format
 
-The [identifier codec](../DECOMPOSITION.md#identifier-codec) converts one input string into an encoding plan. The plan contains the exact identifier that [`tmid read`](../SPEC.md#command-results) must recover. The protected payload consists of a four-bit type tag, the value, an end bit where required and any right padding. Adobe TrustMark supplies the scheme and error correction bits separately.
+The [identifier codec](../DECOMPOSITION.md#identifier-codec) converts one input string into an encoding plan. The plan contains the exact identifier that [`tmid read`](../SPEC.md#command-results) must recover. The protected payload consists of a four-bit prefix, the value, an end bit where required and any right padding. Adobe TrustMark supplies the scheme and error correction bits separately.
 
 ## Choosing the stored identifier
 
@@ -15,34 +15,36 @@ For example, `acme-co`, `ACME CO` and `ACME_CO` all yield `ACME_CO` by default. 
 
 ## Framing
 
-Write the tag first. Write each field most significant bit first, retaining leading zeros within its width. For text, `n` is the number of stored characters. The count includes the tag and any end bit, before right padding.
+Write the protected payload most significant bit first. Its first four bits are `pttt`. The high bit `p` checks the ECC scheme and `ttt` identifies the data type. The value starts at bit index 4. Count the prefix, the value and any end bit before padding. For text, `n` is the number of stored characters.
 
-| Tag | Kind | Value field | End bit | Required bits |
+| Code `ttt` | Kind | Value field | End bit | Required bits |
 | --- | --- | --- | --- | ---: |
-| `0001` | UInt36 | Unsigned, exactly 36 bits | None | 40 |
-| `0010` | UInt64 | Unsigned, exactly 64 bits | None | 68 |
-| `0101` | ASCII5 | `0x40`–`0x5F`, subtract `0x40` and write 5 bits each | `1` | `5 + 5n` |
-| `0110` | ASCII6 | `0x20`–`0x5F`, subtract `0x20` and write 6 bits each | None | `4 + 6n` |
-| `0111` | ASCII7 | `0x00`–`0x7F`, write 7 bits each | `1` | `5 + 7n` |
+| `001` | UInt36 | Unsigned, exactly 36 bits | None | 40 |
+| `010` | UInt64 | Unsigned, exactly 64 bits | None | 68 |
+| `101` | ASCII5 | `0x40`–`0x5F`, subtract `0x40` and write 5 bits each | `1` | `5 + 5n` |
+| `110` | ASCII6 | `0x20`–`0x5F`, subtract `0x20` and write 6 bits each | None | `4 + 6n` |
+| `111` | ASCII7 | `0x00`–`0x7F`, write 7 bits each | `1` | `5 + 7n` |
 
-Use the first [protected capacity](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/CONFIG.md#L49-L60) that covers the count. Append zero bits on the right to fill it exactly. Integers fill their selected capacity without padding. If none fits, raise `IdentifierError` with the required count and the 75-bit limit. Never truncate, drop an end bit or disable error correction.
+Use the first [protected capacity](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/CONFIG.md#L49-L60) in the table that covers the required count. If none fits, raise `IdentifierError` with that count and the 75-bit limit. Never truncate, drop an end bit or disable error correction.
 
-| Scheme | [Adobe version](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L26-L46) | Capacity | After tag | ASCII5 max | ASCII6 max | ASCII7 max | Integer |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `BCH_SUPER` | 0 | 40 | 36 | 7 | 6 | 5 | UInt36 |
-| `BCH_5` | 1 | 61 | 57 | 11 | 9 | 8 | — |
-| `BCH_4` | 2 | 68 | 64 | 12 | 10 | 9 | UInt64 |
-| `BCH_3` | 3 | 75 | 71 | 14 | 11 | 10 | — |
+| Scheme | Version bits | `p` | Payload | ECC bits | After prefix | ASCII5 max | ASCII6 max | ASCII7 max | Integer |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `BCH_SUPER` | `xx00` | 0 | 40 | 56 | 36 | 7 | 6 | 5 | UInt36 |
+| `BCH_5` | `xx01` | 1 | 61 | 35 | 57 | 11 | 9 | 8 | — |
+| `BCH_4` | `xx10` | 1 | 68 | 28 | 64 | 12 | 10 | 9 | UInt64 |
+| `BCH_3` | `xx11` | 0 | 75 | 21 | 71 | 14 | 11 | 10 | — |
+
+The 100-bit packet consists of 96 payload and BCH bits followed by four unprotected TrustMark version bits. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L100) ignores the two bits marked `x`. Compute `p` as the XOR of the last two version bits for the selected scheme. Write `p`, the three-bit code, the value with all leading zeros and any required end bit. Append zeros on the right to fill the exact payload capacity. Each integer fills its capacity without padding.
 
 ## Reading a frame
 
-`unpack` accepts only a binary string of exactly the detected scheme's capacity. All unassigned tags are reserved. Reject any reserved tag, invalid length, nonbinary character or invalid field below with `PayloadError`. The [inspection operation](../SPEC.md#inspection) handles unknown schemes before calling `unpack`.
+`unpack` accepts only a binary string of exactly the detected scheme's capacity. Check `bits[0]` against the detected scheme's parity, then read `bits[1:4]` as the type code. Codes `000`, `011` and `100` are reserved for either parity. Raise `PayloadError` for invalid length or syntax, a parity mismatch, a reserved code or an invalid field. Do not retry another scheme. The [inspection operation](../SPEC.md#inspection) handles unknown schemes before calling `unpack`.
 
-- **UInt36 and UInt64** require exactly 36 and 64 bits after the tag, respectively. Interpret the whole field as unsigned. Zero is valid.
-- **ASCII5 and ASCII7** use the rightmost `1` after the tag as the end bit. Drop it and all following zeros. Reject a missing end bit, zero characters or a remaining length that is not a multiple of the character width. Retain zero-valued characters before the end bit.
-- **ASCII6** starts six-bit groups immediately after the tag. Require every bit of any incomplete final group to be zero and discard that partial group. Strip trailing complete `000000` groups, then require at least one complete group. Each stripped group would represent a trailing space, which input trimming excludes. Keep internal zero groups.
+- **UInt36 and UInt64** require exactly 36 and 64 bits after the prefix, respectively. Interpret the whole field as unsigned. Zero is valid.
+- **ASCII5 and ASCII7** use the rightmost `1` after the prefix as the end bit. Drop it and all following zeros. Reject a missing end bit, zero characters or a remaining length that is not a multiple of the character width. Retain zero-valued characters before the end bit.
+- **ASCII6** starts six-bit groups immediately after the prefix. Require every bit of any incomplete final group to be zero and discard that partial group. Strip trailing complete `000000` groups, then require at least one complete group. Each stripped group would represent a trailing space, which input trimming excludes. Keep internal zero groups.
 
-Add the corresponding offset to each text group. Return the tag's kind and the decoded value directly, even if a fresh encoding would select a different kind or scheme. Never trim, uppercase or reinterpret digits on read. A bit error that produces another valid frame can pass these checks.
+Add the corresponding offset to each text group. Return the declared kind and the decoded value directly, even if a fresh encoding would select a different kind or scheme. Never trim, uppercase or reinterpret digits on read. A bit error that produces another valid frame can pass these checks.
 
 ## Acceptance examples
 
@@ -76,9 +78,11 @@ Each hexadecimal digit below represents four consecutive bits of a complete 40-b
 | `6863B65348` | ASCII6 `ACME-(` | The final `001000` is a complete character. Its `1000` suffix has no special meaning. |
 | `7820200000` | ASCII7 `A` followed by NUL | The end bit follows all seven zero bits of NUL. |
 | `5000000000` | Invalid | Missing ASCII5 end bit. |
-| `5800000000` | Invalid | The ASCII5 end bit immediately follows the tag. |
+| `5800000000` | Invalid | The ASCII5 end bit immediately follows the prefix. |
 | `6000000000` | Invalid | Only ASCII6 padding remains. |
 
-Appending 21 zero bits to the `007` frame gives a valid 61-bit `BCH_5` frame for the same text. Its last three bits form a partial group. Setting any of them to `1` makes the frame invalid. A UInt36 tag under the same scheme is also invalid because 57 bits follow the tag.
+For `BCH_5`, the 61-bit ASCII6 frame for `007` consists of hexadecimal `E4105C0000` followed by 21 zero bits. The last three bits form a partial group. Setting any of them to `1` makes the frame invalid. Prefix `1001` has the correct parity for this scheme but leaves 57 bits for a 36-bit integer, so it also fails.
 
-For `BCH_4`, hexadecimal `20000001000000000` is the complete 68-bit frame for UInt64 `68719476736`. Do not round a payload up to a whole number of bytes.
+For `BCH_4`, hexadecimal `A0000001000000000` is the complete 68-bit frame for UInt64 `68719476736`. Hexadecimal `20000001000000000` fails parity. Do not round a payload up to a whole number of bytes.
+
+Changing one selector bit toggles the expected parity. Changing both preserves it. This check can detect a disagreement with a recovered prefix. It cannot repair the selector, guarantee recovery of the original bits or establish authenticity.

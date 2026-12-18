@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 6.2 — Command behavior
+## Phase 6 — ECC scheme parity
 
-The installed CLI verifies both integer widths and withholds the ID on a real BCH-positive parity mismatch. [Review](features/002_4b1d977-scheme-parity/6.2.md). Proceed to T-054 after milestone closure.
+All 333 tests passed, including 20 real Adobe cases. The installed candidate, documentation examples, static checks and source release checks passed. [Review](features/002_4b1d977-scheme-parity/PHASE-REPORT.md). Close the review milestone, reconcile the task owner, archive the package, integrate on main and verify the exact release.
 
 ## Scope and evidence
 

@@ -4,7 +4,7 @@ Apply the [delivery plan](FEATURE-PLAN.md) and [completion criteria](TASKS.md#co
 
 ## Phase 6 — ECC scheme parity
 
-- [ ] Phase 6 — ECC scheme parity
+- [x] Phase 6 — ECC scheme parity
     - [x] Milestone 6.1 — Protected frames
         - [x] T-050 — Encode and validate the protected scheme parity bit
 
@@ -19,7 +19,7 @@ Apply the [delivery plan](FEATURE-PLAN.md) and [completion criteria](TASKS.md#co
         - [x] T-053 — Validate installed parity behavior and document the format
 
             _Requires T-052._ Exercise model P on a parity mismatch and valid marks with the installed CLI in `test_live.py`. Check preview and readback, exact frames and image retention. Keep fixtures, README, version metadata and release notes consistent with the binary format. Install the source candidate, review both readers and writers and commit [6.2.md](features/002_4b1d977-scheme-parity/6.2.md) with the handoff.
-    - [ ] Milestone 6.3 — Phase review
-        - [ ] T-054 — Review, test and report phase 6
+    - [x] Milestone 6.3 — Phase review
+        - [x] T-054 — Review, test and report phase 6
 
             _Requires T-051, T-053._ After the delivery milestones close, review all [phase exits](FEATURE-PLAN.md#phase-6--ecc-scheme-parity). Incorporate the current design, run full regressions, check examples and release readiness, record dispositions and commit [PHASE-REPORT.md](features/002_4b1d977-scheme-parity/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/002_4b1d977-scheme-parity/IMPLEMENTATION-REPORT.md) and the handoff.

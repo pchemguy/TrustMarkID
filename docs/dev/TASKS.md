@@ -1,8 +1,8 @@
 # TrustMarkID implementation tasks
 
-Follow the [delivery plan](PLAN.md) in order. Each milestone starts after the previous one closes. Start phase 1 from the approved documentation on `main` and each later phase from the preceding verified release. Before starting a phase, create or reconcile its GitHub label, milestones and issues. Verify their associations by readback.
+Use the [delivery plan](PLAN.md) and the dependencies shown below. Before starting a phase, create or reconcile its GitHub label, milestones and issues. Verify their associations by readback.
 
-The [layout](layout.md) gives the source and test roots. When changing a module, update its paired pytest file. Keep shared fixtures in `tmid/tests/fixtures/` and temporary outputs outside the tracked tree. Update help and [README.md](../../README.md) as each command becomes usable. Record verified setup and test commands in [AGENTS.md](../../AGENTS.md).
+The [layout](layout.md) gives the source and test roots. When changing a module, update its paired pytest file. Keep shared fixtures in `tmid/tests/fixtures/` and temporary outputs outside the tracked tree. Update help and [README.md](../../README.md) to reflect the command contracts. Record verified setup and test commands in [AGENTS.md](../../AGENTS.md).
 
 Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](SPEC.md) for observable results and the [payload contract](spec/PAYLOAD.md) for reference data. Test public behavior through `tmid`. Use controlled responses to reproduce failures. Test actual recovery separately with real weights. Record dependency versions, weights, image characteristics, applicable scheme and strength, results and evidence limits. Identify any native checks that could not run.
 
@@ -22,10 +22,10 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
             Keep `__init__.py` empty. Define `main` in `cli.py` and declare Pillow and TrustMark in the [package metadata](layout.md#build-and-test-configuration). Use `test_install.py` to verify that the wheel supplies the importable package and `tmid --help` works outside the checkout without loading TrustMark.
         - [x] T-002 — Unify test discovery and tool paths
 
-            _Requires T-001._ Align the root pytest, coverage, mypy and Ruff settings with `tmid`. Exclude generated outputs in `.gitignore`. Compare collection, import origins, logging and warnings from the root and `tmid/` before retiring `tmid/pytest.ini`. Keep the historical configuration link in the [plan review](PLAN-REVIEW-REPORT.md) valid by pinning it to the original revision. Recheck both locations and document the working commands.
+            _Requires T-001._ Align the root pytest, coverage, mypy and Ruff settings with `tmid`. Exclude generated outputs in `.gitignore`. Compare collection, import origins, logging and warnings from the root and `tmid/`. Document the working commands for both locations.
         - [x] T-003 — Plan fixed-width integer identifiers
 
-            _Requires T-002._ Implement the [codec values](DECOMPOSITION.md#identifier-codec) and integer `plan` in `codec.py`. Check trimming before and after stripping one matching pair of outer quotes. Reject empty and non-ASCII input. Exercise zero, the UInt36 to UInt64 transition at 2³⁶, the UInt64 maximum and overflow including long decimal strings. Compare the exact 40- and 68-bit results with independent frames. Keep `007` out of the integer path.
+            _Requires T-002._ Implement the [codec values](DECOMPOSITION.md#identifier-codec) and integer `plan` in `codec.py`. Check trimming before and after stripping one matching pair of outer quotes. Reject empty and non-ASCII input. Exercise zero, the UInt36 and UInt64 boundary at 2³⁶, the UInt64 maximum and overflow including long decimal strings. Compare the exact 40- and 68-bit results with independent frames. Keep `007` out of the integer path.
         - [x] T-004 — Preview integer plans without image access
 
             _Requires T-003._ Expose `plan` through `operations.py` and wire `embed --dry-run` in `cli.py`. Check [invocation](SPEC.md#invocation), help and JSON with a string ID. Reject zero, negative and nonfinite `--strength` values. In the installed CLI, preview `68719476736` against a missing image and an existing `-o` path. Require UInt64, 68 bits and `BCH_4` without touching either path or importing TrustMark. Unsupported text and bad arguments exit 2.
@@ -35,7 +35,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
     - [x] Milestone 1.2 — Read a known mark
         - [x] T-006 — Validate independent integer frames
 
-            _Requires T-005._ Implement `unpack` for integer tags in `codec.py` using the detected scheme. Populate `fixtures/` from the [fixed frames](spec/PAYLOAD.md#fixed-frames). Check zero, high bits, wrong widths, nonbinary data, reserved tags and a UInt64 frame containing a small number. Retain its declared kind.
+            _Requires T-005._ Implement `unpack` for integer type codes in `codec.py` using the detected scheme. Populate `fixtures/` from the [fixed frames](spec/PAYLOAD.md#fixed-frames). Check zero, high bits, wrong widths, nonbinary data, reserved type codes and a UInt64 frame containing a small number. Retain its declared kind.
         - [x] T-007 — Load opaque PNG images safely
 
             _Requires T-005._ Implement `load` and `ImageError` in `images.py`. Use temporary samples to verify content detection, single-frame RGB conversion, one application of EXIF orientation and closure of the read-only file. Reject transparent pixels, multiple frames, unreadable data and unsupported formats. Compare source bytes before and after loading.
@@ -66,14 +66,14 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
             _Requires T-014._ Connect real `embed` in `cli.py` using one plan. Check missing output, invalid strength and early input rejection. Require capacity failures to exit 3 before any write. Verify the output path and creation state in failure diagnostics. For a transparent PNG require status 3 and no new file. Require `verified` only on a matching saved ID. In `test_live.py` read each width in a fresh process and retain representative PNGs. Compare source and marked images for visible damage.
         - [x] T-016 — Prepare the numeric PNG release candidate
 
-            _Requires T-015._ Prepare the `v0.1.0` release candidate. Verify the installed preview, embed and read example and document numeric-only support. Cover the independent empty-inventory check, including rejection of an extensionless versioned upload. Place any development utility in `tools/` and document invocation, dependencies, inputs, outputs and side effects in `tools/README.md`.
+            _Requires T-015._ Prepare the release candidate. Verify the installed preview, embed and read example and document both integer widths. Cover the independent empty-inventory check, including rejection of an extensionless versioned upload. Place any development utility in `tools/` and document invocation, dependencies, inputs, outputs and side effects in `tools/README.md`.
         - [x] T-017 — Review verified PNG embedding
 
             _Requires T-012, T-013, T-014, T-015, T-016._ Apply the milestone review to the complete writer, file safety and candidate installation. Check that existing copies survive collisions and every failed save or verification reports the correct status and destination state. Commit [1.3.md](reports/phases/1/1.3.md) and the handoff.
     - [x] Milestone 1.4 — Phase review
         - [x] T-018 — Review, test and report phase 1
 
-            _Requires T-005, T-011, T-017._ Run the phase review after 1.1–1.3 close. Repeat preview, marking and independent reading on fresh PNGs. Record recovery, visual comparisons, handling of unsupported inputs and evidence of source preservation for `v0.1.0`. Commit [PHASE-REPORT.md](reports/phases/1/PHASE-REPORT.md).
+            _Requires T-005, T-011, T-017._ Run the phase review after 1.1–1.3 close. Repeat preview, marking and independent reading on fresh PNGs. Record recovery, visual comparisons, handling of unsupported inputs and evidence of source preservation. Commit [PHASE-REPORT.md](reports/phases/1/PHASE-REPORT.md).
 
 ## Phase 2 — Text identifiers and inspection
 
@@ -87,14 +87,14 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
             _Requires T-018._ Extend `codec.py` for ASCII6. Keep internal spaces and the full final `001000` group in `ACME-(`. Check `007` at 40 and 61 bits, reject each nonzero partial padding bit and reject all-padding values. Verify that a valid text frame containing only digits remains text.
         - [x] T-021 — Classify marks and print stored text
 
-            _Requires T-019, T-020._ Wire `check` and text `read` through `operations.py` and `cli.py`. Test all [inspection outcomes](SPEC.md#inspection), flag precedence, unknown versions, invalid frames and processing errors. Compare a decoded NUL with a literal `\x00` sequence. Verify one-line output, status and case preservation. Apply the milestone review, including integer fixtures from phase 1. Commit [2.1.md](reports/phases/2/2.1.md) and the handoff.
+            _Requires T-019, T-020._ Wire `check` and text `read` through `operations.py` and `cli.py`. Test all [inspection outcomes](SPEC.md#inspection), flag precedence, unknown versions, invalid frames and processing errors. Compare a decoded NUL with a literal `\x00` sequence. Verify one-line output, status and case preservation. Apply the milestone review, including integer fixtures. Commit [2.1.md](reports/phases/2/2.1.md) and the handoff.
     - [x] Milestone 2.2 — Preview a text ID
         - [x] T-022 — Select the stored text representation
 
             _Requires T-021._ Implement [text selection](spec/PAYLOAD.md#choosing-the-stored-identifier) in `codec.py`. Cover mixed case, leading zeros, signs, outer whitespace, quotes, empty and non-ASCII input. Check individual and combined preservation switches. Verify that `a-b 7` restores both separators when ASCII5 fails.
         - [x] T-023 — Frame text and select error correction
 
-            _Requires T-022._ Complete text `plan` in `codec.py`. Write tag and character fields most significant bit first. Check the single end bit for ASCII5 and ASCII7, zero padding alone for ASCII6, counts before padding and exact final lengths. Exercise all 12 [character limits](spec/PAYLOAD.md#framing) and the next lengths. Confirm selection of the strongest fitting scheme, rejection above 75 bits and agreement with independent bit patterns.
+            _Requires T-022._ Complete text `plan` in `codec.py`. Write the protected prefix and character fields most significant bit first. Check the single end bit for ASCII5 and ASCII7, zero padding alone for ASCII6, counts before padding and exact final lengths. Exercise all 12 [character limits](spec/PAYLOAD.md#framing) and the next lengths. Confirm selection of the strongest fitting scheme, rejection above 75 bits and agreement with independent bit patterns.
         - [x] T-024 — Preview every reference identifier
 
             _Requires T-022, T-023._ Expose `--case-sensitive`, `--keep-spaces` and `--keep-dashes` in `cli.py`. Compare the installed dry-run JSON or rejection with all 11 [reference cases](spec/PAYLOAD.md#acceptance-examples). Check `--` for an ID beginning with a hyphen. Require status 2 and a diagnostic reporting 76 required bits against 75 for `012345678901` before image or model access. Apply the milestone review to selection, framing and CLI previews. Commit [2.2.md](reports/phases/2/2.2.md) and the handoff.
@@ -107,11 +107,11 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
             _Requires T-025._ Use `test_live.py` to compare live PNG recoveries with previews for `007`, `A@`, mixed case and hyphenated IDs. Include the 75-bit ASCII5 case. Cover all four schemes across numeric and text inputs, check each result with a fresh command and record the effect of the preservation switches.
         - [x] T-027 — Package the complete identifier set
 
-            _Requires T-025, T-026._ Prepare the `v0.2.0` release candidate. Exercise the installed `check`, `read`, preview and embed commands, update worked examples and reopen the earlier integer samples. Apply the milestone review to text writes, scheme selection and reported results. Commit [2.3.md](reports/phases/2/2.3.md) and the handoff.
+            _Requires T-025, T-026._ Prepare the release candidate. Exercise the installed `check`, `read`, preview and embed commands, update worked examples and inspect the marked integer samples. Apply the milestone review to text writes, scheme selection and reported results. Commit [2.3.md](reports/phases/2/2.3.md) and the handoff.
     - [x] Milestone 2.4 — Phase review
         - [x] T-028 — Review, test and report phase 2
 
-            _Requires T-021, T-024, T-027._ Run the phase review after 2.1–2.3 close. Reconcile the five kinds, four schemes, exact streams and statuses for supported commands, and independent frame and live evidence. Record backward reads and any misleading preview or normalization results for `v0.2.0`. Commit [PHASE-REPORT.md](reports/phases/2/PHASE-REPORT.md).
+            _Requires T-021, T-024, T-027._ Run the phase review after 2.1–2.3 close. Reconcile the five kinds, four schemes, exact streams and statuses for supported commands, and independent frame and live evidence. Compare fixture reads with expectations and record any misleading preview or normalization results. Commit [PHASE-REPORT.md](reports/phases/2/PHASE-REPORT.md).
 
 ## Phase 3 — JPEG input and output
 
@@ -135,11 +135,11 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
             _Requires T-032._ Use `test_operations.py` and `test_cli.py` to force a missing, incompatible or altered result after JPEG compression despite a valid in-memory image. Verify status 1 for a failed comparison and 3 for readback or inference errors. Keep the completed file, identify the path and prevent retries or false success.
         - [x] T-034 — Recover live JPEG output from the installed CLI
 
-            _Requires T-032, T-033._ Prepare the `v0.3.0` release candidate. With `test_live.py` demonstrate a successful read of a compressed mark and exercise both source formats. Compare fresh inspection with the reported result, record any compression losses and document the limitation. Apply the milestone review to JPEG writing, readback and PNG regressions. Commit [3.2.md](reports/phases/3/3.2.md) and the handoff.
+            _Requires T-032, T-033._ Prepare the release candidate. With `test_live.py` demonstrate a successful read of a compressed mark and exercise both source formats. Compare fresh inspection with the reported result, record any compression losses and document the limitation. Apply the milestone review to JPEG writing, readback and PNG regressions. Commit [3.2.md](reports/phases/3/3.2.md) and the handoff.
     - [x] Milestone 3.3 — Phase review
         - [x] T-035 — Review, test and report phase 3
 
-            _Requires T-031, T-034._ Run the phase review after 3.1 and 3.2 close. Cover all four source and destination combinations and previous identifier fixtures. Report observed compression effects separately from controlled failure checks for `v0.3.0`. Commit [PHASE-REPORT.md](reports/phases/3/PHASE-REPORT.md).
+            _Requires T-031, T-034._ Run the phase review after 3.1 and 3.2 close. Cover all four source and destination combinations and the identifier fixtures. Report observed compression effects separately from controlled failure checks. Commit [PHASE-REPORT.md](reports/phases/3/PHASE-REPORT.md).
 
 ## Phase 4 — Watermark removal
 
@@ -163,14 +163,14 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
             _Requires T-039._ Run installed `remove` on PNG and JPEG samples in `test_live.py`. Recheck destinations with a separate `check` invocation and verify source bytes. Record surviving detections, visual differences and whether the result describes the saved copy accurately. Do not assume removal always succeeds.
         - [x] T-041 — Prepare the complete command-line release candidate
 
-            _Requires T-040._ Prepare the `v0.4.0` release candidate. Verify installed help, documented examples for all four commands, stored identifiers, removal limits and failure diagnostics outside the checkout. Check that documentation distinguishes compatibility from authenticity and detection from guaranteed erasure.
+            _Requires T-040._ Prepare the release candidate. Verify installed help, documented examples for all four commands, stored identifiers, removal limits and failure diagnostics outside the checkout. Check that documentation distinguishes compatibility from authenticity and detection from guaranteed erasure.
         - [x] T-042 — Review removal and its interaction with existing commands
 
             _Requires T-038, T-039, T-040, T-041._ Apply the milestone review to the full removal path. Recheck file safety, ordinary startup without remover weights, live comparisons and the error matrix. Verify the candidate includes the documented commands. Commit [4.2.md](reports/phases/4/4.2.md) and the handoff.
     - [x] Milestone 4.3 — Phase review
         - [x] T-043 — Review, test and report phase 4
 
-            _Requires T-037, T-042._ Run the phase review after 4.1 and 4.2 close. Reconcile all [system acceptance cases](SPEC.md#acceptance), prior marked copies, independent frames, both image formats and live removal results. Include the final [IMPLEMENTATION-REPORT.md](reports/IMPLEMENTATION-REPORT.md) aggregating milestone and phase TODOs, provenance, dispositions and follow-up options for `v0.4.0`. Commit [PHASE-REPORT.md](reports/phases/4/PHASE-REPORT.md).
+            _Requires T-037, T-042._ Run the phase review after 4.1 and 4.2 close. Reconcile all [system acceptance cases](SPEC.md#acceptance), the marked fixtures, independent frames, both image formats and live removal results. Include the final [IMPLEMENTATION-REPORT.md](reports/IMPLEMENTATION-REPORT.md) aggregating milestone and phase TODOs, provenance, dispositions and follow-up options. Commit [PHASE-REPORT.md](reports/phases/4/PHASE-REPORT.md).
 
 ## Phase 5 — Read statistics
 
@@ -191,10 +191,8 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
             _Requires T-046._ Expose `--stats` in `cli.py` and help. In `test_cli.py` compare both [result shapes](SPEC.md#read-statistics), all statuses and streams, escaping, large integers and option placement. Reject the option on writers. Recheck ordinary output.
         - [x] T-048 — Verify installed statistics on saved images
 
-            _Requires T-047._ Prepare the `v0.5.0` candidate and document the six fields. Verify help and diagnostics in `test_install.py` and compare measured and ordinary reads of real PNG and JPEG samples in `test_live.py`. Include a compressed copy, distinguish a negative from zero corrections and exercise an isolated install. Review both commands and commit [5.2.md](features/001_53f6fd0-read-stats/5.2.md) and the handoff.
+            _Requires T-047._ Prepare the release candidate and document the six fields. Verify help and diagnostics in `test_install.py` and compare measured and ordinary reads of real PNG and JPEG samples in `test_live.py`. Include a compressed copy, distinguish a negative from zero corrections and exercise an isolated install. Review both commands and commit [5.2.md](features/001_53f6fd0-read-stats/5.2.md) and the handoff.
     - [x] Milestone 5.3 — Phase review
         - [x] T-049 — Review, test and report phase 5
 
-            _Requires T-045, T-048._ After both delivery milestones close, review the [phase exits](PLAN.md#phase-5--read-statistics). Recheck the entire CLI, all six fields, default behavior and release readiness. Incorporate the accepted feature into the current documents, reconcile the task owners and retain the feature sources as history. Commit [PHASE-REPORT.md](features/001_53f6fd0-read-stats/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/001_53f6fd0-read-stats/IMPLEMENTATION-REPORT.md) and the handoff.
-
-After integrating phase 5, complete the [release checks](PLAN.md#review-and-release) for `v0.5.0` and verify the published release on GitHub.
+            _Requires T-045, T-048._ After both delivery milestones close, review the [phase exits](PLAN.md#phase-5--read-statistics). Recheck the entire CLI, all six fields, default behavior and release readiness. Incorporate the accepted feature into the current documents, reconcile the task owners and link the supporting review evidence. Commit [PHASE-REPORT.md](features/001_53f6fd0-read-stats/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/001_53f6fd0-read-stats/IMPLEMENTATION-REPORT.md) and the handoff.

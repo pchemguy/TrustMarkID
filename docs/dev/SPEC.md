@@ -58,7 +58,7 @@ Diagnostics identify the failed argument or operation and explain the cause. Rep
 
 ## Read statistics
 
-`tmid check --stats IMAGE` and `tmid read --stats IMAGE` accept the option before or after the image. The option belongs only to these commands. Without it, the [ordinary results](#command-results) apply unchanged.
+`tmid check --stats IMAGE` and `tmid read --stats IMAGE` accept the option before or after the image. The option belongs only to these commands. Without it, the [ordinary results](#command-results) apply.
 
 For each completed inspection, print one newline-terminated JSON object on standard output and leave standard error empty. Include `status`, `scheme` and `stats`. Only `read` adds `identifier` and `encoding`. A compatible ID is a JSON string in its stored form, including unsigned decimal integers. JSON handles escaping directly. Use the exact [kind and scheme names](spec/PAYLOAD.md#framing). On an unusable read both ID fields are null.
 
@@ -80,11 +80,11 @@ The `stats` object always contains exactly these six keys. Use finite JSON numbe
 | `mean_abs_logit` | Arithmetic mean of the 100 magnitudes. |
 | `p10_abs_logit` | Linear tenth percentile. Sort ascending and interpolate at zero-based index 9.9, 90% of the way from the tenth to the eleventh value. |
 | `schema_min_abs_logit` | Minimum magnitude of the final two scores. Adobe uses those two bits to select the scheme. |
-| `corrected_bits` | Integer count of BCH corrections across data and parity in this decode, excluding the four version bits. |
+| `corrected_bits` | BCH corrections in the 96 payload and ECC bits, including any correction to the prefix. Exclude the four version bits. |
 | `correction_capacity` | Integer correction limit in bits for the detected scheme. BCH_SUPER allows 8, BCH_5 allows 5, BCH_4 allows 4 and BCH_3 allows 3. |
 | `ecc_utilization` | `corrected_bits / correction_capacity` as a fraction from 0 through 1. |
 
-The correction fields are the final three rows. Report them even if an otherwise successful BCH decode yields an invalid TrustMarkID frame. A negative flag takes precedence over any apparent payload or decoder state. Version errors can select the wrong scheme. These counts describe the decoder's actions and cannot reveal every error relative to an unknown original.
+The correction fields are the final three rows. Report them for a successful BCH decode with a known scheme even when the protected parity bit disagrees with that scheme or the frame is otherwise invalid. A negative flag takes precedence over any apparent payload or decoder state. Version errors can select the wrong scheme. These counts describe the decoder's actions and cannot reveal every error relative to an unknown original.
 
 A valid output for `read --stats` with illustrative scores is
 
@@ -113,6 +113,8 @@ Only the [adapter](DECOMPOSITION.md#image-io-and-model-adapter) imports TrustMar
 | Detection flag true and known version, but [frame validation](spec/PAYLOAD.md#reading-a-frame) raises `PayloadError` | `incompatible` | The watermark counts as detected. |
 | Detection flag true and valid frame | `compatible` | Return the decoded kind and stored value. |
 
+For a known positive detection, compare the first payload bit with the XOR of the two version bits selecting the detected scheme. On disagreement, report `incompatible` and withhold the identifier. This applies to ordinary and measured commands and to inspection of saved copies. Never infer a different scheme from the prefix.
+
 A compatible result retains its type even when two identifiers print identically. `embed` succeeds exactly when the recovered kind and value both match the plan. On failure, `VerificationError` identifies no detection, an incompatible frame or a mismatched identifier. `remove` reports any surviving detection, including an incompatible one. Neither command retries with another scheme, strength or model.
 
 ## Image files
@@ -134,10 +136,11 @@ The [identifier examples and fixed frames](spec/PAYLOAD.md#acceptance-examples) 
 | Inspect with `--stats` | Apply the [measurement checks](#statistics-fields). Verify all [outcome rows](#read-statistics), including a known incompatible frame and a negative result. |
 | Plan without an image or installed weights | The example dry run succeeds. Supplying `-o` leaves even an existing file untouched. `012345678901` fails with status 2 and reports 76 required bits against 75. |
 | Embed and read a marked copy | With `acme-co`, the adapter receives 40 bits and strength `1.5`. On successful verification, `check` reports `compatible` and `read` prints `ACME_CO`. With `--keep-dashes --strength 0.8` the corresponding values are 61 bits, `0.8` and `ACME-CO`. |
-| Decoder reports no mark, a reserved tag or a valid identifier | `check` distinguishes the three results. Only the last yields an identifier on `read`. A false flag takes precedence even over valid-looking bits. |
+| Decoder reports no mark, a reserved type code or a valid identifier | `check` distinguishes the three results. Only the last yields an identifier on `read`. A false flag takes precedence even over valid-looking bits. |
 | Read a payload with a control character | The ASCII7 frame ending in NUL in the [fixed frames](spec/PAYLOAD.md#fixed-frames) prints `A\x00`. The five literal characters `A\x00` would print `A\\x00`. |
 | Saved payload differs from the in-memory result | A saved ASCII6 string `7` fails verification against UInt36 `7`. A different number, a malformed frame and no detection also fail. A readback I/O or inference error exits 3. |
-| Remove from a copy | A surviving reserved tag yields `detected` and status 1. A negative flag yields `not-detected` and status 0. Both results describe the reopened copy. |
+| Adobe recovers `BCH_4` with prefix `0010` | Report `incompatible`. Measured inspection includes `BCH_4` and its statistics. Only `read --stats` includes null identifier and encoding fields. Saved-copy verification fails for `embed` and reports `detected` for `remove`. Both keep the file and exit 1. |
+| Remove from a copy | A surviving mark with a reserved type code yields `detected` and status 1. A negative flag yields `not-detected` and status 0. Both results describe the reopened copy. |
 | Model capacity differs or weights are unavailable | Report a processing failure before encoding or creating an output. |
 | Input orientation and transparency | A 600 × 400 JPEG with a 90° EXIF rotation produces a 400 × 600 copy without a second rotation. A PNG with a transparent pixel fails with status 3 before output creation. |
 | Destination collision or failed write | Preserve source and pre-existing destination bytes. A newly created partial file receives the incomplete-file diagnostic. No failure prints `verified`. |
