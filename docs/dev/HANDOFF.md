@@ -1,24 +1,13 @@
 # TrustMarkID handoff
 
-## Preimplementation checkpoint
+## Phase 1 — Numeric identifiers on PNG
 
-The maintainer accepted the [design and task list](DOCS_PREPARATION.md#decisions-and-evidence). The [documentation review](DOCS-QC-REPORT.md) passed and GitHub confirmed closure of all nine [preparation tasks](DOCS_TASKS.md). No implementation range has been selected. The next decision belongs to the maintainer.
+The previous baseline is published on `main`. This checkpoint records the start of the phase. Confirm its tracking associations before executing the first unchecked task. Use [AGENTS.md](../../AGENTS.md) for repository guidance.
 
-## Integration evidence
+## Scope and branches
 
-The documentation merge on `main` is identified by its ordered parents.
+The maintainer requested full implementation of [T-001 through T-043](TASKS.md) and publication of each [planned release](PLAN.md). The stop is the verified publication of `v0.4.0`. Preserve the [accepted contracts](SPEC.md), [layout](layout.md) and [preparation decisions](DOCS_PREPARATION.md).
 
-| Parent | Branch | Commit |
-| --- | --- | --- |
-| 1 | `main`, also the branch point | [f40226c9f4896cbe74852f905d774962ef3d8be8](https://github.com/pchemguy/TrustMarkID/commit/f40226c9f4896cbe74852f905d774962ef3d8be8) |
-| 2 | `design-docs/main`, reviewed package | [1dfeaf5cd1ba468ea66811fa4f290aeb8b60d2bb](https://github.com/pchemguy/TrustMarkID/commit/1dfeaf5cd1ba468ea66811fa4f290aeb8b60d2bb) |
+Phase 1 covers T-001 through T-018 on `phase/1-numeric-png`. Its creation parent and integration target are `main` at [3b5be2cd](https://github.com/pchemguy/TrustMarkID/commit/3b5be2cd2aa75c131cd1608d2077d67f4f7acae8). No parent workflow is suspended.
 
-The merge returns to `main`. Only this handoff and the [preparation record](DOCS_PREPARATION.md#integration-and-next-decision) differ from the reviewed package. The separate `design-docs/ai-logs` branch remains available for manual records. No parent workflow is suspended.
-
-Confirm the merge in the published first-parent history of `main` and the closed [documentation milestone](https://github.com/pchemguy/TrustMarkID/milestone/1). These effects follow the merge commit. Use current Git and GitHub state to distinguish a completed transition from an interrupted one.
-
-## Implementation boundary
-
-Follow [AGENTS.md](../../AGENTS.md) and the [delivery plan](PLAN.md). Wait for the maintainer to select a range before activating phase 1. Verify its GitHub label, milestones, task issues and associations before implementation. Publish a tagged release with notes after each verified, integrated phase.
-
-All 43 [implementation tasks](TASKS.md) are pending at this checkpoint. The first milestone is an installed integer preview without image access or weights. The [layout](layout.md) describes the intended files. [Package metadata](../../pyproject.toml) declares Python 3.11+ and version `0.0.0`. Installation, pytest execution and model compatibility remain unverified.
+Verify the phase label, milestones, issues and associations before starting each phase. Reconcile GitHub with the latest published commits and [checklist](TASKS.md) before resuming. Each delivery milestone and phase review records test evidence and remaining limitations. Verify the merged wheel and attachment inventory before tagging and publishing.
