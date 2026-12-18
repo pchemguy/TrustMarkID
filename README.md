@@ -117,12 +117,12 @@ The final four bits of the watermark form TrustMark's separate version field, wh
 
 The last three columns show the maximum number of characters that fit in each scheme. ASCII5 and ASCII7 reserve one bit to mark the end of the text. ASCII6 uses no end bit. Any unused bits are zero padding.
 
-| Version bits | ECC scheme | Payload capacity (bits) | Identifier capacity (bits) | ECC bits | Correction capacity (bits) | ASCII5 max | ASCII6 max | ASCII7 max |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `xx00` | `BCH_SUPER` | 40 | 36 | 56 | 8 | 7 | 6 | 5 |
-| `xx01` | `BCH_5` | 61 | 57 | 35 | 5 | 11 | 9 | 8 |
-| `xx10` | `BCH_4` | 68 | 64 | 28 | 4 | 12 | 10 | 9 |
-| `xx11` | `BCH_3` | 75 | 71 | 21 | 3 | 14 | 11 | 10 |
+| Version bits | ECC scheme | Payload capacity (bits) | Identifier capacity (bits) | ECC bits | Correction capacity (bits) | Integer type | ASCII5 max | ASCII6 max | ASCII7 max |
+| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| `xx00` | `BCH_SUPER` | 40 | 36 | 56 | 8 | `UInt36` | 7 | 6 | 5 |
+| `xx01` | `BCH_5` | 61 | 57 | 35 | 5 | — | 11 | 9 | 8 |
+| `xx10` | `BCH_4` | 68 | 64 | 28 | 4 | `UInt64` | 12 | 10 | 9 |
+| `xx11` | `BCH_3` | 75 | 71 | 21 | 3 | — | 14 | 11 | 10 |
 
 An error in either of the last two bits can select the wrong BCH decoder. The correction count describes what that decoder did.
 
