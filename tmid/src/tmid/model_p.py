@@ -1,10 +1,12 @@
 """The package's only interface to Adobe TrustMark."""
 
 import os
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from dataclasses import dataclass
 from importlib import import_module
+from math import isfinite
+from statistics import fmean, quantiles
 
 from PIL import Image
 
@@ -20,6 +22,41 @@ class Detection:
     detected: bool
     bits: str
     scheme: Scheme | None
+
+
+@dataclass(frozen=True, slots=True)
+class ReadStats:
+    """Signal magnitudes and BCH work for a single inference."""
+
+    mean_abs_logit: float
+    p10_abs_logit: float
+    schema_min_abs_logit: float
+    corrected_bits: int | None
+    correction_capacity: int | None
+    ecc_utilization: float | None
+
+
+def _summarize(
+    scores: Sequence[float], corrections: tuple[int, int] | None
+) -> ReadStats:
+    if len(scores) != 100 or not all(isfinite(x) for x in scores):
+        raise ValueError("expected 100 finite decoder scores")
+    magnitudes = [abs(x) for x in scores]
+    if corrections is None:
+        used = capacity = utilization = None
+    else:
+        used, capacity = corrections
+        if capacity <= 0 or not 0 <= used <= capacity:
+            raise ValueError("invalid correction count or capacity")
+        utilization = used / capacity
+    return ReadStats(
+        fmean(magnitudes),
+        quantiles(magnitudes, n=10, method="inclusive")[0],
+        min(magnitudes[-2:]),
+        used,
+        capacity,
+        utilization,
+    )
 
 
 @contextmanager

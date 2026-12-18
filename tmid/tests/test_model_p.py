@@ -149,3 +149,49 @@ def test_remover_is_optional(adobe: MagicMock) -> None:
     adobe.return_value.decoder = None
     with pytest.raises(ModelError, match="decoder"):
         ModelP(remover=True)
+
+
+def test_read_stats() -> None:
+    from tmid.model_p import ReadStats, _summarize
+
+    scores = [(-1.0) ** i * i for i in range(100)]
+    assert _summarize(scores, (3, 8)) == ReadStats(49.5, 9.9, 98.0, 3, 8, 0.375)
+    assert _summarize(scores[::-1], None) == ReadStats(49.5, 9.9, 0.0, None, None, None)
+    # The two reserved version bits do not select the scheme.
+    scores[-4:] = [0.0, 0.0, -8.0, -2.5]
+    assert _summarize(scores, (0, 5)).schema_min_abs_logit == 2.5
+
+
+@pytest.mark.parametrize("capacity", [8, 5, 4, 3])
+def test_usage_bounds(capacity: int) -> None:
+    from tmid.model_p import _summarize
+
+    for used in (0, 1, capacity):
+        measured = _summarize([-4.0] * 100, (used, capacity))
+        assert measured.mean_abs_logit == measured.p10_abs_logit == 4.0
+        assert measured.corrected_bits == used
+        assert measured.correction_capacity == capacity
+        assert measured.ecc_utilization == used / capacity
+
+
+@pytest.mark.parametrize(
+    "scores",
+    [
+        [0.0] * 99,
+        [0.0] * 101,
+        *[[1.0] * 99 + [float(x)] for x in ("inf", "-inf", "nan")],
+    ],
+)
+def test_invalid_scores(scores: list[float]) -> None:
+    from tmid.model_p import _summarize
+
+    with pytest.raises(ValueError, match="scores"):
+        _summarize(scores, None)
+
+
+@pytest.mark.parametrize("corrections", [(-1, 3), (4, 3), (0, 0), (1, -1)])
+def test_invalid_corrections(corrections: tuple[int, int]) -> None:
+    from tmid.model_p import _summarize
+
+    with pytest.raises(ValueError, match="correction"):
+        _summarize([1.0] * 100, corrections)

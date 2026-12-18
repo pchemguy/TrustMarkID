@@ -6,7 +6,7 @@ The [delivery plan](FEATURE-PLAN.md) defines exits. Apply the [review and releas
 
 - [ ] Phase 5 — Read statistics
     - [ ] Milestone 5.1 — Decoder measurements
-        - [ ] T-044 — Compute signal and correction statistics
+        - [x] T-044 — Compute signal and correction statistics
 
             _Requires T-043._ Implement the immutable measurements in `model_p.py`. Use `test_model_p.py` to verify the [six fields](FEATURE-SPEC.md#statistics-fields) against independent vectors. Cover signed inputs, the final two scheme bits, interpolated percentile, zero and full correction use and malformed data.
         - [ ] T-045 — Observe one real model P decode
