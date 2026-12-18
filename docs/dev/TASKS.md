@@ -116,16 +116,16 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 ## Phase 3 — JPEG input and output
 
 - [ ] Phase 3 — JPEG input and output
-    - [ ] Milestone 3.1 — Read JPEGs and mark PNG copies
+    - [x] Milestone 3.1 — Read JPEGs and mark PNG copies
         - [x] T-029 — Load JPEG content and honor orientation
 
             _Requires T-028._ Extend `images.py` with JPEG input identified by content. Test misleading suffixes, corrupt input, RGB conversion and EXIF orientation. Regress transparent and multi-frame PNG rejection, read-only file access and cleanup.
         - [x] T-030 — Inspect marked and unmarked JPEGs
 
             _Requires T-029._ Exercise `check` and `read` through the shared loader in `test_live.py` and `test_cli.py`. Recover a known mark and compare the commands' results. Check negative, incompatible and failed inspections under controlled responses and repeat representative PNG reads.
-        - [ ] T-031 — Embed from JPEG into an oriented PNG
+        - [x] T-031 — Embed from JPEG into an oriented PNG
 
-            _Requires T-029, T-030._ Exercise JPEG-to-PNG embedding through `operations.py` and the installed CLI. Verify the [600 × 400 rotated case](SPEC.md#acceptance) produces a 400 × 600 RGB copy without source metadata or a second rotation. Compare source bytes and independently recover the saved ID. Apply the milestone review to input handling and the lossless destination. Commit `docs/dev/reports/phases/3/3.1.md` and the handoff.
+            _Requires T-029, T-030._ Exercise JPEG-to-PNG embedding through `operations.py` and the installed CLI. Verify the [600 × 400 rotated case](SPEC.md#acceptance) produces a 400 × 600 RGB copy without source metadata or a second rotation. Compare source bytes and independently recover the saved ID. Apply the milestone review to input handling and the lossless destination. Commit [3.1.md](reports/phases/3/3.1.md) and the handoff.
     - [ ] Milestone 3.2 — Verify JPEG copies
         - [ ] T-032 — Save RGB copies as JPEG
 

@@ -163,3 +163,25 @@ def test_jpeg_inspection(
         else:
             assert invoke(installed, tmp_path, "read", str(path)) == read + "\n"
         assert path.read_bytes() == before
+
+
+def test_oriented_copy(installed: tuple[Path, dict[str, str]], tmp_path: Path) -> None:
+    source, dest = tmp_path / "rotated.jpg", tmp_path / "upright.png"
+    exif = Image.Exif()
+    exif[274] = 6
+    exif[270] = "source metadata"
+    with cover() as image, image.resize((600, 400)) as wide:
+        wide.save(source, quality=95, exif=exif)
+    before = source.read_bytes()
+    assert (
+        invoke(installed, tmp_path, "embed", source.name, "A@", "-o", dest.name)
+        == "verified\n"
+    )
+    assert source.read_bytes() == before
+    with Image.open(dest) as copy:
+        assert copy.mode == "RGB" and copy.format == "PNG"
+        assert copy.size == (400, 600) and not copy.getexif()
+        # The blue top edge of the original becomes the right edge after rotation.
+        assert copy.getpixel((380, 20))[2] > 190
+        assert copy.getpixel((20, 20))[2] < 65
+    assert invoke(installed, tmp_path, "read", dest.name) == "A@\n"

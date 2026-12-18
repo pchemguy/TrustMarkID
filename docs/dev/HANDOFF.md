@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Phase 3 — JPEG input and output
+## Milestone 3.1 — Read JPEGs and mark PNG copies
 
-The previous baseline is published on `main`. This checkpoint records the start of the phase. Confirm its tracking associations before executing the first unchecked task. Use [AGENTS.md](../../AGENTS.md) for repository guidance.
+The [review](reports/phases/3/3.1.md) passed with T-031. Continue with T-032 after milestone closure. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 
