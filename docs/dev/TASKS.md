@@ -143,7 +143,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 ## Phase 4 — Watermark removal
 
-- [ ] Phase 4 — Watermark removal
+- [x] Phase 4 — Watermark removal
     - [x] Milestone 4.1 — Exercise the remover
         - [x] T-036 — Load and call the remover only on request
 
@@ -167,9 +167,9 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-042 — Review removal and its interaction with existing commands
 
             _Requires T-038, T-039, T-040, T-041._ Apply the milestone review to the full removal path. Recheck file safety, ordinary startup without remover weights, live comparisons and the error matrix. Verify the candidate includes the documented commands. Commit [4.2.md](reports/phases/4/4.2.md) and the handoff.
-    - [ ] Milestone 4.3 — Phase review
-        - [ ] T-043 — Review, test and report phase 4
+    - [x] Milestone 4.3 — Phase review
+        - [x] T-043 — Review, test and report phase 4
 
-            _Requires T-037, T-042._ Run the phase review after 4.1 and 4.2 close. Reconcile all [system acceptance cases](SPEC.md#acceptance), prior marked copies, independent frames, both image formats and live removal results. Include the final `docs/dev/reports/IMPLEMENTATION-REPORT.md` aggregating milestone and phase TODOs, provenance, dispositions and follow-up options for `v0.4.0`. Commit `docs/dev/reports/phases/4/PHASE-REPORT.md`.
+            _Requires T-037, T-042._ Run the phase review after 4.1 and 4.2 close. Reconcile all [system acceptance cases](SPEC.md#acceptance), prior marked copies, independent frames, both image formats and live removal results. Include the final [IMPLEMENTATION-REPORT.md](reports/IMPLEMENTATION-REPORT.md) aggregating milestone and phase TODOs, provenance, dispositions and follow-up options for `v0.4.0`. Commit [PHASE-REPORT.md](reports/phases/4/PHASE-REPORT.md).
 
 After integrating phase 4, complete the [release checks](PLAN.md#review-and-release) for `v0.4.0` and verify the published release on GitHub.
