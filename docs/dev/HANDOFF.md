@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 1.3 — Mark a copy
+## Phase 1 — Numeric identifiers on PNG
 
-The [review](reports/phases/1/1.3.md) passed with T-017. Continue with T-018 after milestone closure. Confirm publication and the issue and milestone states before advancing.
+The [review](reports/phases/1/PHASE-REPORT.md) passed with T-018. Integrate the phase into `main` and verify the release from the merged commit. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 

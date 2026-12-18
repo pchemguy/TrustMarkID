@@ -15,7 +15,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 ## Phase 1 — Numeric identifiers on PNG
 
-- [ ] Phase 1 — Numeric identifiers on PNG
+- [x] Phase 1 — Numeric identifiers on PNG
     - [x] Milestone 1.1 — Preview an integer
         - [x] T-001 — Install the console entry point
 
@@ -70,10 +70,10 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-017 — Review verified PNG embedding
 
             _Requires T-012, T-013, T-014, T-015, T-016._ Apply the milestone review to the complete writer, file safety and candidate installation. Check that existing copies survive collisions and every failed save or verification reports the correct status and destination state. Commit [1.3.md](reports/phases/1/1.3.md) and the handoff.
-    - [ ] Milestone 1.4 — Phase review
-        - [ ] T-018 — Review, test and report phase 1
+    - [x] Milestone 1.4 — Phase review
+        - [x] T-018 — Review, test and report phase 1
 
-            _Requires T-005, T-011, T-017._ Run the phase review after 1.1–1.3 close. Repeat preview, marking and independent reading on fresh PNGs. Record recovery, visual comparisons, handling of unsupported inputs and evidence of source preservation for `v0.1.0`. Commit `docs/dev/reports/phases/1/PHASE-REPORT.md`.
+            _Requires T-005, T-011, T-017._ Run the phase review after 1.1–1.3 close. Repeat preview, marking and independent reading on fresh PNGs. Record recovery, visual comparisons, handling of unsupported inputs and evidence of source preservation for `v0.1.0`. Commit [PHASE-REPORT.md](reports/phases/1/PHASE-REPORT.md).
 
 ## Phase 2 — Text identifiers and inspection
 
