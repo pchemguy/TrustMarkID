@@ -77,7 +77,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 ## Phase 2 — Text identifiers and inspection
 
-- [ ] Phase 2 — Text identifiers and inspection
+- [x] Phase 2 — Text identifiers and inspection
     - [x] Milestone 2.1 — Read and classify
         - [x] T-019 — Decode text frames with end bits
 
@@ -108,10 +108,10 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-027 — Package the complete identifier set
 
             _Requires T-025, T-026._ Prepare the `v0.2.0` release candidate. Exercise the installed `check`, `read`, preview and embed commands, update worked examples and reopen the earlier integer samples. Apply the milestone review to text writes, scheme selection and reported results. Commit [2.3.md](reports/phases/2/2.3.md) and the handoff.
-    - [ ] Milestone 2.4 — Phase review
-        - [ ] T-028 — Review, test and report phase 2
+    - [x] Milestone 2.4 — Phase review
+        - [x] T-028 — Review, test and report phase 2
 
-            _Requires T-021, T-024, T-027._ Run the phase review after 2.1–2.3 close. Reconcile the five kinds, four schemes, exact streams and statuses for supported commands, and independent frame and live evidence. Record backward reads and any misleading preview or normalization results for `v0.2.0`. Commit `docs/dev/reports/phases/2/PHASE-REPORT.md`.
+            _Requires T-021, T-024, T-027._ Run the phase review after 2.1–2.3 close. Reconcile the five kinds, four schemes, exact streams and statuses for supported commands, and independent frame and live evidence. Record backward reads and any misleading preview or normalization results for `v0.2.0`. Commit [PHASE-REPORT.md](reports/phases/2/PHASE-REPORT.md).
 
 ## Phase 3 — JPEG input and output
 

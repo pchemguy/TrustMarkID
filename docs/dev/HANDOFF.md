@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 2.3 — Embed the previewed text
+## Phase 2 — Text identifiers and inspection
 
-The [review](reports/phases/2/2.3.md) passed with T-027. Continue with T-028 after milestone closure. Confirm publication and the issue and milestone states before advancing.
+The [review](reports/phases/2/PHASE-REPORT.md) passed with T-028. Integrate the phase into `main` and verify the release from the merged commit. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 
