@@ -92,7 +92,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-022 — Select the stored text representation
 
             _Requires T-021._ Implement [text selection](spec/PAYLOAD.md#choosing-the-stored-identifier) in `codec.py`. Cover mixed case, leading zeros, signs, outer whitespace, quotes, empty and non-ASCII input. Check individual and combined preservation switches. Verify that `a-b 7` restores both separators when ASCII5 fails.
-        - [ ] T-023 — Frame text and select error correction
+        - [x] T-023 — Frame text and select error correction
 
             _Requires T-022._ Complete text `plan` in `codec.py`. Write tag and character fields most significant bit first. Check the single end bit for ASCII5 and ASCII7, zero padding alone for ASCII6, counts before padding and exact final lengths. Exercise all 12 [character limits](spec/PAYLOAD.md#framing) and the next lengths. Confirm selection of the strongest fitting scheme, rejection above 75 bits and agreement with independent bit patterns.
         - [ ] T-024 — Preview every reference identifier

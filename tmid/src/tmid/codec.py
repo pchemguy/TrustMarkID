@@ -109,7 +109,11 @@ def plan(
     if isinstance(stored.value, int):
         width = 36 if stored.kind is Kind.UInt36 else 64
         return _frame(stored, f"{stored.value:0{width}b}")
-    raise IdentifierError("text framing is not yet available")
+    width, offset = _TEXT[stored.kind]
+    field = "".join(f"{ord(ch) - offset:0{width}b}" for ch in stored.value)
+    if stored.kind is not Kind.ASCII6:
+        field += "1"
+    return _frame(stored, field)
 
 
 class PayloadError(ValueError):

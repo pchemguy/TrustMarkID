@@ -40,8 +40,7 @@ def test_invalid_identifiers(raw: str) -> None:
 
 
 def test_leading_zeros_are_not_integer_input() -> None:
-    with pytest.raises(IdentifierError):
-        plan("007")
+    assert plan("007").identifier == Identifier(Kind.ASCII6, "007")
 
 
 def test_independent_integer_frames() -> None:
@@ -166,6 +165,48 @@ def test_ascii6_bad_padding(scheme: Scheme) -> None:
 def test_selection(
     raw: str, options: dict[str, bool], kind: Kind, value: str | int
 ) -> None:
-    from tmid.codec import _select
+    assert plan(raw, **options).identifier == Identifier(kind, value)
 
-    assert _select(raw, **options) == Identifier(kind, value)
+
+@pytest.mark.parametrize(
+    "value,count,hx",
+    [
+        ("A@", 15, "5082000000"),
+        ("007", 22, "64105C0000"),
+        ("ACME-(", 40, "6863B65348"),
+        ("A\x00", 19, "7820200000"),
+    ],
+)
+def test_fixed_writes(value: str, count: int, hx: str) -> None:
+    p = plan(value)
+    assert p.required_bits == count
+    assert p.bits == fixed_frame(hx)
+
+
+@pytest.mark.parametrize("index", range(4))
+@pytest.mark.parametrize(
+    "char,tag,group,end,maxima",
+    [
+        ("@", "0101", "00000", "1", (7, 11, 12, 14)),
+        ("!", "0110", "000001", "", (6, 9, 10, 11)),
+        ("~", "0111", "1111110", "1", (5, 8, 9, 10)),
+    ],
+)
+def test_character_limits(
+    index: int, char: str, tag: str, group: str, end: str, maxima: tuple[int, ...]
+) -> None:
+    from tmid.codec import unpack
+
+    for n in (maxima[index], maxima[index] + 1):
+        raw = char * n
+        required = tag + group * n + end
+        if len(required) > 75:
+            with pytest.raises(IdentifierError, match=f"{len(required)}.*75"):
+                plan(raw)
+            continue
+        expected = list(Scheme)[index + (n > maxima[index])]
+        p = plan(raw)
+        assert p.scheme is expected
+        assert p.required_bits == len(required)
+        assert p.bits == required.ljust(expected.capacity, "0")
+        assert unpack(p.bits, p.scheme) == Identifier(Kind(tag), raw)
