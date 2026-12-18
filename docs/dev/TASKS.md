@@ -102,7 +102,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-025 — Pass the previewed text plan to the PNG writer
 
             _Requires T-024._ Exercise the shared plan in `cli.py` and `operations.py` for all text kinds. Confirm `acme-co` yields `ACME_CO` in 40 bits and `--keep-dashes --strength 0.8` passes `ACME-CO` in 61 bits with 46 required. Reject a saved ASCII6 `7` when UInt36 `7` was requested. Confirm invalid text cannot create a file.
-        - [ ] T-026 — Read text marks back with model P
+        - [x] T-026 — Read text marks back with model P
 
             _Requires T-025._ Use `test_live.py` to compare live PNG recoveries with previews for `007`, `A@`, mixed case and hyphenated IDs. Include the 75-bit ASCII5 case. Cover all four schemes across numeric and text inputs, check each result with a fresh command and record the effect of the preservation switches.
         - [ ] T-027 — Package the complete identifier set
