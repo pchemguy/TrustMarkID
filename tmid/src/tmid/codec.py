@@ -100,12 +100,20 @@ def unpack(bits: str, scheme: Scheme) -> Identifier:
         if len(field) != (36 if kind is Kind.UInt36 else 64):
             raise PayloadError("incorrect integer width")
         return Identifier(kind, int(field, 2))
-    if kind is Kind.ASCII6:
-        raise PayloadError("unsupported text tag")
     width, offset = _TEXT[kind]
-    end = field.rfind("1")
-    if end <= 0 or end % width:
-        raise PayloadError("missing or misaligned text terminator")
+    if kind is Kind.ASCII6:
+        end = len(field) - len(field) % width
+        if "1" in field[end:]:
+            raise PayloadError("nonzero partial group")
+        # Only whole trailing space groups can be discarded.
+        while end and field[end - width : end] == "000000":
+            end -= width
+        if not end:
+            raise PayloadError("empty ASCII6 value")
+    else:
+        end = field.rfind("1")
+        if end <= 0 or end % width:
+            raise PayloadError("missing or misaligned text terminator")
     value = "".join(
         chr(offset + int(field[i : i + width], 2)) for i in range(0, end, width)
     )

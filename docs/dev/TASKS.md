@@ -82,7 +82,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-019 — Decode text frames with end bits
 
             _Requires T-018._ Extend `codec.py` and independent fixtures for ASCII5 and ASCII7. Check [frame validation](spec/PAYLOAD.md#reading-a-frame) for trailing `@` and NUL, missing or misaligned end bits, empty values and nonminimal valid schemes. Return the stored characters unchanged.
-        - [ ] T-020 — Decode ASCII6 without losing the last character
+        - [x] T-020 — Decode ASCII6 without losing the last character
 
             _Requires T-018._ Extend `codec.py` for ASCII6. Keep internal spaces and the full final `001000` group in `ACME-(`. Check `007` at 40 and 61 bits, reject each nonzero partial padding bit and reject all-padding values. Verify that a valid text frame containing only digits remains text.
         - [ ] T-021 — Classify marks and print stored text

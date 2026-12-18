@@ -109,3 +109,31 @@ def test_read_keeps_stored_case() -> None:
 
     bits = "0111" + "1100001" + "1" + "0" * 28
     assert unpack(bits, Scheme.BCH_SUPER) == Identifier(Kind.ASCII7, "a")
+
+
+@pytest.mark.parametrize(
+    "bits,value",
+    [
+        (fixed_frame("64105C0000"), "007"),
+        (fixed_frame("64105C0000") + "0" * 21, "007"),
+        (fixed_frame("6863B65348"), "ACME-("),
+        ("0110" + "100001" + "000000" + "100010" + "0" * 18, "A B"),
+        ("0110" + "010111" + "0" * 30, "7"),
+    ],
+)
+def test_ascii6_groups(bits: str, value: str) -> None:
+    from tmid.codec import unpack
+
+    assert unpack(bits, Scheme(len(bits))) == Identifier(Kind.ASCII6, value)
+
+
+@pytest.mark.parametrize("scheme", list(Scheme))
+def test_ascii6_bad_padding(scheme: Scheme) -> None:
+    from tmid.codec import PayloadError, unpack
+
+    with pytest.raises(PayloadError):
+        unpack("0110".ljust(scheme.capacity, "0"), scheme)
+    good = fixed_frame("64105C0000").ljust(scheme.capacity, "0")
+    for i in range((scheme.capacity - 4) % 6):
+        with pytest.raises(PayloadError):
+            unpack(good[: -(i + 1)] + "1" + "0" * i, scheme)
