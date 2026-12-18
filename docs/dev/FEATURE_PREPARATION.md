@@ -15,3 +15,9 @@ The maintainer specifies the two-bit scheme copy followed by the two-bit type co
 ### FDOCS-001 · [#82](https://github.com/pchemguy/TrustMarkID/issues/82)
 
 Verified the main release, published tree and branch ownership, the clean checkout and the nine preparation issue associations. The existing disclosure and logging setup applies. The scope covers the exact selector, four type codes, image fixtures and measured inspection.
+
+### FDOCS-002 · [#83](https://github.com/pchemguy/TrustMarkID/issues/83)
+
+Accepted under the maintainer's autonomous direction. The protected copy must agree exactly with the detected scheme. Four codes identify three text alphabets and one unsigned family. The scheme supplies the integer width. The four-bit count includes both pairs.
+
+Reviewed [FEATURE.md](FEATURE.md) `086177330052c31ead144290f60ce511dae076b4`.
