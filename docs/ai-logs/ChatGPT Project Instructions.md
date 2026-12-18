@@ -1,6 +1,6 @@
 ---
-project: https://chatgpt.com/g/g-p-{PROJECT_ID}
-url: https://chatgpt.com/c/{CHAT_ID}
+project: https://chatgpt.com/g/g-p-6b22e7a743d88191b541669d34076ad9
+url: https://chatgpt.com/c/6b25357f-a618-83eb-904c-7c73528e3456
 ---
 
 > [!IMPORTANT]
@@ -11,24 +11,10 @@ url: https://chatgpt.com/c/{CHAT_ID}
 
 ### Project scope
 
-TrustMarkID develops a convenience Python wrapper around [Adobe TrustMark](https://github.com/adobe/trustmark). This wrapper is intended to be used primarily via CLI. It should use 
+TrustMarkID is a Python wrapper around [Adobe TrustMark](https://github.com/adobe/trustmark) for marking images with short identifiers. Its primary interface is a command-line tool for detecting, reading, embedding and removing watermarks. Given an identifier, TrustMarkID selects a binary representation and the strongest error correction that can accommodate it.
 
-- TrustMark model variant "P";
-- Watermark strength = 1.5 by default;
-- Adaptively select the most appropriate supported data type based on encoded payload requiring the smallest payload size;
-- Select the highest error correction level compatible with payload size;
-- Define datatype encoding scheme using the first 4 bits of the payload.
-- Supported datatypes:
-    - 36 bit integer
-    - 64 bit int
-    - ASCII5 (encodes 0x40-0x5F)
-    - ASCII6 (encodes 0x20-0x5F)
-    - ASCII7
+Use model variant `P` for all operations. Enable error correction and use binary mode for both encoding and decoding. Pass the embedding strength directly to TrustMark as `WM_STRENGTH`, with a default of `1.5` and a `--strength` override.
 
-Always use binary mode. If the payload can be represented as 36-bit or 64-bit int, encode them as corresponding integers. By default (controlled via switches),
-
-- the payload is assumed case insensitive;
-- 
 ### Repository and GitHub access
 
 Enable and maintain GitHub tracking for phase labels, milestones and task issues. Apply $sdd-manage's phase activation workflow before implementing each eligible phase: create or reconcile its required tracking objects and verify their associations by readback. If this prerequisite cannot be satisfied, report the blocker and stop affected implementation.
@@ -52,9 +38,3 @@ Manage the project's versioning, choosing an appropriate initial version and inc
 ### Project tools
 
 Use `tools/` at the repository root as the default location for development utilities and support scripts. Document each tool: explain its purpose, how to run it, and any relevant inputs, outputs, dependencies, and side effects. Update the documentation when the tool’s behavior changes.
-
-36 bit int
-64 bit int
-ASCII5
-ASCII6
-ASCII7
