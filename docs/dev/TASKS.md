@@ -33,7 +33,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
             _Requires T-001, T-002, T-003, T-004._ Apply the milestone review to packaging, collection, integer frames and the installed dry run. Compare the largest integer in JSON with the input digits and confirm that weights are unnecessary. Commit [1.1.md](reports/phases/1/1.1.md) and the handoff.
     - [ ] Milestone 1.2 — Read a known mark
-        - [ ] T-006 — Validate independent integer frames
+        - [x] T-006 — Validate independent integer frames
 
             _Requires T-005._ Implement `unpack` for integer tags in `codec.py` using the detected scheme. Populate `fixtures/` from the [fixed frames](spec/PAYLOAD.md#fixed-frames). Check zero, high bits, wrong widths, nonbinary data, reserved tags and a UInt64 frame containing a small number. Retain its declared kind.
         - [ ] T-007 — Load opaque PNG images safely

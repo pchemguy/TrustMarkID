@@ -77,3 +77,23 @@ def plan(
     raise IdentifierError(
         "this release supports only unsigned integers without leading zeros"
     )
+
+
+class PayloadError(ValueError):
+    """A detected watermark is not a valid TrustMarkID payload."""
+
+
+def unpack(bits: str, scheme: Scheme) -> Identifier:
+    """Recover the declared type directly, without renormalizing the value."""
+    if len(bits) != scheme.capacity or set(bits) - {"0", "1"}:
+        raise PayloadError("invalid protected bit string")
+    try:
+        kind = Kind(bits[:4])
+    except ValueError as e:
+        raise PayloadError("unassigned type tag") from e
+    field = bits[4:]
+    if kind in (Kind.UInt36, Kind.UInt64):
+        if len(field) != (36 if kind is Kind.UInt36 else 64):
+            raise PayloadError("incorrect integer width")
+        return Identifier(kind, int(field, 2))
+    raise PayloadError("unsupported text tag")
