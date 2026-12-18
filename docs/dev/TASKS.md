@@ -98,16 +98,16 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-024 — Preview every reference identifier
 
             _Requires T-022, T-023._ Expose `--case-sensitive`, `--keep-spaces` and `--keep-dashes` in `cli.py`. Compare the installed dry-run JSON or rejection with all 11 [reference cases](spec/PAYLOAD.md#acceptance-examples). Check `--` for an ID beginning with a hyphen. Require status 2 and a diagnostic reporting 76 required bits against 75 for `012345678901` before image or model access. Apply the milestone review to selection, framing and CLI previews. Commit [2.2.md](reports/phases/2/2.2.md) and the handoff.
-    - [ ] Milestone 2.3 — Embed the previewed text
+    - [x] Milestone 2.3 — Embed the previewed text
         - [x] T-025 — Pass the previewed text plan to the PNG writer
 
             _Requires T-024._ Exercise the shared plan in `cli.py` and `operations.py` for all text kinds. Confirm `acme-co` yields `ACME_CO` in 40 bits and `--keep-dashes --strength 0.8` passes `ACME-CO` in 61 bits with 46 required. Reject a saved ASCII6 `7` when UInt36 `7` was requested. Confirm invalid text cannot create a file.
         - [x] T-026 — Read text marks back with model P
 
             _Requires T-025._ Use `test_live.py` to compare live PNG recoveries with previews for `007`, `A@`, mixed case and hyphenated IDs. Include the 75-bit ASCII5 case. Cover all four schemes across numeric and text inputs, check each result with a fresh command and record the effect of the preservation switches.
-        - [ ] T-027 — Package the complete identifier set
+        - [x] T-027 — Package the complete identifier set
 
-            _Requires T-025, T-026._ Prepare the `v0.2.0` release candidate. Exercise the installed `check`, `read`, preview and embed commands, update worked examples and reopen the earlier integer samples. Apply the milestone review to text writes, scheme selection and reported results. Commit `docs/dev/reports/phases/2/2.3.md` and the handoff.
+            _Requires T-025, T-026._ Prepare the `v0.2.0` release candidate. Exercise the installed `check`, `read`, preview and embed commands, update worked examples and reopen the earlier integer samples. Apply the milestone review to text writes, scheme selection and reported results. Commit [2.3.md](reports/phases/2/2.3.md) and the handoff.
     - [ ] Milestone 2.4 — Phase review
         - [ ] T-028 — Review, test and report phase 2
 

@@ -1,15 +1,13 @@
 ## Highlights
 
-Preview, embed and recover unsigned integers on PNG copies. `tmid embed --dry-run missing.png 68719476736` selects UInt64 and 68 protected bits. Smaller values through 68719476735 use UInt36 with stronger error correction.
-
-Run `tmid embed original.png 42 -o marked.png` and `tmid read marked.png`. The writer verifies the saved copy before reporting success.
+Preview, embed and read short ASCII identifiers on PNGs. `tmid check` classifies a watermark as compatible, incompatible or undetected. Leading zeros survive, and the new preservation switches control case, spaces and hyphens. Model P round trips exercised all four protected capacities.
 
 ## Installation
 
-Use Python 3.11 or newer. From a checkout of `v0.1.0`, run `python -m pip install .` and then `tmid --help`. This source release has no uploaded attachments. The first image operation may download Adobe model P weights. Previewing an ID needs no weights.
+Use Python 3.11 or newer. From a checkout of `v0.2.0`, run `python -m pip install .` and then `tmid --help`. This source release has no uploaded attachments. The first image operation may download Adobe model P weights. Previewing an ID needs no weights.
 
 ## Compatibility and limits
 
-Inputs must be opaque single-frame PNGs. The output must be a new PNG. The default strength is 1.5. Check the result visually because even a verified watermark can change colors. Text, leading zeros and JPEG are outside this release.
+The first release's integer PNGs remain readable. Check `tmid embed --dry-run missing.png acme-co` before writing. It previews `ACME_CO` by default. Use `--keep-dashes` for `ACME-CO`. The writer requires an unused PNG path and verifies the saved copy. Input must be opaque and single-frame. IDs must fit the 75-bit payload limit.
 
 The live checks used TrustMark 0.9.2 and PyTorch 2.7.1 on Linux CPU. A readable identifier does not authenticate the image or establish who marked it.

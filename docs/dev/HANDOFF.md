@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 2.2 — Preview a text ID
+## Milestone 2.3 — Embed the previewed text
 
-The [review](reports/phases/2/2.2.md) passed with T-024. Continue with T-025 after milestone closure. Confirm publication and the issue and milestone states before advancing.
+The [review](reports/phases/2/2.3.md) passed with T-027. Continue with T-028 after milestone closure. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 
