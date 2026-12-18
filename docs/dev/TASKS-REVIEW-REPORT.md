@@ -2,6 +2,10 @@
 
 ## Current gate
 
+**Ready.** All 49 product tasks have one active owner. Phase 5 covers inspection statistics. See [Revision 2](#revision-2) for the reviewed inputs and disposition.
+
+## Original gate at project preparation
+
 **Ready for human review.** [TASKS.md](TASKS.md) at `9be4c1b7277a7505780fea96f796fc2ede8234bc` covers the four approved phases. Both findings are resolved in [Revision 1](#revision-1). No task is complete. The [decision record](DOCS_PREPARATION.md#task-list-review) tracks acceptance. No product code or model ran during this review.
 
 The [accepted layout commit](https://github.com/pchemguy/TrustMarkID/commit/53acdfb3d02fbcac4ab4993b328e9a77252269e8) contains the governing documents and reviews below. The specification review covers the format contract. The combined plan review covers the layout. Their recorded source identities match the accepted documents.
@@ -65,3 +69,9 @@ The original notes had the same blob on `main` and the design branch at review. 
 | Source protection and saved-copy outcomes | T-007 and T-013–017 cover read-only input, collisions, partial files and typed verification. T-029–035 extend these checks to JPEG. T-038–042 cover surviving detections and errors on removal. |
 
 No design or task-list blocker remains. Actual model compatibility, recovery and visual quality require the planned implementation checks.
+
+## Revision 2
+
+Transferred T-044–T-049 from the completed feature checklist with unchanged IDs, dependency order, status and evidence links. The two delivery milestones have two and three tasks respectively. Both include review in their last task. A dedicated one-task phase review follows them. The measurement task precedes the observer so numerical behavior has independent coverage. Earlier acceptance remains satisfied by the unchanged ordinary interface. Archived lists are historical only.
+
+Reviewed [TASKS](TASKS.md) `d8b92e231fd39a61a641d02208147efdba26d644`, [PLAN](PLAN.md) `ae239f4a9cc93abab387f4095d25b57da5429091`, [layout](layout.md) `333c280fe7986ec64b446c92f6f19858212a6dc0`, [SPEC](SPEC.md) `1be5570adfe53e2c244f52273380b7807003de3e`, [DECOMPOSITION](DECOMPOSITION.md) `7967e716e75aee2498f39f44fd74ed209448c1a3`. Earlier resolved findings remain closed. No new blocker. The [accepted change](https://github.com/pchemguy/TrustMarkID/tree/cbf27ec132c832ebbbded0552f8cb126a8b378a9/docs/dev) supplies the feature contract and acceptance criteria.

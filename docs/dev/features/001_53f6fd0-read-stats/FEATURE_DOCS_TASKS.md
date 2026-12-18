@@ -1,5 +1,7 @@
 # Feature documentation tasks
 
+> Historical source from [campaign 001_53f6fd0](README.md). This checklist is a snapshot. Only the [main task list](../../TASKS.md#phase-5--read-statistics) owns the delivered tasks.
+
 The [preparation record](FEATURE_PREPARATION.md) owns decisions and evidence. Each issue uses the campaign prefix for its FDOCS number.
 
 - [x] FDOCS-001 — Establish feature preparation context.

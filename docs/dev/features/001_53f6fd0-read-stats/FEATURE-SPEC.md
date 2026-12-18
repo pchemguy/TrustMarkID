@@ -1,12 +1,14 @@
 # Inspection results with statistics
 
+> Historical source from [campaign 001_53f6fd0](README.md).
+
 See the [component design](FEATURE_DECOMPOSITION.md#read-statistics).
 
 ## Read statistics
 
-`tmid check --stats IMAGE` and `tmid read --stats IMAGE` accept the option before or after the image. The option belongs only to these commands. Without it, the [ordinary results](SPEC.md#command-results) apply unchanged.
+`tmid check --stats IMAGE` and `tmid read --stats IMAGE` accept the option before or after the image. The option belongs only to these commands. Without it, the [ordinary results](../../SPEC.md#command-results) apply unchanged.
 
-For each completed inspection, print one newline-terminated JSON object on standard output and leave standard error empty. Include `status`, `scheme` and `stats`. Only `read` adds `identifier` and `encoding`. A compatible ID is a JSON string in its stored form, including unsigned decimal integers. JSON handles escaping directly. Use the exact [kind and scheme names](spec/PAYLOAD.md#framing). On an unusable read both ID fields are null.
+For each completed inspection, print one newline-terminated JSON object on standard output and leave standard error empty. Include `status`, `scheme` and `stats`. Only `read` adds `identifier` and `encoding`. A compatible ID is a JSON string in its stored form, including unsigned decimal integers. JSON handles escaping directly. Use the exact [kind and scheme names](../../spec/PAYLOAD.md#framing). On an unusable read both ID fields are null.
 
 | Status | Scheme | Correction fields | Check exit | Read exit |
 | --- | --- | --- | ---: | ---: |
