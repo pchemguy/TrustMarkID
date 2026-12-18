@@ -1,13 +1,13 @@
 # TrustMarkID handoff
 
-## Phase 3 integration
+## Phase 4 — Watermark removal
 
-Reviewed the format allowlist, EXIF transpose, RGB conversion, exclusive writer and the use of the detected scheme after compression. The two milestone reviews confirmed that the saved-file comparison applies equally to both formats. No blocking findings. See the [phase report](reports/phases/3/PHASE-REPORT.md) and [task list](TASKS.md). All phase 3 milestones and issues have closed. The working branch `phase/3-jpeg` returns to its creation parent `main`. No parent workflow is suspended.
+The previous baseline is published on `main`. This checkpoint records the start of the phase. Confirm its tracking associations before executing the first unchecked task. Use [AGENTS.md](../../AGENTS.md) for repository guidance.
 
-The merge parents are [cffdb0b2](https://github.com/pchemguy/TrustMarkID/commit/cffdb0b2e09262a7a700189ec915587c156ce58f) on `main` and the reviewed phase tip [099587fa](https://github.com/pchemguy/TrustMarkID/commit/099587fa28e3929200f2266c43ab99f993cd936a). Only the handoff differs from the reviewed phase tree.
+## Scope and branches
 
-## Release and continuation
+The maintainer requested full implementation of [T-001 through T-043](TASKS.md) and publication of each [planned release](PLAN.md). The stop is the verified publication of `v0.4.0`. Preserve the [accepted contracts](SPEC.md), [layout](layout.md) and [preparation decisions](DOCS_PREPARATION.md).
 
-The maintainer requested [all four phases](PLAN.md), through publication of `v0.4.0`. Verify the published merge, the release commit, installed package, tag and [v0.3.0 release](https://github.com/pchemguy/TrustMarkID/releases/tag/v0.3.0). These actions follow this checkpoint. Read Git and GitHub before retrying any pending step.
+Phase 4 covers T-036 through T-043 on `phase/4-removal`. Its creation parent and integration target are `main` at [249f12ee](https://github.com/pchemguy/TrustMarkID/commit/249f12ee975f81182c5bae11bf8355f67c5885fa). No parent workflow is suspended.
 
-After publication, branch from the verified release on `main` for phase 4. Verify its GitHub label, milestones and issue associations before task work.
+Verify the phase label, milestones, issues and associations before starting each phase. Reconcile GitHub with the latest published commits and [checklist](TASKS.md) before resuming. Each delivery milestone and phase review records test evidence and remaining limitations. Verify the merged wheel and attachment inventory before tagging and publishing.
