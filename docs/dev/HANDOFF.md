@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 5.2 — Installed command results
+## Phase 5 — Read statistics
 
-Both installed readers agreed with ordinary classification, model scores and the known codeword. The isolated 0.5.0 candidate passed the outcome and stream checks. [Review](features/001_53f6fd0-read-stats/5.2.md). Continue with T-049 only after the milestone closes.
+All 291 tests passed, including 19 live tests. Both readers preserve their ordinary behavior and report all six statistics on request. [Review](features/001_53f6fd0-read-stats/PHASE-REPORT.md). Close the review milestone, transfer the checked tasks, archive the accepted documents and integrate the verified campaign before publishing v0.5.0.
 
 ## Campaign and continuation
 

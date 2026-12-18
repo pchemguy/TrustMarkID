@@ -2,6 +2,10 @@
 
 ## Current gate
 
+**Ready.** The main specification covers ordinary and instrumented inspection. See [Revision 2](#revision-2) for the reviewed inputs and disposition.
+
+## Original gate at project preparation
+
 **Ready for human review.** The specification and identifier format conform to the accepted design. Both findings are resolved. [Human acceptance](DOCS_PREPARATION.md#decisions-and-evidence) remains a separate prerequisite for planning. This review covers documents and reference calculations. It establishes no runtime, image quality or model performance results.
 
 | Reviewed contract | Current Git blob |
@@ -44,3 +48,9 @@ The specification corrections produced the two current blobs above. Governing in
 - Compared all 11 cases with the notes, recalculated their bit counts and first fitting schemes, and derived all 12 text limits from the four capacities. Checked the eight 40-bit frames by independent field arithmetic, the three partial padding bits at 61 bits and the 68-bit UInt64 boundary. Parsed the dry-run JSON and matched it to the `acme-7` case.
 
 No technical blocker remains. The CLI stream and status conventions, valid strength range, image format and metadata policy, and treatment of incomplete files are proposed public behavior. Planning, implementation checks and user guidance depend on the accepted choices.
+
+## Revision 2
+
+Rechecked purpose, interfaces, responsibility boundaries and command outcomes. Both opt-in paths use one classification and report six finite measurements or the specified null values. The table distinguishes missing correction evidence from zero. A read keeps its exit code and check never returns an ID. Recomputed the interpolated percentile and the example ratio. Default streams, writes, frame representation, model configuration and image handling are unchanged.
+
+Reviewed [PROJECT](PROJECT.md) `cb65e77652a420be90b296c630f1f5360556d4d4`, [ARCHITECTURE](ARCHITECTURE.md) `f0e50c6410353b6944473b2c39bb887f63fa584e`, [DECOMPOSITION](DECOMPOSITION.md) `7967e716e75aee2498f39f44fd74ed209448c1a3`, [SPEC](SPEC.md) `1be5570adfe53e2c244f52273380b7807003de3e`, [spec/PAYLOAD](spec/PAYLOAD.md) `99151d297c23412faea72fbe5972fdac40ed39b6`. Earlier resolved findings remain closed. No new blocker. The [accepted change](https://github.com/pchemguy/TrustMarkID/tree/cbf27ec132c832ebbbded0552f8cb126a8b378a9/docs/dev) supplies the feature contract and acceptance criteria.

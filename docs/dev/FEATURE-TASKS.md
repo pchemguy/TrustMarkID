@@ -4,7 +4,7 @@ The [delivery plan](FEATURE-PLAN.md) defines exits. Apply the [review and releas
 
 ## Phase 5 — Read statistics
 
-- [ ] Phase 5 — Read statistics
+- [x] Phase 5 — Read statistics
     - [x] Milestone 5.1 — Decoder measurements
         - [x] T-044 — Compute signal and correction statistics
 
@@ -22,7 +22,7 @@ The [delivery plan](FEATURE-PLAN.md) defines exits. Apply the [review and releas
         - [x] T-048 — Verify installed statistics on saved images
 
             _Requires T-047._ Prepare the `v0.5.0` candidate and document the six fields. Verify help and diagnostics in `test_install.py` and compare measured and ordinary reads of real PNG and JPEG samples in `test_live.py`. Include a compressed copy, distinguish a negative from zero corrections and exercise an isolated install. Review both commands and commit [5.2.md](features/001_53f6fd0-read-stats/5.2.md) and the handoff.
-    - [ ] Milestone 5.3 — Phase review
-        - [ ] T-049 — Review, test and report phase 5
+    - [x] Milestone 5.3 — Phase review
+        - [x] T-049 — Review, test and report phase 5
 
-            _Requires T-045, T-048._ After both delivery milestones close, review the [phase exits](FEATURE-PLAN.md#phase-5--read-statistics). Recheck the entire CLI, all six fields, default behavior and release readiness. Incorporate the accepted feature into the current documents, reconcile the task owners and retain the feature sources as history. Commit `docs/dev/features/001_53f6fd0-read-stats/PHASE-REPORT.md`, `docs/dev/features/001_53f6fd0-read-stats/IMPLEMENTATION-REPORT.md` and the handoff.
+            _Requires T-045, T-048._ After both delivery milestones close, review the [phase exits](FEATURE-PLAN.md#phase-5--read-statistics). Recheck the entire CLI, all six fields, default behavior and release readiness. Incorporate the accepted feature into the current documents, reconcile the task owners and retain the feature sources as history. Commit [PHASE-REPORT.md](features/001_53f6fd0-read-stats/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/001_53f6fd0-read-stats/IMPLEMENTATION-REPORT.md) and the handoff.

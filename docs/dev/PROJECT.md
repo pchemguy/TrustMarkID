@@ -6,10 +6,12 @@ TrustMarkID lets people who distribute images mark each copy with a short identi
 
 | Command | Result |
 | --- | --- |
-| `check IMAGE` | Report whether model P detects no watermark, a compatible TrustMarkID payload, or a watermark with an unsupported or malformed payload. |
-| `read IMAGE` | Return the stored identifier for a compatible payload. Otherwise report the detection outcome without guessing an identifier. |
+| `check [--stats] IMAGE` | Report whether model P detects no watermark, a compatible TrustMarkID payload, or a watermark with an unsupported or malformed payload. |
+| `read [--stats] IMAGE` | Return the stored identifier for a compatible payload. Otherwise report the detection outcome without guessing an identifier. |
 | `embed IMAGE ID -o OUTPUT` | Save a marked copy. Reopen it and verify both the selected data type and the normalized identifier before reporting success. |
 | `remove IMAGE -o OUTPUT` | Attempt removal on a copy. Reopen the saved file and report whether a model P watermark is still detectable. |
+
+Use `--stats` with `check` or `read` to compare the model's bit decisions and error correction across copies. Both commands report a single JSON record with the classification and [six measurements](SPEC.md#statistics-fields). Only `read` can return the ID. These measurements cannot establish that a recovered ID is correct.
 
 Keep the source file unchanged. Report processing failures, such as an unreadable image, separately from detection outcomes.
 

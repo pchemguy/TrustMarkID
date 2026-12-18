@@ -8,6 +8,7 @@ A distributor can use the first release to mark a PNG with a numeric ID. A recip
 | [2](#phase-2--text-identifiers-and-inspection) | `v0.2.0` | Preserve text distinctions, use all five encodings and classify PNGs with `check`. |
 | [3](#phase-3--jpeg-input-and-output) | `v0.3.0` | Inspect JPEGs and embed across PNG and JPEG in either direction. |
 | [4](#phase-4--watermark-removal) | `v0.4.0` | Attempt removal and report whether the saved copy still contains a detectable mark. |
+| [5](#phase-5--read-statistics) | `v0.5.0` | Report model signal magnitudes and BCH correction use with `check --stats` and `read --stats`. |
 
 Each phase builds on the preceding integrated release. Milestones run in order. The [specification](SPEC.md) and [identifier format](spec/PAYLOAD.md) define the complete target. Limit help, examples and release claims to the supported subset. Keep earlier marked copies readable and verify that their identifiers retain the same type and value.
 
@@ -54,6 +55,18 @@ Reuse the loader, writer and inspection operation from phase 3. Only `remove` ne
 | **4.1 · Exercise the remover** | Use the real model P remover on a known marked image. Confirm the remover uses its own default strength and returns a separate image. Inspect the result with the same model. Exercise missing remover weights and verify that existing commands still work without loading the remover. |
 | **4.2 · Remove from a saved copy** | Connect `remove` to the shared writer and [saved-copy inspection](DECOMPOSITION.md#inspection-and-verification). Run on PNG and JPEG without requiring a readable source identifier. Compare the reported result with a separate `check` of the destination. Force no detection, surviving compatible and incompatible marks, and readback failures. Verify stream, status and retention in each case. |
 | **4.3 · Phase review** | Verify all four commands against the complete [acceptance cases](SPEC.md#acceptance). Include earlier saved copies, independent frame evidence and real removal attempts. Aggregate outstanding milestone and phase TODOs with their dispositions in the final implementation report. |
+
+## Phase 5 — Read statistics
+
+Build on v0.4.0. Release `v0.5.0` adds optional `--stats` to `check` and `read`. Both commands must describe the same classification and preserve their default interface. The payload, weights and writer behavior remain unchanged.
+
+| Milestone | Integrated outcome and exit evidence |
+| --- | --- |
+| **5.1 · Decoder measurements** | Verify the six [statistics fields](SPEC.md#statistics-fields) on independent score vectors and real model P reads. Observe exactly one inference. Test correction counts across all four schemes, unknown and absent detections, malformed captures, repeated calls and hook cleanup. Confirm ordinary decoding still works without instrumentation. |
+| **5.2 · Installed command results** | Use the shared classifier to deliver the [JSON record](SPEC.md#read-statistics) from both commands. Compare default and flagged output, status, privacy, escaping and diagnostics. Install the candidate outside the checkout and check both formats, the documentation and a compressed copy. |
+| **5.3 · Phase review** | Reconcile the six measurements and both commands with the accepted contracts. Verify regressions, complete command documentation and release readiness. Record the phase results and aggregate any outstanding findings. |
+
+The adapter measurement must be verified before either CLI command consumes it. Use independent packet errors and raw observations to distinguish actual corrections from unused capacity. Never use fixed model scores as cross-platform acceptance thresholds. Follow the [release procedure](#review-and-release) for a source-only release.
 
 ## Verification and product decisions
 

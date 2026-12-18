@@ -37,6 +37,10 @@ The adapter returns the detection flag, detected scheme and binary payload. The 
 
 `check` reports the classification. `read` can return an identifier only in the last case. Errors opening a file, loading a model or running inference interrupt inspection. They cannot produce a negative detection result.
 
+### Optional inspection statistics
+
+On `check --stats` or `read --stats` the adapter observes the scores before thresholding and the correction state from that same inference. The application reuses its classifier and the CLI emits [the measured result](SPEC.md#read-statistics). Ordinary inspection and both writers bypass measurement. Only the adapter depends on Adobe's internal decoder structure.
+
 ## Saved copies
 
 Image I/O opens the source read-only and creates the destination exclusively. If another process creates the destination during inference, the write fails without replacing that file. Image I/O closes the saved copy and reopens it for inspection. This extra read checks the effect of image compression on the watermark.
