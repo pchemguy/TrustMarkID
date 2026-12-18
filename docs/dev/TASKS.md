@@ -32,7 +32,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-005 — Review the installed integer preview
 
             _Requires T-001, T-002, T-003, T-004._ Apply the milestone review to packaging, collection, integer frames and the installed dry run. Compare the largest integer in JSON with the input digits and confirm that weights are unnecessary. Commit [1.1.md](reports/phases/1/1.1.md) and the handoff.
-    - [ ] Milestone 1.2 — Read a known mark
+    - [x] Milestone 1.2 — Read a known mark
         - [x] T-006 — Validate independent integer frames
 
             _Requires T-005._ Implement `unpack` for integer tags in `codec.py` using the detected scheme. Populate `fixtures/` from the [fixed frames](spec/PAYLOAD.md#fixed-frames). Check zero, high bits, wrong widths, nonbinary data, reserved tags and a UInt64 frame containing a small number. Retain its declared kind.
@@ -48,9 +48,9 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-010 — Read an independently marked PNG
 
             _Requires T-009._ Connect `read` in `cli.py`. In `test_live.py` embed known bits directly with Adobe model P in binary mode with error correction, independent of the wrapper encoder. Recover the ID with the installed CLI. Check [stream and status](SPEC.md#command-results) for a value, both no-value outcomes and processing errors. Suppress model chatter and document the limits of detection.
-        - [ ] T-011 — Review PNG inspection and live decoding
+        - [x] T-011 — Review PNG inspection and live decoding
 
-            _Requires T-006, T-007, T-008, T-009, T-010._ Apply the milestone review to PNG loading, the adapter and `read`. Retain a known marked sample with its origin and expected result. Confirm the live read and the failure matrix separately. Commit `docs/dev/reports/phases/1/1.2.md` and the handoff.
+            _Requires T-006, T-007, T-008, T-009, T-010._ Apply the milestone review to PNG loading, the adapter and `read`. Retain a known marked sample with its origin and expected result. Confirm the live read and the failure matrix separately. Commit [1.2.md](reports/phases/1/1.2.md) and the handoff.
     - [ ] Milestone 1.3 — Mark a copy
         - [ ] T-012 — Encode the exact protected frame
 
