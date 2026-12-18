@@ -1,5 +1,7 @@
 # ECC scheme parity contract
 
+**Campaign evidence.** [Scope and owners](README.md). The [main checklist](../../TASKS.md#phase-6--ecc-scheme-parity) alone controls product tasks.
+
 ## Protected prefix
 
 The first four bits of each protected payload are `pttt`. The high bit `p` is the XOR of the final two unprotected TrustMark version bits. The three-bit type code `ttt` is `001` for UInt36, `010` for UInt64, `101` for ASCII5, `110` for ASCII6 and `111` for ASCII7. Codes `000`, `011` and `100` are reserved for either parity. Both leading version bits are ignored. The version field lies outside the 96-bit data and BCH block.
@@ -11,11 +13,11 @@ The first four bits of each protected payload are `pttt`. The high bit `p` is th
 | `xx10` | BCH_4 | 1 | 68 | 64 |
 | `xx11` | BCH_3 | 0 | 75 | 71 |
 
-The [codec](FEATURE_DECOMPOSITION.md#codec) selects the strongest scheme with room for the prefix, value and required terminator. Encoding writes the selected scheme's parity. Decoding uses the scheme from Adobe. Require a binary string of exactly its protected capacity and matching parity before returning a typed value. The [value rules](spec/PAYLOAD.md#reading-a-frame) apply at offset four. No normalization, type inference or scheme retry occurs on read.
+The [codec](FEATURE_DECOMPOSITION.md#codec) selects the strongest scheme with room for the prefix, value and required terminator. Encoding writes the selected scheme's parity. Decoding uses the scheme from Adobe. Require a binary string of exactly its protected capacity and matching parity before returning a typed value. The [value rules](../../spec/PAYLOAD.md#reading-a-frame) apply at offset four. No normalization, type inference or scheme retry occurs on read.
 
 ## Classification
 
-A negative detection takes precedence. An unknown scheme, parity mismatch, reserved type or malformed field with a positive detection is `incompatible`. For a parity mismatch, `check` reports that status and exits 0. Plain `read` writes only the status to stderr and exits 1. With `--stats` both commands report the known scheme and six measurements. Only `read` includes `identifier` and `encoding`, both null. Apply the [command contract](SPEC.md#read-statistics) to all other outcomes.
+A negative detection takes precedence. An unknown scheme, parity mismatch, reserved type or malformed field with a positive detection is `incompatible`. For a parity mismatch, `check` reports that status and exits 0. Plain `read` writes only the status to stderr and exits 1. With `--stats` both commands report the known scheme and six measurements. Only `read` includes `identifier` and `encoding`, both null. Apply the [command contract](../../SPEC.md#read-statistics) to all other outcomes.
 
 On saved-copy inspection such a mismatch fails embedding verification. Removal reports a surviving detection. Both exit 1 and retain the new file. Processing failures retain their separate diagnostics and status. Dry runs use the full four-bit prefix count, with no additional fields or model load.
 

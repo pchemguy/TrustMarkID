@@ -32,4 +32,4 @@ The [documentation milestone](https://github.com/pchemguy/TrustMarkID/milestone/
 | [DOCS-008](https://github.com/pchemguy/TrustMarkID/issues/8) | Implementation tasks | [c5d9596b](https://github.com/pchemguy/TrustMarkID/commit/c5d9596bc6d87dfe2251f7911562506cc01b9d51) |
 | [DOCS-009](https://github.com/pchemguy/TrustMarkID/issues/9) | Package review | [1dfeaf5c](https://github.com/pchemguy/TrustMarkID/commit/1dfeaf5cd1ba468ea66811fa4f290aeb8b60d2bb) |
 
-The feature controls for [read statistics](features/001_53f6fd0-read-stats/README.md) and [scheme parity](https://github.com/pchemguy/TrustMarkID/tree/7909ec7fbc34b5900823c26f01035e1a29c06fd1/docs/dev) identify the respective reviews. Use the governing documents above for product behavior.
+The feature controls for [read statistics](features/001_53f6fd0-read-stats/README.md) and [scheme parity](features/002_4b1d977-scheme-parity/README.md) identify the respective reviews. Use the governing documents above for product behavior.
