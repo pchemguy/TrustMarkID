@@ -161,7 +161,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-040 — Compare saved removal outcomes with independent checks
 
             _Requires T-039._ Run installed `remove` on PNG and JPEG samples in `test_live.py`. Recheck destinations with a separate `check` invocation and verify source bytes. Record surviving detections, visual differences and whether the result describes the saved copy accurately. Do not assume removal always succeeds.
-        - [ ] T-041 — Prepare the complete command-line release candidate
+        - [x] T-041 — Prepare the complete command-line release candidate
 
             _Requires T-040._ Prepare the `v0.4.0` release candidate. Verify installed help, documented examples for all four commands, stored identifiers, removal limits and failure diagnostics outside the checkout. Check that documentation distinguishes compatibility from authenticity and detection from guaranteed erasure.
         - [ ] T-042 — Review removal and its interaction with existing commands

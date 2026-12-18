@@ -109,3 +109,32 @@ def test_reference_previews(
         assert run.returncode == 2 and not run.stdout
         assert "76" in run.stderr and "75" in run.stderr
     assert not list(tmp_path.iterdir())
+
+
+def test_installed_commands(
+    installed: tuple[Path, dict[str, str]], tmp_path: Path
+) -> None:
+    script, env = installed
+    for verb in ("check", "read", "embed", "remove"):
+        run = subprocess.run(
+            [script, verb, "--help"],
+            env=env,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert run.returncode == 0 and not run.stderr
+        assert "tmid " + verb in run.stdout
+        assert ("--strength" in run.stdout) == (verb == "embed")
+    for args, code, cause in [
+        (["check", "missing.jpg"], 3, "missing.jpg"),
+        (["read", "missing.jpg"], 3, "missing.jpg"),
+        (["embed", "absent.jpg", "42"], 2, "-o"),
+        (["remove", "bad.jpg", "-o", "out.png"], 3, "bad.jpg"),
+        (["remove", "bad.jpg", "-o", "out.png", "--strength", "1.5"], 2, "--strength"),
+    ]:
+        run = subprocess.run(
+            [script, *args], env=env, cwd=tmp_path, capture_output=True, text=True
+        )
+        assert run.returncode == code and not run.stdout and cause in run.stderr
+    assert not list(tmp_path.iterdir())

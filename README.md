@@ -1,6 +1,6 @@
 # TrustMarkID
 
-Use `tmid` to mark an image with a short identifier, check for a watermark or read the stored ID. TrustMarkID wraps [Adobe TrustMark](https://github.com/adobe/trustmark) model P. It uses binary payloads and selects the strongest supported error correction that fits.
+Use `tmid` to mark an image with a short identifier, check for a watermark, read the stored ID or attempt removal. TrustMarkID wraps [Adobe TrustMark](https://github.com/adobe/trustmark) model P. It uses binary payloads and selects the strongest supported error correction that fits.
 
 ## Installation
 
@@ -59,9 +59,25 @@ tmid embed source.png 007 -o recipient.jpg
 tmid read recipient.jpg
 ```
 
-PNG preserves the marked pixels. JPEG uses quality 95 and full chroma resolution (4:4:4). JPEG compression can change or destroy a mark, including during a later export. The command reopens the saved file and compares both type and value. A mismatch exits 1.
+PNG preserves the marked pixels. JPEG uses quality 95 and full chroma resolution (4:4:4). JPEG compression can change or destroy a mark, including during a later export. Embedding reopens the saved file and compares both type and value. A mismatch exits 1.
 
 Existing paths are never overwritten. Files created before a failure remain on disk. Check the diagnostic for incomplete writes and retry with a new path.
+
+## Attempting removal
+
+```console
+tmid remove marked.png -o cleaned.png
+tmid check cleaned.png
+```
+
+Only `remove` requests the additional remover weights. It uses Adobe's default removal strength and does not require a readable ID. It writes a new file and inspects the saved pixels. Removal can change visible detail.
+
+| Removal result | Exit | Meaning |
+| --- | ---: | --- |
+| `not-detected` | 0 | Model P found no watermark in the saved copy. This does not guarantee erasure. |
+| `detected` | 1 | A watermark is still detectable, including a mark with an incompatible payload. The copy is kept. |
+
+A failed inspection produces a diagnostic and exits 3 without reporting either outcome. An independent `check` may report either `compatible` or `incompatible` for a surviving mark.
 
 ## Interpreting the result
 
