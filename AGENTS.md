@@ -48,7 +48,7 @@ Follow `sdd-manage`'s preparation and phase-activation workflows for required tr
 
 ## Project guidance
 
-TrustMarkID wraps Adobe TrustMark model P. See the [brief](docs/dev/PROJECT.md), [architecture](docs/dev/ARCHITECTURE.md), [component design](docs/dev/DECOMPOSITION.md), [specification](docs/dev/SPEC.md), [plan](docs/dev/PLAN.md) and [layout](docs/dev/layout.md). Check [decisions](docs/dev/DOCS_PREPARATION.md), the [checklist](docs/dev/DOCS_TASKS.md) and nested instructions before editing.
+TrustMarkID wraps Adobe TrustMark model P. See the [brief](docs/dev/PROJECT.md), [architecture](docs/dev/ARCHITECTURE.md), [component design](docs/dev/DECOMPOSITION.md), [specification](docs/dev/SPEC.md), [plan](docs/dev/PLAN.md), [layout](docs/dev/layout.md) and [implementation tasks](docs/dev/TASKS.md). Check [decisions](docs/dev/DOCS_PREPARATION.md), the [documentation checklist](docs/dev/DOCS_TASKS.md) and nested instructions before editing.
 
 [pyproject.toml](pyproject.toml) declares Python 3.11+, `tmid.cli:main`, package `tmid/src/tmid/` and tests `tmid/tests/`. Add setup and test commands once verified. Place development utilities in `tools/` and document each tool's purpose, invocation, dependencies, inputs, outputs and side effects.
 
