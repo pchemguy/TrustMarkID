@@ -106,12 +106,14 @@ A **logit** is the raw, signed score that model P produces for one bit. Before e
 | --- | --- |
 | `mean_abs_logit` | Mean of the 100 absolute decoder scores. |
 | `p10_abs_logit` | 10th percentile of the 100 absolute decoder scores, calculated by linear interpolation. |
-| `schema_min_abs_logit` | Smaller absolute score of the last two bits that select the BCH scheme. |
+| `schema_min_abs_logit` | Smaller of the two absolute decoder scores for the bits that select the ECC scheme. |
 | `corrected_bits` | Number of payload and parity errors the BCH decoder corrected in this read. |
 | `correction_capacity` | Maximum correctable bit count for the detected scheme, respectively 8, 5, 4 and 3 for BCH_SUPER, BCH_5, BCH_4 and BCH_3. |
 | `ecc_utilization` | Fraction of the limit used. Three corrections out of eight give 0.375, or 37.5%. |
 
-Larger absolute scores indicate stronger model preferences. These measurements cannot give a probability that the ID is correct. An error in the scheme bits can select the wrong decoder. The correction count describes what that decoder did.
+TrustMark allocates four version bits at the end of each 100-bit watermark. [Adobe's decoder](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L60-L65) ignores the first two and uses only the last two to select the ECC scheme. An error in either of those two bits can select the wrong BCH decoder. The correction count describes what that decoder did.
+
+Larger absolute scores indicate stronger model preferences. These measurements cannot give a probability that the ID is correct.
 
 A known scheme with a successful decode reports correction use even if the frame is incompatible. With no detection or an unknown scheme, `scheme` and the three correction fields are `null`. The signal measurements remain available. A measured zero means no corrections were needed.
 
