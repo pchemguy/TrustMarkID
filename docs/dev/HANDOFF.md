@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Phase 6 · ECC scheme parity
+## Milestone 6.1 — Protected frames
 
-The [preparation merge](https://github.com/pchemguy/TrustMarkID/commit/7909ec7fbc34b5900823c26f01035e1a29c06fd1) and milestone 20 are verified. Phase 6 is active. Read back label `sdd-phase-6-ECC-scheme-parity`, milestones 21–23 and issues #77–81 with their assignments. The authorized range is T-050 through T-054 in the feature task list. Verify both delivery milestones before the phase review.
+The four protected prefixes agree with the Adobe selectors. Independent positive and negative frames covered the five types. The codec passed 112 cases and the offline suite passed 304. [Review](features/002_4b1d977-scheme-parity/6.1.md). Proceed to T-052 after milestone closure.
 
 ## Scope and evidence
 

@@ -86,6 +86,45 @@ PARITY = {
 }
 
 
+@pytest.mark.parametrize("scheme", list(Scheme))
+@pytest.mark.parametrize(
+    "code,body,kind,value",
+    [
+        ("001", f"{42:036b}", Kind.UInt36, 42),
+        ("010", f"{1 << 36:064b}", Kind.UInt64, 1 << 36),
+        ("101", "00001000001", Kind.ASCII5, "A@"),
+        ("110", "010000010000010111", Kind.ASCII6, "007"),
+        ("111", "100000100000001", Kind.ASCII7, "A\x00"),
+    ],
+)
+def test_scheme_parity(
+    scheme: Scheme, code: str, body: str, kind: Kind, value: int | str
+) -> None:
+    from tmid.codec import PayloadError, unpack
+
+    parity = PARITY[scheme]
+    if kind in (Kind.UInt36, Kind.UInt64) and len(body) + 4 != scheme.capacity:
+        # A valid parity bit cannot legitimize an integer of the wrong width.
+        with pytest.raises(PayloadError, match="integer width"):
+            unpack((parity + code).ljust(scheme.capacity, "0"), scheme)
+        return
+
+    bits = (parity + code + body).ljust(scheme.capacity, "0")
+    assert unpack(bits, scheme) == Identifier(kind, value)
+    opposite = "1" if parity == "0" else "0"
+    with pytest.raises(PayloadError, match="parity"):
+        unpack(opposite + bits[1:], scheme)
+
+
+@pytest.mark.parametrize("scheme", list(Scheme))
+@pytest.mark.parametrize("code", ["000", "011", "100"])
+def test_reserved_type_with_correct_parity(scheme: Scheme, code: str) -> None:
+    from tmid.codec import PayloadError, unpack
+
+    with pytest.raises(PayloadError, match="unassigned type"):
+        unpack((PARITY[scheme] + code).ljust(scheme.capacity, "0"), scheme)
+
+
 def fixed_frame(hx: str) -> str:
     return f"{int(hx, 16):040b}"
 
@@ -103,13 +142,13 @@ def test_terminated_frames(hx: str, kind: Kind, value: str) -> None:
         ) == Identifier(kind, value)
 
 
-@pytest.mark.parametrize("tag", ["0101", "0111"])
+@pytest.mark.parametrize("prefix", ["0101", "0111"])
 @pytest.mark.parametrize("field", ["", "1", "01", "1111", "00000000001" + "1"])
-def test_invalid_end_bit(tag: str, field: str) -> None:
+def test_invalid_end_bit(prefix: str, field: str) -> None:
     from tmid.codec import PayloadError, unpack
 
     with pytest.raises(PayloadError):
-        unpack((tag + field).ljust(40, "0"), Scheme.BCH_SUPER)
+        unpack((prefix + field).ljust(40, "0"), Scheme.BCH_SUPER)
 
 
 def test_read_keeps_stored_case() -> None:
