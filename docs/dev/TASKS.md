@@ -152,7 +152,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
             _Requires T-036._ Exercise `test_live.py` with a known marked image, the model P remover and the same instance's decoder. Compare detection before and after removal and verify cleanup. Apply the milestone review to conditional loading, real model behavior and existing encode and decode calls. Commit [4.1.md](reports/phases/4/4.1.md) and the handoff.
     - [ ] Milestone 4.2 — Remove from a saved copy
-        - [ ] T-038 — Remove into a new file and inspect the saved bytes
+        - [x] T-038 — Remove into a new file and inspect the saved bytes
 
             _Requires T-037._ Connect `operations.py` to the common writer and `inspect_image`. Exercise removal without a readable source ID. Verify that the same instance inspects the reopened copy, including when no mark survives or a readable or incompatible mark remains. Check readback errors, source aliases, collisions, partial output and cleanup.
         - [ ] T-039 — Report removal outcomes on the command line

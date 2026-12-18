@@ -73,3 +73,11 @@ def embed(
         else:
             cause = "identifier type or value mismatch"
         raise VerificationError(f"{output} created, verification failed: {cause}")
+
+
+def remove(source: Path, output: Path) -> Inspection:
+    """Attempt removal without decoding the source. Inspect the saved copy."""
+    with closing(load(source)) as original:
+        model = ModelP(remover=True)
+        with closing(model.remove(original)) as result:
+            return _save_and_inspect(output, result, model)

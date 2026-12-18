@@ -138,3 +138,108 @@ def test_reject_numeric_text_for_integer(model: MagicMock, source: Path) -> None
     with pytest.raises(ops.VerificationError, match="type or value mismatch"):
         ops.embed(source, dest, ops.plan("7"))
     assert dest.exists() and model.decode.call_count == 1
+
+
+@pytest.mark.parametrize(
+    "outcome",
+    [
+        "absent",
+        "valid",
+        "reserved",
+        "io",
+        "inference",
+        "transform",
+        "partial",
+        "alias",
+        "exists",
+    ],
+)
+def test_remove_saved(
+    source: Path, outcome: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from typing import BinaryIO
+
+    dest = source.with_name("removed.jpg")
+    before = source.read_bytes()
+    original = ops.load
+    factory = MagicMock()
+    monkeypatch.setattr(ops, "ModelP", factory)
+    model = factory.return_value
+    result = Image.new("RGB", (20, 30), "blue")
+    model.remove.return_value = result
+    if outcome == "transform":
+        model.remove.side_effect = ModelError("remover failure")
+    if outcome == "exists":
+        dest.write_bytes(b"keep me")
+    elif outcome == "alias":
+        dest.hardlink_to(source)
+    elif outcome == "partial":
+
+        def fail(
+            im: Image.Image, fp: BinaryIO, *args: object, **kwargs: object
+        ) -> None:
+            fp.write(b"partial")
+            raise OSError("write failure")
+
+        monkeypatch.setattr(Image.Image, "save", fail)
+
+    def reopen(path: Path) -> Image.Image:
+        if path == dest and outcome == "io":
+            raise ops.ImageError("cannot reopen")
+        return original(path)
+
+    monkeypatch.setattr(ops, "load", reopen)
+
+    def decode(saved: Image.Image) -> Detection:
+        # The source is red. Only the reopened blue result may be inspected.
+        assert saved is not result and saved.getpixel((0, 0))[2] >= 250
+        assert dest.is_file()
+        if outcome == "inference":
+            raise ModelError("decode failure")
+        return Detection(
+            outcome != "absent",
+            "0" * 40 if outcome == "reserved" else ops.plan("42").bits,
+            Scheme.BCH_SUPER,
+        )
+
+    model.decode.side_effect = decode
+    expected = {
+        "absent": ops.InspectionStatus.NOT_DETECTED,
+        "valid": Identifier(Kind.UInt36, 42),
+        "reserved": ops.InspectionStatus.INCOMPATIBLE,
+    }
+    if outcome in expected:
+        assert ops.remove(source, dest) == expected[outcome]
+    else:
+        err = ModelError if outcome in ("inference", "transform") else ops.ImageError
+        with pytest.raises(err) as exc:
+            ops.remove(source, dest)
+        if outcome == "transform":
+            assert not dest.exists()
+            result.close()
+        else:
+            assert str(dest) in str(exc.value) and "created" in str(exc.value)
+            if outcome == "partial":
+                assert dest.read_bytes() == b"partial" and "incomplete" in str(
+                    exc.value
+                )
+            elif outcome in ("exists", "alias"):
+                assert dest.read_bytes() == (
+                    before if outcome == "alias" else b"keep me"
+                )
+                assert "not created" in str(exc.value)
+            else:
+                assert "readback failed" in str(exc.value)
+                with Image.open(dest) as im:
+                    im.verify()
+    factory.assert_called_once_with(remover=True)
+    model.remove.assert_called_once()
+    assert source.read_bytes() == before
+    assert model.decode.call_count == int(outcome in expected or outcome == "inference")
+    for im in (
+        result,
+        model.remove.call_args.args[0],
+        *(model.decode.call_args.args if model.decode.called else ()),
+    ):
+        with pytest.raises(ValueError):
+            im.getpixel((0, 0))
