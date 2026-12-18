@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 7.2 — Inspection and saved copies
+## Phase 7 — Protected scheme selector
 
-Both readers and writers enforce selector equality. The isolated installation, 368 offline tests and three focused live cases pass. [Review](features/003_3db9529-sstt/7.2.md). Proceed to T-059 after milestone closure.
+All 389 tests passed, including 21 live cases. Static checks, independent format checks and the installed candidate passed. [Review](features/003_3db9529-sstt/PHASE-REPORT.md). Close the review milestone, reconcile the task owner, archive the package, integrate on main and verify the exact release.
 
 ## Scope and control
 

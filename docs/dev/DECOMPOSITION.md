@@ -43,14 +43,14 @@ The codec owns the following immutable values. Its only dependency is the Python
 
 | Type | Representation and invariant |
 | --- | --- |
-| `Kind` | An enum with members `UInt36`, `UInt64`, `ASCII5`, `ASCII6` and `ASCII7`. Each `Kind.value` is a three-bit binary string. |
+| `Kind` | An enum with members `UInt36`, `UInt64`, `ASCII5`, `ASCII6` and `ASCII7`. Each member has a two-bit `code` and a `width` in bits. Both integer kinds use `01`, with distinct widths of 36 and 64 bits. |
 | `Identifier` | `kind: Kind` and `value`. The value is an `int` for unsigned integers and a `str` for text. Equality compares both fields. |
 | `Scheme` | An enum with a protected capacity in bits for each member. The codec tries `BCH_SUPER`, `BCH_5`, `BCH_4` and `BCH_3` in that order. Both directions use the same capacities. |
 | `EncodingPlan` | `identifier: Identifier`, `required_bits: int`, `scheme: Scheme` and `bits: str`. The count excludes padding. The binary string includes padding and fills the chosen capacity. |
 
-`plan` applies the [integer and text rules](PROJECT.md#what-the-identifier-preserves) and counts the four-bit prefix, value and any end bit. It selects the first scheme that fits. The codec's `_SELECTORS` table maps scheme names to the two selector bits. Both encoding and decoding use `_scheme_parity` to compute their XOR. The encoder writes that bit followed by `Kind.value` and the [value field](spec/PAYLOAD.md#framing). Invalid input, integer overflow and excess length raise `IdentifierError` before any model call.
+`plan` applies the [integer and text rules](PROJECT.md#what-the-identifier-preserves) and counts the four-bit prefix, value and any end bit. It selects the first scheme that fits. The codec's `_SELECTORS` table maps scheme names to the two selector bits. The encoder writes those bits followed by `Kind.code` and the [value field](spec/PAYLOAD.md#framing). Invalid input, integer overflow and excess length raise `IdentifierError` before any model call.
 
-For example, `plan("acme-7")` discards the tentative underscore when the digit rules out ASCII5. Its result contains `Identifier(Kind.ASCII6, "ACME-7")`, 40 required bits and `Scheme.BCH_SUPER`. The six characters fill the space after the `0110` prefix exactly.
+For example, `plan("acme-7")` discards the tentative underscore when the digit rules out ASCII5. Its result contains `Identifier(Kind.ASCII6, "ACME-7")`, 40 required bits and `Scheme.BCH_SUPER`. The six characters fill the space after the `0010` prefix exactly.
 
 The application calls the inverse operation only after a positive detection with a known scheme.
 
@@ -58,7 +58,7 @@ The application calls the inverse operation only after a positive detection with
 def unpack(bits: str, scheme: Scheme) -> Identifier: ...
 ```
 
-`unpack` validates the binary string and its length against the detected scheme. It checks `bits[0]` against the scheme parity before dispatching on `bits[1:4]`. The field starts at `bits[4:]`. Integer widths are fixed. ASCII5 and ASCII7 use an end bit, so a final zero-valued character such as `@` in ASCII5 survives. ASCII6 uses zero padding because input trimming excludes trailing spaces. A parity mismatch, reserved type code or malformed frame raises `PayloadError`. Decoding never reapplies normalization.
+`unpack` validates the binary string and its length against the detected scheme. It checks `bits[:2]` against `_SELECTORS[scheme]` before interpreting `bits[2:4]`. The field starts at `bits[4:]`. For `01`, `_INTEGER_BY_SCHEME` selects UInt36 for `BCH_SUPER` and UInt64 for `BCH_4`. Unsigned integers occupy the whole field. For the other three codes, `_TEXT_BY_CODE` supplies the character kind. ASCII5 and ASCII7 use an end bit, so a final zero-valued character such as `@` in ASCII5 survives. ASCII6 uses zero padding because input trimming excludes trailing spaces. A selector mismatch, unsupported integer width or malformed frame raises `PayloadError`. Decoding never reapplies normalization.
 
 ## Image I/O and model adapter
 
@@ -112,10 +112,10 @@ The optional data path keeps the [model boundary](#image-io-and-model-adapter) a
 - `operations.inspect_with_stats(source) -> tuple[Inspection, Scheme | None, ReadStats]` owns the image and model lifetime. The ordinary path and this path share the flag-first classification of a `Detection`. For a negative result discard any scheme hint. Only a valid typed identifier can supply a value.
 - `cli.py` serializes the classification, scheme and statistics. Only a statistics read includes the identifier and encoding fields. The command-line layer receives ordinary Python values and stays independent of Adobe and PyTorch.
 
-Ordinary `decode`, `inspect` and saved-copy verification do not install the measurement hook. A measured inspection retains the known scheme and statistics on a parity mismatch.
+Ordinary `decode`, `inspect` and saved-copy verification do not install the measurement hook. A measured inspection retains the known scheme and statistics on a selector mismatch.
 
 ## Independent checks
 
-- Exercise the codec with known bit strings as well as round trips. Check each scheme with its expected parity and the opposite bit. Include `007`, `A@`, `acme-7`, integer boundaries and the 76-bit text value `012345678901`.
+- Exercise the codec with known bit strings as well as round trips. Exercise all 16 prefixes at each detected width. Verify rejection of every unequal selector and both invalid integer combinations. Include `007`, `A@`, `acme-7`, integer boundaries and the 76-bit text value `012345678901`.
 - Substitute a model with controlled decode results to check all three inspection outcomes and a saved identifier with the right displayed value but the wrong type.
 - Use temporary files to check exclusive creation and reopening. Test the adapter against Adobe separately to verify scheme mapping, the strength argument and saved-image recovery.

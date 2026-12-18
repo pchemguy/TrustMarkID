@@ -2,22 +2,22 @@
 
 ## Current gate
 
-**Ready.** Six verification scopes cover the supported commands, data types and file formats. Each of the 20 milestones has a defined outcome and review owner.
+**Ready.** Seven verification scopes cover the commands, payload types, supported images and measurements. All 23 milestones have outcomes and review owners.
 
 ## Checks and disposition
 
-- The [plan](PLAN.md) covers integer and text boundaries, saved PNG and JPEG inspection, removal, read measurements and scheme parity. The [layout](layout.md) assigns the prefix and scheme choice to the codec. The adapter maps the detected scheme and the shared classifier handles `PayloadError`.
-- Independent Adobe frames and deliberately malformed inputs complement round trips. The CLI tests distinguish output streams and exit codes. The installed checks compare both boundary integers, a BCH-positive parity mismatch and preservation of the source.
-- Test collection from the repository root and `tmid/` yields the same 333 cases. The package uses the root build configuration. Release checks require the exact source installation and an empty attachment inventory.
-- Each delivery review has code and test evidence. The dedicated phase review covers their interaction and publication readiness. No open finding.
+- The [plan](PLAN.md) specifies independent frame tests, controlled model results, saved copies and real model P reads. The [layout](layout.md) assigns selectors and integer width to the codec. The adapter supplies the detected scheme and the shared classifier handles invalid frames.
+- Tests verify typed boundaries and type identity, including leading zeros, valid end bits and malformed padding. Scheme tests cover all selector pairs. The live tests construct a double mismatch independently using Adobe and check both the recovered bits and installed command output.
+- Collection from the repository root and `tmid/` yields 389 tests. The build uses the root configuration. The release checks require a clean installation from the tagged source, an empty attachment inventory and verified notes.
+- Each phase has a dedicated review with explicit milestone dependencies. No open finding.
 
 ## Reviewed inputs
 
 | Document | Git blob |
 | --- | --- |
-| [SPEC.md](SPEC.md) | `e501baa9a52e6ff86bf477eb3e114b315582caac` |
-| [spec/PAYLOAD.md](spec/PAYLOAD.md) | `b105054760f7078aed53bfb9435320747fb8ba16` |
-| [SPEC-REVIEW-REPORT.md](SPEC-REVIEW-REPORT.md) | `fe5bd072c14a340085648d57f23084d2aef62d90` |
-| [PLAN.md](PLAN.md) | `41e2592e7f88bc230556f07208dc7c7e22e64d2d` |
-| [layout.md](layout.md) | `39db591b1b1be6a45fb1a42d2a82c90025008eb5` |
-| [../../pyproject.toml](../../pyproject.toml) | `23b004dd05ea2f4336f3a7c96155ae1b93865c3e` |
+| [SPEC.md](SPEC.md) | `90652c1b2df0bfb7d2a5caf4f39cb9487bc0af28` |
+| [spec/PAYLOAD.md](spec/PAYLOAD.md) | `b9698e0b454ff2c3770d181787ff9efd3b150f61` |
+| [SPEC-REVIEW-REPORT.md](SPEC-REVIEW-REPORT.md) | `ec4fb71f2eab98de4ea3e022d9dbd0f10ed8583f` |
+| [PLAN.md](PLAN.md) | `6a6c8d33c53c13f956a675c329f2cfa53e7fcf5c` |
+| [layout.md](layout.md) | `43a29daa9b0448c14876b1e2c655cbd2c58f99a6` |
+| [../../pyproject.toml](../../pyproject.toml) | `4da4964d950ada58bcef2d1fbe90bc20390a5f30` |

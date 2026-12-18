@@ -35,7 +35,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
     - [x] Milestone 1.2 — Read a known mark
         - [x] T-006 — Validate independent integer frames
 
-            _Requires T-005._ Implement `unpack` for integer type codes in `codec.py` using the detected scheme. Populate `fixtures/` from the [fixed frames](spec/PAYLOAD.md#fixed-frames). Check zero, high bits, wrong widths, nonbinary data, reserved type codes and a UInt64 frame containing a small number. Retain its declared kind.
+            _Requires T-005._ Implement `unpack` for the unsigned type code in `codec.py` using the detected scheme. Populate `fixtures/` from the [fixed frames](spec/PAYLOAD.md#fixed-frames). Check zero, high bits, wrong widths, nonbinary data, incompatible selectors and a UInt64 frame containing a small number. Retain its declared kind.
         - [x] T-007 — Load opaque PNG images safely
 
             _Requires T-005._ Implement `load` and `ImageError` in `images.py`. Use temporary samples to verify content detection, single-frame RGB conversion, one application of EXIF orientation and closure of the read-only file. Reject transparent pixels, multiple frames, unreadable data and unsupported formats. Compare source bytes before and after loading.
@@ -181,7 +181,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
             _Requires T-043._ Implement the immutable measurements in `model_p.py`. Use `test_model_p.py` to verify the [six fields](SPEC.md#statistics-fields) against independent vectors. Cover signed inputs, the final two scheme bits, interpolated percentile, zero and full correction use and malformed data.
         - [x] T-045 — Observe one real model P decode
 
-            _Requires T-044._ Capture the raw scores and selected BCH result in `ModelP.decode_with_stats`. Verify all four scheme limits with controlled data and parity errors, negative and unknown results, missing internals and cleanup. Exercise the real decoder with `test_live.py`. Review the adapter and ordinary path and commit [5.1.md](features/001_53f6fd0-read-stats/5.1.md) and the handoff.
+            _Requires T-044._ Capture the raw scores and selected BCH result in `ModelP.decode_with_stats`. Verify all four scheme limits with controlled payload and BCH bit errors, negative and unknown results, missing internals and cleanup. Exercise the real decoder with `test_live.py`. Review the adapter and ordinary path and commit [5.1.md](features/001_53f6fd0-read-stats/5.1.md) and the handoff.
     - [x] Milestone 5.2 — Installed command results
         - [x] T-046 — Share classification between plain and measured reads
 
@@ -197,24 +197,26 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
             _Requires T-045, T-048._ After both delivery milestones close, review the [phase exits](PLAN.md#phase-5--read-statistics). Recheck the entire CLI, all six fields, default behavior and release readiness. Incorporate the accepted feature into the current documents, reconcile the task owners and link the supporting review evidence. Commit [PHASE-REPORT.md](features/001_53f6fd0-read-stats/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/001_53f6fd0-read-stats/IMPLEMENTATION-REPORT.md) and the handoff.
 
-## Phase 6 — ECC scheme parity
+<a id="phase-6--ecc-scheme-parity"></a>
 
-- [x] Phase 6 — ECC scheme parity
+## Phase 6 — Protected frame validation
+
+- [x] Phase 6 — Protected frame validation
     - [x] Milestone 6.1 — Protected frames
-        - [x] T-050 — Encode and validate the protected scheme parity bit
+        - [x] T-050 — Encode and validate the protected prefix
 
-            _Requires T-049._ Implement the [protected prefix](spec/PAYLOAD.md#framing) in `codec.py`. Check the three-bit codes and selector map, count the prefix before choosing the scheme, and validate parity on read. Verify fixed integer and text vectors, widths, limits and padding in `test_codec.py` and `fixtures/integers.json`.
-        - [x] T-051 — Exercise independent scheme and parity vectors
+            _Requires T-049._ Implement the [protected prefix](spec/PAYLOAD.md#framing) in `codec.py`. Check the type codes and selector map, count four bits before choosing the scheme, and validate the protected selector on read. Verify fixed integer and text vectors, widths, limits and padding in `test_codec.py` and `fixtures/integers.json`.
+        - [x] T-051 — Exercise independent protected frame vectors
 
-            _Requires T-050._ Test positive and inverted parity for all schemes and supported type widths. Check reserved codes, selector pairs and error boundaries independently of the implementation. Review the codec, run regressions and commit [6.1.md](features/002_4b1d977-scheme-parity/6.1.md) with the handoff.
+            _Requires T-050._ Test matching and mismatched selectors for all schemes and supported type widths. Check width constraints, selector pairs and error boundaries independently of the implementation. Review the codec, run regressions and commit [6.1.md](features/002_4b1d977-scheme-parity/6.1.md) with the handoff.
     - [x] Milestone 6.2 — Command behavior
-        - [x] T-052 — Verify reader and writer parity outcomes
+        - [x] T-052 — Verify reader and writer inspection outcomes
 
             _Requires T-051._ Check the [classification contract](SPEC.md#inspection) through `test_operations.py` and `test_cli.py`. Cover ordinary and measured commands, privacy, the detected scheme, failure precedence and saved-copy outcomes for both writers. Repair any defects in the responsible layer.
-        - [x] T-053 — Validate installed parity behavior and document the format
+        - [x] T-053 — Validate installed frame checks and document the format
 
-            _Requires T-052._ Exercise model P on a parity mismatch and valid marks with the installed CLI in `test_live.py`. Check preview and readback, exact frames and image retention. Keep fixtures, README, version metadata and release notes consistent with the binary format. Install the source candidate, review both readers and writers and commit [6.2.md](features/002_4b1d977-scheme-parity/6.2.md) with the handoff.
+            _Requires T-052._ Exercise model P on a selector mismatch and valid marks with the installed CLI in `test_live.py`. Check preview and readback, exact frames and image retention. Keep fixtures, README, version metadata and release notes consistent with the binary format. Install the source candidate, review both readers and writers and commit [6.2.md](features/002_4b1d977-scheme-parity/6.2.md) with the handoff.
     - [x] Milestone 6.3 — Phase review
         - [x] T-054 — Review, test and report phase 6
 
-            _Requires T-051, T-053._ After the delivery milestones close, review all [phase exits](PLAN.md#phase-6--ecc-scheme-parity). Incorporate the current design, run full regressions, check examples and release readiness, record dispositions and commit [PHASE-REPORT.md](features/002_4b1d977-scheme-parity/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/002_4b1d977-scheme-parity/IMPLEMENTATION-REPORT.md) and the handoff.
+            _Requires T-051, T-053._ After the delivery milestones close, review all [phase exits](PLAN.md#phase-6--protected-frame-validation). Incorporate the current design, run full regressions, check examples and release readiness, record dispositions and commit [PHASE-REPORT.md](features/002_4b1d977-scheme-parity/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/002_4b1d977-scheme-parity/IMPLEMENTATION-REPORT.md) and the handoff.

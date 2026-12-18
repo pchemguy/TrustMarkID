@@ -84,7 +84,7 @@ The `stats` object always contains exactly these six keys. Use finite JSON numbe
 | `correction_capacity` | Integer correction limit in bits for the detected scheme. BCH_SUPER allows 8, BCH_5 allows 5, BCH_4 allows 4 and BCH_3 allows 3. |
 | `ecc_utilization` | `corrected_bits / correction_capacity` as a fraction from 0 through 1. |
 
-The correction fields are the final three rows. Report them for a successful BCH decode with a known scheme even when the protected parity bit disagrees with that scheme or the frame is otherwise invalid. A negative flag takes precedence over any apparent payload or decoder state. Version errors can select the wrong scheme. These counts describe the decoder's actions and cannot reveal every error relative to an unknown original.
+The correction fields are the final three rows. Report them for a successful BCH decode with a known scheme even when the protected selector disagrees with that scheme or the frame is otherwise invalid. A negative flag takes precedence over any apparent payload or decoder state. Version errors can select the wrong scheme. These counts describe the decoder's actions and cannot reveal every error relative to an unknown original.
 
 A valid output for `read --stats` with illustrative scores is
 
@@ -92,7 +92,7 @@ A valid output for `read --stats` with illustrative scores is
 {"status":"compatible","scheme":"BCH_SUPER","identifier":"007","encoding":"ASCII6","stats":{"mean_abs_logit":7.1,"p10_abs_logit":2.3,"schema_min_abs_logit":7.4,"corrected_bits":3,"correction_capacity":8,"ecc_utilization":0.375}}
 ```
 
-For acceptance, magnitudes 0 through 99 in order must give 49.5, 9.9 and 98. Verify zero and full utilization, payload and parity corrections, all four schemes, incompatible and negative detections, and one decode per request. Reject missing or repeated score captures, nonfinite values, unexpected shapes and inconsistent correction state. Remove the hook even on failure. Check unflagged reads and both writers without that hook.
+For acceptance, magnitudes 0 through 99 in order must give 49.5, 9.9 and 98. Verify zero and full utilization, corrections to payload and BCH bits, all four schemes, incompatible and negative detections, and one decode per request. Reject missing or repeated score captures, nonfinite values, unexpected shapes and inconsistent correction state. Remove the hook even on failure. Check unflagged reads and both writers without that hook.
 
 ## Model boundary
 
@@ -113,7 +113,7 @@ Only the [adapter](DECOMPOSITION.md#image-io-and-model-adapter) imports TrustMar
 | Detection flag true and known version, but [frame validation](spec/PAYLOAD.md#reading-a-frame) raises `PayloadError` | `incompatible` | The watermark counts as detected. |
 | Detection flag true and valid frame | `compatible` | Return the decoded kind and stored value. |
 
-For a known positive detection, compare the first payload bit with the XOR of the two version bits selecting the detected scheme. On disagreement, report `incompatible` and withhold the identifier. This applies to ordinary and measured commands and to inspection of saved copies. Never infer a different scheme from the prefix.
+For a known positive detection, compare the first two payload bits with the two version bits selecting the detected scheme, in the same order. On disagreement, report `incompatible` and withhold the identifier. This applies to ordinary and measured commands and to inspection of saved copies. Never infer a different scheme from the prefix.
 
 A compatible result retains its type even when two identifiers print identically. `embed` succeeds exactly when the recovered kind and value both match the plan. On failure, `VerificationError` identifies no detection, an incompatible frame or a mismatched identifier. `remove` reports any surviving detection, including an incompatible one. Neither command retries with another scheme, strength or model.
 
@@ -136,11 +136,12 @@ The [identifier examples and fixed frames](spec/PAYLOAD.md#acceptance-examples) 
 | Inspect with `--stats` | Apply the [measurement checks](#statistics-fields). Verify all [outcome rows](#read-statistics), including a known incompatible frame and a negative result. |
 | Plan without an image or installed weights | The example dry run succeeds. Supplying `-o` leaves even an existing file untouched. `012345678901` fails with status 2 and reports 76 required bits against 75. |
 | Embed and read a marked copy | With `acme-co`, the adapter receives 40 bits and strength `1.5`. On successful verification, `check` reports `compatible` and `read` prints `ACME_CO`. With `--keep-dashes --strength 0.8` the corresponding values are 61 bits, `0.8` and `ACME-CO`. |
-| Decoder reports no mark, a reserved type code or a valid identifier | `check` distinguishes the three results. Only the last yields an identifier on `read`. A false flag takes precedence even over valid-looking bits. |
+| Decode code `01` with matching selector | Accept UInt36 under `BCH_SUPER` and UInt64 under `BCH_4`. Report `incompatible` for `BCH_5` or `BCH_3`. Preserve the declared width even for zero. |
+| Decoder reports no mark, an invalid type and scheme combination or a valid identifier | `check` distinguishes the three results. Only the last yields an identifier on `read`. A false flag takes precedence even over valid-looking bits. |
 | Read a payload with a control character | The ASCII7 frame ending in NUL in the [fixed frames](spec/PAYLOAD.md#fixed-frames) prints `A\x00`. The five literal characters `A\x00` would print `A\\x00`. |
 | Saved payload differs from the in-memory result | A saved ASCII6 string `7` fails verification against UInt36 `7`. A different number, a malformed frame and no detection also fail. A readback I/O or inference error exits 3. |
-| Adobe recovers `BCH_4` with prefix `0010` | Report `incompatible`. Measured inspection includes `BCH_4` and its statistics. Only `read --stats` includes null identifier and encoding fields. Saved-copy verification fails for `embed` and reports `detected` for `remove`. Both keep the file and exit 1. |
-| Remove from a copy | A surviving mark with a reserved type code yields `detected` and status 1. A negative flag yields `not-detected` and status 0. Both results describe the reopened copy. |
+| Adobe recovers `BCH_4` with prefix `0110` | Both selector bits disagree. Report `incompatible`. Measured inspection includes `BCH_4` and its statistics. Only `read --stats` includes null identifier and encoding fields. Saved-copy verification fails for `embed` and reports `detected` for `remove`. Both keep the file and exit 1. |
+| Remove from a copy | A surviving mark with an invalid type and scheme combination yields `detected` and status 1. A negative flag yields `not-detected` and status 0. Both results describe the reopened copy. |
 | Model capacity differs or weights are unavailable | Report a processing failure before encoding or creating an output. |
 | Input orientation and transparency | A 600 × 400 JPEG with a 90° EXIF rotation produces a 400 × 600 copy without a second rotation. A PNG with a transparent pixel fails with status 3 before output creation. |
 | Destination collision or failed write | Preserve source and pre-existing destination bytes. A newly created partial file receives the incomplete-file diagnostic. No failure prints `verified`. |

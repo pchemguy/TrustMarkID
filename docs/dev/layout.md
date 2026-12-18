@@ -17,7 +17,7 @@ Source names are relative to `tmid/src/tmid/`. Test names are relative to `tmid/
 Keep `__init__.py` free of initialization work and public re-exports. Follow the [dependency direction](ARCHITECTURE.md#responsibilities-and-dependencies) when placing shared code.
 
 - `cli.py` depends on `operations.py`. The application re-exports `plan` and exposes the original result and error types needed by the CLI.
-- `codec.py` uses only the standard library. It owns the single implementation of the [payload format](spec/PAYLOAD.md), including the type codes, scheme selectors, protected parity bit and capacity rules. The adapter uses the codec's `Scheme` when translating Adobe versions.
+- `codec.py` uses only the standard library. It owns the single implementation of the [payload format](spec/PAYLOAD.md), including the two-bit type codes, protected scheme selectors, integer widths and capacity rules. The adapter uses the codec's `Scheme` when translating Adobe versions.
 - `operations.py` passes images between `images.py` and `model_p.py`. Within the package, only the adapter imports TrustMark, on demand. Image format handling stays in `images.py` for both embedding and removal.
 
 ## Integration tests and fixtures

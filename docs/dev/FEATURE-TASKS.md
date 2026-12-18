@@ -4,7 +4,7 @@ Use the [plan](FEATURE-PLAN.md) and [completion criteria](TASKS.md#completion-cr
 
 ## Phase 7 — Protected scheme selector
 
-- [ ] Phase 7 — Protected scheme selector
+- [x] Phase 7 — Protected scheme selector
     - [x] Milestone 7.1 — Protected prefix
         - [x] T-055 — Encode and validate the protected scheme and type codes
 
@@ -19,7 +19,7 @@ Use the [plan](FEATURE-PLAN.md) and [completion criteria](TASKS.md#completion-cr
         - [x] T-058 — Verify the installed format and document the command results
 
             _Requires T-057._ Use live model P and a clean installation to check valid and mismatched frames, JPEG readback and the command examples. Verify the README tables, candidate metadata, notes and source-only inventory. Commit the [command review](features/003_3db9529-sstt/7.2.md) and handoff.
-    - [ ] Milestone 7.3 — Phase review
-        - [ ] T-059 — Review, test and report phase 7
+    - [x] Milestone 7.3 — Phase review
+        - [x] T-059 — Review, test and report phase 7
 
             _Requires T-056, T-058._ Review all [phase outcomes](FEATURE-PLAN.md#phase-7--protected-scheme-selector) after the delivery milestones close. Reconcile the design and examples, verify packaging and run the full suite. Commit [PHASE-REPORT.md](features/003_3db9529-sstt/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/003_3db9529-sstt/IMPLEMENTATION-REPORT.md) and the handoff.
