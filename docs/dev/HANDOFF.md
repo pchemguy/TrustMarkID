@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Preparation context established
+## Feature tasks accepted
 
-Complete the nine tracked documentation stages and verify the integration into main. Activate phase 6 separately before implementation.
+The delegated pass covers the brief, component design, specification, plan, layout and T-050 through T-054. Check the whole package and publish the preparation merge before phase activation.
 
 ## Scope and evidence
 
