@@ -31,8 +31,9 @@ Before implementing each eligible phase, verify the phase label, milestones, tas
 | --- | --- |
 | DOCS-001 | Published [78271e4b](https://github.com/pchemguy/TrustMarkID/commit/78271e4b8e743d3c9c428cb612df8948c4c1aa00). Verified its branch, parent and tree, then confirmed [issue 1](https://github.com/pchemguy/TrustMarkID/issues/1) closed as completed with evidence. |
 | DOCS-002 | The maintainer accepted [PROJECT.md](PROJECT.md) as presented in [e679c5b2](https://github.com/pchemguy/TrustMarkID/commit/e679c5b2c891bfd1922cc34b28fe668a91f4ddf6), blob `a621be9e9e4d8213c09c40a3dd5398e058677549`. Verified [approval commit 4ecf8086](https://github.com/pchemguy/TrustMarkID/commit/4ecf80860204852ec6b701468c1c86af24365c53) and [issue 2](https://github.com/pchemguy/TrustMarkID/issues/2) closed as completed with evidence. |
-| DOCS-003 | The maintainer accepted [ARCHITECTURE.md](ARCHITECTURE.md) as presented in [2ead4038](https://github.com/pchemguy/TrustMarkID/commit/2ead403857ea10896521358076d89a6b52ea3ff4), blob `a4cee17d0bf6b997b8752eb02003f40cd309fbd4`. No child documents. |
-| DOCS-004 through DOCS-009 | No decisions yet. |
+| DOCS-003 | The maintainer accepted [ARCHITECTURE.md](ARCHITECTURE.md) as presented in [2ead4038](https://github.com/pchemguy/TrustMarkID/commit/2ead403857ea10896521358076d89a6b52ea3ff4), blob `a4cee17d0bf6b997b8752eb02003f40cd309fbd4`. Verified [approval commit 88dfd270](https://github.com/pchemguy/TrustMarkID/commit/88dfd270eeb1bc1d4097c398656d528f562941b4) and [issue 3](https://github.com/pchemguy/TrustMarkID/issues/3) closed as completed with evidence. |
+| DOCS-004 | [DECOMPOSITION.md](DECOMPOSITION.md), blob `512234fd28e364038605a6bbd270c6a596fb866c`, proposed for human review. The component design owns the data model and API signatures inline. [Issue 4](https://github.com/pchemguy/TrustMarkID/issues/4) remains open. |
+| DOCS-005 through DOCS-009 | No decisions yet. |
 
 ### Brief review
 
@@ -46,6 +47,12 @@ Traced all four commands and the dry run against the accepted brief and explorat
 
 Checked the linked Adobe sources for model initialization, scheme capacity, binary input handling and strength scaling. The proposal keeps model loading outside the codec and uses exclusive file creation to enforce the overwrite policy. An output can be visible before verification completes. This is a design review. No model inference or filesystem behavior has been tested.
 
+### Component design review
+
+Checked the five component boundaries against the accepted architecture and the command flows against the exploration notes. Parsed all 13 Python signatures using the Python 3.11 grammar. Checked the CLI options, shared result types, strength default, scheme order and the 40-bit and 76-bit examples. Verified the cited Adobe model loading and decoding behavior in source. These checks cover the design only.
+
+The proposal keeps Python interfaces internal and makes the dry run a capacity check that skips image I/O. The specification still needs the precise binary format and acceptance cases from the notes, CLI syntax and output, supported image formats and the disposition of files after a failed write or verification.
+
 ## Initialization
 
 The starting point is `main` at `f40226c9f4896cbe74852f905d774962ef3d8be8`.
@@ -56,4 +63,4 @@ The starting point is `main` at `f40226c9f4896cbe74852f905d774962ef3d8be8`.
 
 ## Pending transitions
 
-Verify publication of the architecture approval, then close [issue 3](https://github.com/pchemguy/TrustMarkID/issues/3) with evidence and confirm its state before preparing the component design.
+Verify publication of the component design and pause for human review. Before specification work, publish and verify the accepted design and its checked task, then close and verify [issue 4](https://github.com/pchemguy/TrustMarkID/issues/4).

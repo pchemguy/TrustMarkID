@@ -48,7 +48,7 @@ Follow `sdd-manage`'s preparation and phase-activation workflows for required tr
 
 ## Project guidance
 
-TrustMarkID uses Adobe TrustMark model P to mark images with short identifiers. Start with the [project brief](docs/dev/PROJECT.md) and [architecture](docs/dev/ARCHITECTURE.md). Check [review decisions](docs/dev/DOCS_PREPARATION.md), the [checklist](docs/dev/DOCS_TASKS.md) and applicable nested instructions before editing.
+TrustMarkID uses Adobe TrustMark model P to mark images with short identifiers. Start with the [project brief](docs/dev/PROJECT.md), [architecture](docs/dev/ARCHITECTURE.md) and [component design](docs/dev/DECOMPOSITION.md). Check [review decisions](docs/dev/DOCS_PREPARATION.md), the [checklist](docs/dev/DOCS_TASKS.md) and applicable nested instructions before editing.
 
 [pyproject.toml](pyproject.toml) declares Python 3.11+ and the `tmid` entry point. Add setup and test commands here once verified. Place development utilities in `tools/` and document each tool's purpose, invocation, dependencies, inputs, outputs and side effects.
 
