@@ -67,10 +67,15 @@ def test_propagate(model: MagicMock, source: Path) -> None:
 @pytest.mark.parametrize(
     "outcome", ["ok", "wrong", "absent", "incompatible", "version", "error", "io"]
 )
+@pytest.mark.parametrize("suffix", [".png", ".jpeg"])
 def test_verify_saved(
-    model: MagicMock, source: Path, outcome: str, monkeypatch: pytest.MonkeyPatch
+    suffix: str,
+    model: MagicMock,
+    source: Path,
+    outcome: str,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    dest = source.with_name("out.png")
+    dest = source.with_suffix(".copy" + suffix)
     before = source.read_bytes()
     original = ops.load
 
@@ -85,7 +90,11 @@ def test_verify_saved(
     model.encode.return_value = encoded
 
     def decode(im: Image.Image) -> Detection:
-        assert im is not encoded and im.getpixel((0, 0)) == (0, 0, 255)
+        assert im is not encoded
+        assert im.getpixel((0, 0))[2] >= 250
+        with Image.open(dest) as saved:
+            assert saved.format == ("PNG" if suffix == ".png" else "JPEG")
+            assert im.getpixel((0, 0)) == saved.getpixel((0, 0))
         if outcome == "error":
             raise ModelError("inference failed")
         scheme = Scheme.BCH_4 if outcome == "version" else Scheme.BCH_SUPER

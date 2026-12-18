@@ -130,7 +130,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-032 — Save RGB copies as JPEG
 
             _Requires T-031._ Extend `save_new` in `images.py` for `.jpg` and `.jpeg` in mixed case. Verify the actual format, oriented dimensions, metadata omission, exclusive creation and retained partial files. Repeat PNG and unsupported-extension checks.
-        - [ ] T-033 — Detect changes introduced by saving
+        - [x] T-033 — Detect changes introduced by saving
 
             _Requires T-032._ Use `test_operations.py` and `test_cli.py` to force a missing, incompatible or altered result after JPEG compression despite a valid in-memory image. Verify status 1 for a failed comparison and 3 for readback or inference errors. Keep the completed file, identify the path and prevent retries or false success.
         - [ ] T-034 — Recover live JPEG output from the installed CLI
