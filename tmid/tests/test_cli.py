@@ -182,8 +182,8 @@ def test_copy_retained(
         (True, "900000002A", True, "incompatible", None),
         (True, "5000000000", True, "incompatible", None),
         (True, "100000002A", True, "compatible", "42"),
-        (True, "64105C0000", True, "compatible", "007"),
-        (True, "7820200000", True, "compatible", r"A\x00"),
+        (True, "24105C0000", True, "compatible", "007"),
+        (True, "3820200000", True, "compatible", r"A\x00"),
     ],
 )
 @pytest.mark.parametrize("suffix", [".png", ".jpeg"])
@@ -295,8 +295,8 @@ def test_embed_uses_preview(
     "case,code,cause",
     [
         ("absent", 1, "no detection"),
-        ("reserved", 1, "incompatible"),
-        ("parity", 1, "incompatible payload"),
+        ("empty", 1, "incompatible"),
+        ("selector", 1, "incompatible payload"),
         ("altered", 1, "mismatch"),
         ("inference", 3, "inference"),
         ("reopen", 3, "cannot reopen"),
@@ -332,12 +332,12 @@ def test_jpeg_failure(
             return Detection(True, ops.plan("7").bits, Scheme.BCH_SUPER)
         if case == "inference":
             raise ops.ModelError("inference failure")
-        if case == "parity":
+        if case == "selector":
             # Same integer, length and data type as the pending embed.
             return Detection(True, f"{0x9000000007:040b}", Scheme.BCH_SUPER)
         return Detection(
             case != "absent",
-            "0" * 40 if case == "reserved" else ops.plan("8").bits,
+            "0" * 40 if case == "empty" else ops.plan("8").bits,
             Scheme.BCH_SUPER,
         )
 
@@ -358,7 +358,7 @@ def test_jpeg_failure(
         ("absent", 0, "not-detected\n"),
         ("compatible", 1, "detected\n"),
         ("incompatible", 1, "detected\n"),
-        ("parity", 1, "detected\n"),
+        ("selector", 1, "detected\n"),
         ("error", 3, ""),
         ("exists", 3, ""),
     ],
@@ -381,7 +381,7 @@ def test_remove_command(
     model.remove.side_effect = lambda im: im.copy()
     model.decode.return_value = Detection(
         case != "absent",
-        {"incompatible": "0" * 40, "parity": f"{0x9000000007:040b}"}.get(
+        {"incompatible": "0" * 40, "selector": f"{0x9000000007:040b}"}.get(
             case, ops.plan("7").bits
         ),
         Scheme.BCH_SUPER,
@@ -486,7 +486,7 @@ def test_stats_json(
 
 
 @pytest.mark.parametrize("verb", ["check", "read"])
-def test_parity_mismatch(
+def test_selector_mismatch(
     verb: str,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -499,7 +499,7 @@ def test_parity_mismatch(
         im.save(path)
     factory = MagicMock()
     monkeypatch.setattr(ops, "ModelP", factory)
-    # The BCH decoder recovered a full UInt64 field but the selector is 10.
+    # The protected selector is 00 but the detected scheme requires 10.
     got = Detection(True, f"{0x20000001000000000:068b}", Scheme.BCH_4)
     model = factory.return_value
     model.decode.return_value = got

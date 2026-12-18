@@ -105,7 +105,7 @@ def test_integer_copies(
         bits, detected, version = adobe.decode(marked, MODE="binary")
     expected = {
         "68719476735": (0, "0001" + "1" * 36),
-        "68719476736": (2, "1010" + f"{1 << 36:064b}"),
+        "68719476736": (2, "1001" + f"{1 << 36:064b}"),
     }
     assert detected and (version, bits) == expected[value]
 
@@ -152,7 +152,7 @@ def test_text_copies(
     )
 
 
-def test_installed_parity_mismatch(
+def test_installed_selector_mismatch(
     installed: tuple[Path, dict[str, str]], tmp_path: Path
 ) -> None:
     """BCH succeeds but the protected prefix disagrees with selector 10."""
@@ -366,7 +366,7 @@ def test_installed_stats(
         verbose=False,
         encoding_type=TrustMark.Encoding.BCH_SUPER,
     )
-    original_bits = f"{0x64105C0000:040b}"
+    original_bits = f"{0x24105C0000:040b}"
     original = adobe.ecc.encode_binary([original_bits])[0]
     source = Path(__file__).parent / "fixtures" / "007.png"
     compressed = tmp_path / "recompressed.jpg"

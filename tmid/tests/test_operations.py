@@ -34,7 +34,7 @@ def source(tmp_path: Path) -> Path:
         (Detection(False, "ignored", None), ops.InspectionStatus.NOT_DETECTED),
         (Detection(True, "unknown", None), ops.InspectionStatus.INCOMPATIBLE),
         (
-            Detection(True, "reserved", Scheme.BCH_SUPER),
+            Detection(True, "0" * 40, Scheme.BCH_SUPER),
             ops.InspectionStatus.INCOMPATIBLE,
         ),
         (
@@ -133,7 +133,7 @@ def test_reject_numeric_text_for_integer(model: MagicMock, source: Path) -> None
     dest = source.with_name("wrong.png")
     model.encode.side_effect = lambda im, *args, **kwargs: im.copy()
     model.decode.return_value = Detection(
-        True, "0110" + "010111" + "0" * 30, Scheme.BCH_SUPER
+        True, "0010" + "010111" + "0" * 30, Scheme.BCH_SUPER
     )
     with pytest.raises(ops.VerificationError, match="type or value mismatch"):
         ops.embed(source, dest, ops.plan("7"))
@@ -145,7 +145,7 @@ def test_reject_numeric_text_for_integer(model: MagicMock, source: Path) -> None
     [
         "absent",
         "valid",
-        "reserved",
+        "empty",
         "io",
         "inference",
         "transform",
@@ -198,7 +198,7 @@ def test_remove_saved(
             raise ModelError("decode failure")
         return Detection(
             outcome != "absent",
-            "0" * 40 if outcome == "reserved" else ops.plan("42").bits,
+            "0" * 40 if outcome == "empty" else ops.plan("42").bits,
             Scheme.BCH_SUPER,
         )
 
@@ -206,7 +206,7 @@ def test_remove_saved(
     expected = {
         "absent": ops.InspectionStatus.NOT_DETECTED,
         "valid": Identifier(Kind.UInt36, 42),
-        "reserved": ops.InspectionStatus.INCOMPATIBLE,
+        "empty": ops.InspectionStatus.INCOMPATIBLE,
     }
     if outcome in expected:
         assert ops.remove(source, dest) == expected[outcome]
@@ -267,11 +267,11 @@ def test_remove_saved(
             ops.InspectionStatus.INCOMPATIBLE,
         ),
         (
-            Detection(True, f"{0xA0000001000000000:068b}", Scheme.BCH_4),
+            Detection(True, f"{0x90000001000000000:068b}", Scheme.BCH_4),
             Identifier(Kind.UInt64, 1 << 36),
         ),
         (
-            Detection(True, f"{0x64105C0000:040b}", Scheme.BCH_SUPER),
+            Detection(True, f"{0x24105C0000:040b}", Scheme.BCH_SUPER),
             Identifier(Kind.ASCII6, "007"),
         ),
     ],
