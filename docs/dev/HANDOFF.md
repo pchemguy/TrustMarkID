@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Milestone 3.2 — Verify JPEG copies
+## Phase 3 — JPEG input and output
 
-The [review](reports/phases/3/3.2.md) passed with T-034. Continue with T-035 after milestone closure. Confirm publication and the issue and milestone states before advancing.
+The [review](reports/phases/3/PHASE-REPORT.md) passed with T-035. Integrate the phase into `main` and verify the release from the merged commit. Confirm publication and the issue and milestone states before advancing.
 
 ## Scope and branches
 

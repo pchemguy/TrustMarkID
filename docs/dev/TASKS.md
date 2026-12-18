@@ -115,7 +115,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 ## Phase 3 — JPEG input and output
 
-- [ ] Phase 3 — JPEG input and output
+- [x] Phase 3 — JPEG input and output
     - [x] Milestone 3.1 — Read JPEGs and mark PNG copies
         - [x] T-029 — Load JPEG content and honor orientation
 
@@ -136,10 +136,10 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-034 — Recover live JPEG output from the installed CLI
 
             _Requires T-032, T-033._ Prepare the `v0.3.0` release candidate. With `test_live.py` demonstrate a successful read of a compressed mark and exercise both source formats. Compare fresh inspection with the reported result, record any compression losses and document the limitation. Apply the milestone review to JPEG writing, readback and PNG regressions. Commit [3.2.md](reports/phases/3/3.2.md) and the handoff.
-    - [ ] Milestone 3.3 — Phase review
-        - [ ] T-035 — Review, test and report phase 3
+    - [x] Milestone 3.3 — Phase review
+        - [x] T-035 — Review, test and report phase 3
 
-            _Requires T-031, T-034._ Run the phase review after 3.1 and 3.2 close. Cover all four source and destination combinations and previous identifier fixtures. Report observed compression effects separately from controlled failure checks for `v0.3.0`. Commit `docs/dev/reports/phases/3/PHASE-REPORT.md`.
+            _Requires T-031, T-034._ Run the phase review after 3.1 and 3.2 close. Cover all four source and destination combinations and previous identifier fixtures. Report observed compression effects separately from controlled failure checks for `v0.3.0`. Commit [PHASE-REPORT.md](reports/phases/3/PHASE-REPORT.md).
 
 ## Phase 4 — Watermark removal
 
