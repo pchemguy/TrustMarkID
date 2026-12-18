@@ -108,3 +108,44 @@ def test_encoder_required_for_write(adobe: MagicMock) -> None:
     ModelP()
     with pytest.raises(ModelError, match="encoder"):
         ModelP(scheme=Scheme.BCH_4)
+
+
+def test_remover(adobe: MagicMock) -> None:
+    model = ModelP(remover=True)
+    adobe.assert_called_once_with(
+        model_type="P", use_ECC=True, loadRemover=True, verbose=False
+    )
+    remove = adobe.return_value.remove_watermark
+    with Image.new("RGB", (10, 10), "blue") as original, original.copy() as separate:
+        before = original.tobytes()
+        remove.return_value = separate
+        assert model.remove(original) is separate
+        remove.assert_called_once_with(original)
+        assert original.tobytes() == before
+        remove.return_value = original
+        with pytest.raises(ModelError, match="separate"):
+            model.remove(original)
+        remove.return_value = None
+        with pytest.raises(ModelError):
+            model.remove(original)
+        remove.side_effect = RuntimeError("inference failure")
+        with pytest.raises(ModelError, match="inference failure"):
+            model.remove(original)
+
+
+def test_remover_is_optional(adobe: MagicMock) -> None:
+    adobe.return_value.removal = None
+    for scheme in (None, Scheme.BCH_4):
+        model = ModelP(scheme=scheme)
+        assert adobe.call_args.kwargs["loadRemover"] is False
+        with (
+            Image.new("RGB", (16, 16)) as im,
+            pytest.raises(ModelError, match="remover"),
+        ):
+            model.remove(im)
+    adobe.return_value.remove_watermark.assert_not_called()
+    with pytest.raises(ModelError, match="remover weights"):
+        ModelP(remover=True)
+    adobe.return_value.decoder = None
+    with pytest.raises(ModelError, match="decoder"):
+        ModelP(remover=True)

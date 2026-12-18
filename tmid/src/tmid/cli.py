@@ -56,6 +56,16 @@ def _parser() -> argparse.ArgumentParser:
         default=1.5,
         help="embedding strength (default 1.5)",
     )
+    remove = commands.add_parser(
+        "remove",
+        allow_abbrev=False,
+        help="attempt removal and inspect the saved copy",
+        description="Attempt removal in a new PNG or JPEG. A detection in the saved copy returns status 1.",
+    )
+    remove.add_argument("image", type=Path)
+    remove.add_argument(
+        "-o", dest="output", type=Path, required=True, help="new image path"
+    )
     return parser
 
 
@@ -91,6 +101,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(result.value)
                 return 0
             print(result.value, file=sys.stderr)
+            return 1
+        if args.command == "remove":
+            result = ops.remove(args.image, args.output)
+            if result is ops.InspectionStatus.NOT_DETECTED:
+                print("not-detected")
+                return 0
+            print("detected")
             return 1
         planned = ops.plan(
             args.identifier,

@@ -44,6 +44,7 @@ class ModelP:
             factory = import_module("trustmark").TrustMark
             self._versions = {getattr(factory.Encoding, s.name): s for s in Scheme}
             self._scheme = scheme
+            self._remover = remover
             options = (
                 {"encoding_type": getattr(factory.Encoding, scheme.name)}
                 if scheme
@@ -52,7 +53,7 @@ class ModelP:
             self._model = factory(
                 model_type="P",
                 use_ECC=True,
-                loadRemover=False,
+                loadRemover=remover,
                 verbose=False,
                 **options,
             )
@@ -60,6 +61,8 @@ class ModelP:
                 raise ValueError("missing decoder weights")
             if scheme is not None and self._model.encoder is None:
                 raise ValueError("missing encoder weights")
+            if remover and self._model.removal is None:
+                raise ValueError("missing remover weights")
 
     def decode(self, image: Image.Image) -> Detection:
         """Leave malformed bit strings for inspection to classify."""
@@ -91,4 +94,14 @@ class ModelP:
             )
             if not isinstance(result, Image.Image) or result is image:
                 raise ValueError("expected a separate encoded image")
+            return result
+
+    def remove(self, image: Image.Image) -> Image.Image:
+        """Use the remover's own strength and leave the caller's image open."""
+        with _model_call("removal"):
+            if not self._remover:
+                raise ValueError("remover was not requested")
+            result = self._model.remove_watermark(image)
+            if not isinstance(result, Image.Image) or result is image:
+                raise ValueError("expected a separate image after removal")
             return result

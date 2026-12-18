@@ -37,15 +37,21 @@ def cover() -> Image.Image:
     return im
 
 
-def invoke(installed: tuple[Path, dict[str, str]], cwd: Path, *argv: str) -> str:
+def _run(
+    installed: tuple[Path, dict[str, str]], cwd: Path, *argv: str
+) -> subprocess.CompletedProcess[str]:
     script, env = installed
     child = env.copy()
     child.pop("TMID_FORBID_MODEL")
     deps = str(distribution("trustmark").locate_file(""))
     child["PYTHONPATH"] += os.pathsep + deps
-    result = subprocess.run(
+    return subprocess.run(
         [script, *argv], env=child, cwd=cwd, text=True, capture_output=True
     )
+
+
+def invoke(installed: tuple[Path, dict[str, str]], cwd: Path, *argv: str) -> str:
+    result = _run(installed, cwd, *argv)
     assert result.returncode == 0, (result.stdout, result.stderr)
     assert not result.stderr
     return result.stdout
@@ -205,3 +211,59 @@ def test_jpeg_writes(
         assert saved.size == (512, 512) and not saved.getexif()
     assert invoke(installed, tmp_path, "check", copy) == "compatible\n"
     assert invoke(installed, tmp_path, "read", copy) == "007\n"
+
+
+def test_adobe_remover() -> None:
+    from contextlib import closing
+
+    from tmid import operations as ops
+    from tmid.codec import Identifier, Kind
+    from tmid.model_p import ModelP
+
+    model = ModelP(remover=True)
+    path = Path(__file__).parent / "fixtures" / "adobe42.png"
+    with closing(ops.load(path)) as original:
+        before = original.tobytes()
+        assert ops.inspect_image(original, model) == Identifier(Kind.UInt36, 42)
+        with closing(model.remove(original)) as result:
+            assert result is not original and result.size == original.size
+            assert result.mode == "RGB" and result.tobytes() != before
+            after = ops.inspect_image(result, model)
+            assert isinstance(after, (Identifier, ops.InspectionStatus))
+            print("Removal inspection", after)
+        assert original.tobytes() == before
+    for image in (original, result):
+        with pytest.raises(ValueError):
+            image.getpixel((0, 0))
+
+
+@pytest.mark.parametrize("suffix", [".png", ".jpg"])
+def test_saved_removal(
+    installed: tuple[Path, dict[str, str]], tmp_path: Path, suffix: str
+) -> None:
+    from PIL import ImageChops
+
+    source = Path(__file__).parent / "fixtures" / ("007" + suffix)
+    dest = tmp_path / ("removed" + suffix)
+    before = source.read_bytes()
+    assert invoke(installed, tmp_path, "read", str(source)) == "007\n"
+    attempt = _run(installed, tmp_path, "remove", str(source), "-o", str(dest))
+    assert not attempt.stderr, attempt.stderr
+    assert source.read_bytes() == before
+    with Image.open(dest) as result, Image.open(source) as original:
+        assert result.size == original.size and result.mode == "RGB"
+        with ImageChops.difference(original, result) as delta:
+            assert delta.getbbox() is not None
+    status = invoke(installed, tmp_path, "check", str(dest))
+    assert status in {"compatible\n", "incompatible\n", "not-detected\n"}
+    expected = (
+        (0, "not-detected\n") if status == "not-detected\n" else (1, "detected\n")
+    )
+    assert (attempt.returncode, attempt.stdout) == expected
+    print(
+        source.name,
+        attempt.returncode,
+        attempt.stdout.strip(),
+        "independent check",
+        status.strip(),
+    )

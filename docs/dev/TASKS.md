@@ -143,33 +143,33 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
 
 ## Phase 4 — Watermark removal
 
-- [ ] Phase 4 — Watermark removal
-    - [ ] Milestone 4.1 — Exercise the remover
-        - [ ] T-036 — Load and call the remover only on request
+- [x] Phase 4 — Watermark removal
+    - [x] Milestone 4.1 — Exercise the remover
+        - [x] T-036 — Load and call the remover only on request
 
             _Requires T-035._ Implement `ModelP.remove` and conditional remover loading in `model_p.py`. Verify `loadRemover=True` and the Adobe call to `remove_watermark` with its own strength default. Require a separate output image, preserve the borrowed input and check missing weights and inference failures. Confirm the other commands still work without remover weights.
-        - [ ] T-037 — Inspect real remover output with the same model
+        - [x] T-037 — Inspect real remover output with the same model
 
-            _Requires T-036._ Exercise `test_live.py` with a known marked image, the model P remover and the same instance's decoder. Compare detection before and after removal and verify cleanup. Apply the milestone review to conditional loading, real model behavior and existing encode and decode calls. Commit `docs/dev/reports/phases/4/4.1.md` and the handoff.
-    - [ ] Milestone 4.2 — Remove from a saved copy
-        - [ ] T-038 — Remove into a new file and inspect the saved bytes
+            _Requires T-036._ Exercise `test_live.py` with a known marked image, the model P remover and the same instance's decoder. Compare detection before and after removal and verify cleanup. Apply the milestone review to conditional loading, real model behavior and existing encode and decode calls. Commit [4.1.md](reports/phases/4/4.1.md) and the handoff.
+    - [x] Milestone 4.2 — Remove from a saved copy
+        - [x] T-038 — Remove into a new file and inspect the saved bytes
 
             _Requires T-037._ Connect `operations.py` to the common writer and `inspect_image`. Exercise removal without a readable source ID. Verify that the same instance inspects the reopened copy, including when no mark survives or a readable or incompatible mark remains. Check readback errors, source aliases, collisions, partial output and cleanup.
-        - [ ] T-039 — Report removal outcomes on the command line
+        - [x] T-039 — Report removal outcomes on the command line
 
             _Requires T-038._ Add `remove IMAGE -o OUTPUT` in `cli.py`. Reject embedding options and missing output. Verify `not-detected` with status 0 and `detected` with status 1 for either surviving mark. Require status 3 and no classification on processing failure. Check output retention and diagnostics.
-        - [ ] T-040 — Compare saved removal outcomes with independent checks
+        - [x] T-040 — Compare saved removal outcomes with independent checks
 
             _Requires T-039._ Run installed `remove` on PNG and JPEG samples in `test_live.py`. Recheck destinations with a separate `check` invocation and verify source bytes. Record surviving detections, visual differences and whether the result describes the saved copy accurately. Do not assume removal always succeeds.
-        - [ ] T-041 — Prepare the complete command-line release candidate
+        - [x] T-041 — Prepare the complete command-line release candidate
 
             _Requires T-040._ Prepare the `v0.4.0` release candidate. Verify installed help, documented examples for all four commands, stored identifiers, removal limits and failure diagnostics outside the checkout. Check that documentation distinguishes compatibility from authenticity and detection from guaranteed erasure.
-        - [ ] T-042 — Review removal and its interaction with existing commands
+        - [x] T-042 — Review removal and its interaction with existing commands
 
-            _Requires T-038, T-039, T-040, T-041._ Apply the milestone review to the full removal path. Recheck file safety, ordinary startup without remover weights, live comparisons and the error matrix. Verify the candidate includes the documented commands. Commit `docs/dev/reports/phases/4/4.2.md` and the handoff.
-    - [ ] Milestone 4.3 — Phase review
-        - [ ] T-043 — Review, test and report phase 4
+            _Requires T-038, T-039, T-040, T-041._ Apply the milestone review to the full removal path. Recheck file safety, ordinary startup without remover weights, live comparisons and the error matrix. Verify the candidate includes the documented commands. Commit [4.2.md](reports/phases/4/4.2.md) and the handoff.
+    - [x] Milestone 4.3 — Phase review
+        - [x] T-043 — Review, test and report phase 4
 
-            _Requires T-037, T-042._ Run the phase review after 4.1 and 4.2 close. Reconcile all [system acceptance cases](SPEC.md#acceptance), prior marked copies, independent frames, both image formats and live removal results. Include the final `docs/dev/reports/IMPLEMENTATION-REPORT.md` aggregating milestone and phase TODOs, provenance, dispositions and follow-up options for `v0.4.0`. Commit `docs/dev/reports/phases/4/PHASE-REPORT.md`.
+            _Requires T-037, T-042._ Run the phase review after 4.1 and 4.2 close. Reconcile all [system acceptance cases](SPEC.md#acceptance), prior marked copies, independent frames, both image formats and live removal results. Include the final [IMPLEMENTATION-REPORT.md](reports/IMPLEMENTATION-REPORT.md) aggregating milestone and phase TODOs, provenance, dispositions and follow-up options for `v0.4.0`. Commit [PHASE-REPORT.md](reports/phases/4/PHASE-REPORT.md).
 
 After integrating phase 4, complete the [release checks](PLAN.md#review-and-release) for `v0.4.0` and verify the published release on GitHub.
