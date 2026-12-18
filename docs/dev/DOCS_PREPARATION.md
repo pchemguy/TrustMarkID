@@ -6,7 +6,7 @@
 
 - The maintainer requested initial development with human document review. Use the default interactive, single pass (`interactive/onepass`) for the complete TrustMarkID scope. No document has advance approval.
 - The maintainer authorized repository operations and required GitHub tracking throughout development. Publish each commit on `design-docs/main` and verify it before advancing. Integrate into `main` after acceptance and package review.
-- The maintainer accepted the brief, architecture, component design, specification with identifier format, delivery plan and layout. The [implementation tasks](TASKS.md) and [review report](TASKS-REVIEW-REPORT.md) await human review. Hold package review until task acceptance. No implementation range has been selected.
+- The maintainer accepted the brief, architecture, component design, specification with identifier format, delivery plan, layout and implementation tasks. The maintainer authorized final package review and integration into `main`. Pause at the preimplementation checkpoint. No implementation range has been selected.
 
 ## Scope and decisions
 
@@ -36,7 +36,7 @@ Before implementing each eligible phase, verify the phase label, milestones, tas
 | DOCS-005 | The maintainer accepted [SPEC.md](SPEC.md) at `0214435daa5d2a60816160e82abe1c84f893f302` and [spec/PAYLOAD.md](spec/PAYLOAD.md) at `99151d297c23412faea72fbe5972fdac40ed39b6` together as presented in [881024c9](https://github.com/pchemguy/TrustMarkID/commit/881024c9b6641a0e9696fc1389e37a0e49fe6b02). The [conformance report](SPEC-REVIEW-REPORT.md) at `360fe300bad70d1d58286c15bf8788ca86101e82` covers both contracts. Verified [approval commit 2ec59b3a](https://github.com/pchemguy/TrustMarkID/commit/2ec59b3a564c9f179ae6085e998c3ee7adcd74a8) and [issue 5](https://github.com/pchemguy/TrustMarkID/issues/5) closed as completed with evidence. |
 | DOCS-006 | The maintainer accepted [PLAN.md](PLAN.md) as presented in [6093699a](https://github.com/pchemguy/TrustMarkID/commit/6093699a7fd7d4f1fcea81a3bdfe78769c8ce111), blob `ffa9947d16016e0ecd5afe6d431ef9e089f8c792`. The [strategy review](https://github.com/pchemguy/TrustMarkID/blob/6093699a7fd7d4f1fcea81a3bdfe78769c8ce111/docs/dev/PLAN-REVIEW-REPORT.md) at `99d2f71f8114bd3a7798a015a86f654cc2934f23` covers the four releases. Verified [approval commit 9c83ea2b](https://github.com/pchemguy/TrustMarkID/commit/9c83ea2b96e0ce137418f991d8ffccb498105be7) and [issue 6](https://github.com/pchemguy/TrustMarkID/issues/6) closed as completed with evidence. |
 | DOCS-007 | The maintainer accepted [layout.md](layout.md) as presented in [cc0718dd](https://github.com/pchemguy/TrustMarkID/commit/cc0718ddc806f32bbcf0cd8c7cc0c274a0bb90fb), blob `e626331c5454354672a37ca3b9f3aeed6affee08`. The [combined review](PLAN-REVIEW-REPORT.md#revision-2) at `114ba9e30f63453302c9a2b61fa56679966a795c` covers the plan and layout. Verified the [acceptance commit](https://github.com/pchemguy/TrustMarkID/commit/53acdfb3d02fbcac4ab4993b328e9a77252269e8) and closure of [issue 7](https://github.com/pchemguy/TrustMarkID/issues/7). |
-| DOCS-008 | Proposed [TASKS.md](TASKS.md), blob `9be4c1b7277a7505780fea96f796fc2ede8234bc`. The [task review](TASKS-REVIEW-REPORT.md), blob `4291476d26dca1734979a233c77aa6280f99df37`, found no remaining blockers. Human approval is pending and [issue 8](https://github.com/pchemguy/TrustMarkID/issues/8) remains open. |
+| DOCS-008 | The maintainer accepted [TASKS.md](TASKS.md) as presented in [10623ea0](https://github.com/pchemguy/TrustMarkID/commit/10623ea0ce16185d59338c0c632f7609c157302b), blob `9be4c1b7277a7505780fea96f796fc2ede8234bc`. The [task review](TASKS-REVIEW-REPORT.md) at `4291476d26dca1734979a233c77aa6280f99df37` covers all four phases, dependencies, review assignments and exploration examples. |
 | DOCS-009 | Package review has not started. |
 
 ### Brief review
@@ -89,4 +89,4 @@ The starting point is `main` at `f40226c9f4896cbe74852f905d774962ef3d8be8`.
 
 ## Pending transitions
 
-Review [TASKS.md](TASKS.md) and its [report](TASKS-REVIEW-REPORT.md) with the maintainer. After acceptance, publish and verify the decision and checked task, then close and verify [issue 8](https://github.com/pchemguy/TrustMarkID/issues/8) before package review.
+Verify publication of the task approval and close [issue 8](https://github.com/pchemguy/TrustMarkID/issues/8) with evidence before final package review. After a passing review, verify the published review and its issue closure, integrate the documentation into `main`, confirm the merge and close the [documentation milestone](https://github.com/pchemguy/TrustMarkID/milestone/1).
