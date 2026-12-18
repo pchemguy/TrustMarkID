@@ -39,7 +39,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-007 — Load opaque PNG images safely
 
             _Requires T-005._ Implement `load` and `ImageError` in `images.py`. Use temporary samples to verify content detection, single-frame RGB conversion, one application of EXIF orientation and closure of the read-only file. Reject transparent pixels, multiple frames, unreadable data and unsupported formats. Compare source bytes before and after loading.
-        - [ ] T-008 — Connect the model P decoder
+        - [x] T-008 — Connect the model P decoder
 
             _Requires T-006._ Establish and record a working Adobe distribution and weights. Implement lazy `ModelP` construction, `Detection` and `ModelError` in `model_p.py`. Assert [model settings](SPEC.md#model-boundary) of `model_type="P"`, `use_ECC=True` and `loadRemover=False`. Decode with `MODE="binary"`. Map the four returned versions to schemes and unknown versions to `None`. Exercise missing models, malformed response types and inference errors. Resolve dependency incompatibilities before embedding.
         - [ ] T-009 — Classify decoded images through one operation
