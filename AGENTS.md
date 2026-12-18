@@ -48,4 +48,8 @@ Follow `sdd-manage`'s preparation and phase-activation workflows for required tr
 
 ## Project guidance
 
-Maintain project-specific navigation and validated setup/check commands here as they become established. Do not invent commands, paths, requirements or completion claims.
+TrustMarkID uses Adobe TrustMark model P to mark images with short identifiers. Start with the [project brief](docs/dev/PROJECT.md), [preparation decisions](docs/dev/DOCS_PREPARATION.md) and [checklist](docs/dev/DOCS_TASKS.md). Read applicable nested instructions before editing.
+
+[pyproject.toml](pyproject.toml) declares Python 3.11+ and the `tmid` entry point. Add setup and test commands here once verified. Place development utilities in `tools/` and document each tool's purpose, invocation, dependencies, inputs, outputs and side effects.
+
+Use the GitHub connector for supported operations and the GitHub API or CLI with a separately configured token for the rest. Keep credentials out of repository files and logs. Publish a tagged GitHub release with notes after each verified, integrated implementation phase.
