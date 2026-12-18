@@ -100,10 +100,12 @@ Both commands return `status`, `scheme` and `stats`. Only `read` includes `ident
 {"status":"compatible","scheme":"BCH_SUPER","identifier":"007","encoding":"ASCII6","stats":{"mean_abs_logit":7.1,"p10_abs_logit":2.3,"schema_min_abs_logit":7.4,"corrected_bits":3,"correction_capacity":8,"ecc_utilization":0.375}}
 ```
 
+A **logit** is the raw, signed score that model P produces for one bit. Before error correction, TrustMark converts each of the 100 decoder scores to `1` if it is positive and `0` otherwise.
+
 | Field in `stats` | Interpretation |
 | --- | --- |
-| `mean_abs_logit` | Average distance from the bit decision threshold across all 100 scores. |
-| `p10_abs_logit` | Linearly interpolated tenth percentile of those distances. A low value indicates weak decisions near the lower end. |
+| `mean_abs_logit` | Mean of the 100 absolute decoder scores. |
+| `p10_abs_logit` | 10th percentile of the 100 absolute decoder scores, calculated by linear interpolation. |
 | `schema_min_abs_logit` | Smaller absolute score of the last two bits that select the BCH scheme. |
 | `corrected_bits` | Number of payload and parity errors the BCH decoder corrected in this read. |
 | `correction_capacity` | Maximum correctable bit count for the detected scheme, respectively 8, 5, 4 and 3 for BCH_SUPER, BCH_5, BCH_4 and BCH_3. |
