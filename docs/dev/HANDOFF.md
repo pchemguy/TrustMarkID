@@ -1,8 +1,8 @@
 # TrustMarkID handoff
 
-## Feature tasks accepted
+## Feature package ready
 
-The delegated pass covers the brief, component design, specification, plan, layout and T-050 through T-054. Check the whole package and publish the preparation merge before phase activation.
+Whole-package review passed. Integrate preparation on main, verify the preparation milestone closure and establish phase 6 tracking. Execute T-050 through T-054 on the feature branch.
 
 ## Scope and evidence
 
