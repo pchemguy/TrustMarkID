@@ -1,3 +1,17 @@
 .obsidian
 .trash
 *.tkn
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+/build/
+/dist/
+/release/
+.venv/
+*.ckpt

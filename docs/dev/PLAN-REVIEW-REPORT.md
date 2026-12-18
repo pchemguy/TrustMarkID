@@ -16,7 +16,7 @@ The following inputs were checked at [2ec59b3a](https://github.com/pchemguy/Trus
 | [SPEC-REVIEW-REPORT.md](SPEC-REVIEW-REPORT.md) | `360fe300bad70d1d58286c15bf8788ca86101e82` |
 | [Exploration Notes.md](https://github.com/pchemguy/TrustMarkID/blob/2ec59b3a564c9f179ae6085e998c3ee7adcd74a8/Exploration%20Notes.md) | `485bb07f9743dbbe885e542f6c707810e1c6d794` |
 | [pyproject.toml](../../pyproject.toml) | `bc517768084186e3761acdb5a3c74aeff052ae2d` |
-| [tmid/pytest.ini](../../tmid/pytest.ini) | `5eead4d0d4c062cc5f903889edd27d1bd5765947` |
+| [tmid/pytest.ini](https://github.com/pchemguy/TrustMarkID/blob/3b5be2cd2aa75c131cd1608d2077d67f4f7acae8/tmid/pytest.ini) | `5eead4d0d4c062cc5f903889edd27d1bd5765947` |
 
 ## Initial review
 

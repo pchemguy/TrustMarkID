@@ -20,7 +20,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-001 — Install the console entry point
 
             Keep `__init__.py` empty. Define `main` in `cli.py` and declare Pillow and TrustMark in the [package metadata](layout.md#build-and-test-configuration). Use `test_install.py` to verify that the wheel supplies the importable package and `tmid --help` works outside the checkout without loading TrustMark.
-        - [ ] T-002 — Unify test discovery and tool paths
+        - [x] T-002 — Unify test discovery and tool paths
 
             _Requires T-001._ Align the root pytest, coverage, mypy and Ruff settings with `tmid`. Exclude generated outputs in `.gitignore`. Compare collection, import origins, logging and warnings from the root and `tmid/` before retiring `tmid/pytest.ini`. Keep the historical configuration link in the [plan review](PLAN-REVIEW-REPORT.md) valid by pinning it to the original revision. Recheck both locations and document the working commands.
         - [ ] T-003 — Plan fixed-width integer identifiers
