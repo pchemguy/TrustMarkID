@@ -1,13 +1,70 @@
-"""Command line for TrustMarkID."""
+"""Console entry point for TrustMarkID."""
 
 import argparse
+import json
+import math
+import sys
 from collections.abc import Sequence
+from pathlib import Path
+
+from . import operations as ops
+
+
+def _strength(text: str) -> float:
+    strength = float(text)
+    if not math.isfinite(strength) or strength <= 0:
+        raise argparse.ArgumentTypeError("strength must be finite and positive")
+    return strength
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="tmid",
+        description="Work with short image identifiers.",
+        allow_abbrev=False,
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+    embed = commands.add_parser(
+        "embed", allow_abbrev=False, help="preview an unsigned integer ID"
+    )
+    embed.add_argument("image", type=Path)
+    embed.add_argument("identifier")
+    embed.add_argument("-o", dest="output", type=Path)
+    embed.add_argument(
+        "--dry-run",
+        action="store_true",
+        required=True,
+        help="show the plan without reading or writing files",
+    )
+    embed.add_argument(
+        "--strength",
+        type=_strength,
+        default=1.5,
+        help="embedding strength (default 1.5)",
+    )
+    return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        prog="tmid", description="Work with short image identifiers."
-    )
-    parser.parse_args(argv)
-    parser.print_help()
-    return 0
+    """Print the command result and return its process exit status."""
+    try:
+        args = _parser().parse_args(argv)
+    except SystemExit as exit_request:
+        return int(exit_request.code or 0)
+
+    try:
+        planned = ops.plan(args.identifier)
+        print(
+            json.dumps(
+                {
+                    "identifier": str(planned.identifier.value),
+                    "encoding": planned.identifier.kind.name,
+                    "required_bits": planned.required_bits,
+                    "scheme": planned.scheme.name,
+                }
+            )
+        )
+        return 0
+    except ops.IdentifierError as error:
+        print(f"tmid: {error}", file=sys.stderr)
+        return 2

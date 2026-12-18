@@ -26,7 +26,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-003 — Plan fixed-width integer identifiers
 
             _Requires T-002._ Implement the [codec values](DECOMPOSITION.md#identifier-codec) and integer `plan` in `codec.py`. Check trimming before and after stripping one matching pair of outer quotes. Reject empty and non-ASCII input. Exercise zero, the UInt36 to UInt64 transition at 2³⁶, the UInt64 maximum and overflow including long decimal strings. Compare the exact 40- and 68-bit results with independent frames. Keep `007` out of the integer path.
-        - [ ] T-004 — Preview integer plans without image access
+        - [x] T-004 — Preview integer plans without image access
 
             _Requires T-003._ Expose `plan` through `operations.py` and wire `embed --dry-run` in `cli.py`. Check [invocation](SPEC.md#invocation), help and JSON with a string ID. Reject zero, negative and nonfinite `--strength` values. In the installed CLI, preview `68719476736` against a missing image and an existing `-o` path. Require UInt64, 68 bits and `BCH_4` without touching either path or importing TrustMark. Unsupported text and bad arguments exit 2.
         - [ ] T-005 — Review the installed integer preview
