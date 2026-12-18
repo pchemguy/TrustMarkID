@@ -1,13 +1,13 @@
 ## Highlights
 
-Add `--stats` to `tmid check` or `tmid read` for a one-line JSON result with six measurements from the same model P inference. See the mean and tenth percentile of absolute decoder scores, the weaker scheme-selection score, corrected bits, BCH capacity and ECC utilization. Only `read` includes identifier fields.
+TrustMarkID uses a four-bit protected prefix. Its high bit is the XOR of the two TrustMark version bits that select the ECC scheme. The other three bits identify the data type. A UInt64 payload uses prefix `1010` with `BCH_4`.
 
 ## Installation
 
-Use Python 3.11 or newer. From a checkout of `v0.5.0`, run `python -m pip install .` and then `tmid --help`. This source release has no uploaded attachments. The first image operation may download Adobe model P weights. Previewing an ID needs no weights.
+Use Python 3.11 or newer. From a checkout of `v0.6.0`, run `python -m pip install .` and then `tmid --help`. This source release has no uploaded attachments. The first image operation may download Adobe model P weights. Previewing an ID needs no weights.
 
-## Compatibility and limits
+## Interpretation and limits
 
-Ordinary commands, saved-copy checks and the payload format retain their existing behavior. The score magnitudes are uncalibrated. ECC utilization is a fraction. A negative detection or unknown scheme yields null correction fields. When an ID cannot be read, `read --stats` prints JSON and exits 1. Processing errors exit 3 without JSON. This opt-in path depends on Adobe decoder internals.
+If Adobe detects a watermark but the prefix disagrees with the scheme, `tmid check` reports `incompatible` and exits 0. `tmid read` withholds the ID and exits 1. With `--stats`, both commands report the detected scheme and measurements. Embedding fails verification for such a mark and removal reports `detected`. Both commands retain the output copy.
 
-The live checks used TrustMark 0.9.2 and PyTorch 2.7.1 on Linux CPU. A readable identifier does not authenticate the image or establish who marked it.
+A single selector bit flip changes the expected parity. Two flips preserve it. Adobe can fail to recover the mark or recover a different payload. Parity cannot repair the selector or authenticate the image.

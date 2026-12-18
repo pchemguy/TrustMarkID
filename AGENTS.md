@@ -52,6 +52,8 @@ TrustMarkID wraps Adobe TrustMark model P. See the [brief](docs/dev/PROJECT.md),
 
 [pyproject.toml](pyproject.toml) declares Python 3.11+, `tmid.cli:main`, package `tmid/src/tmid/` and tests `tmid/tests/`. With the development dependencies installed, run `python -m pytest` from the root or `tmid/`. Set `TMID_LIVE=1` to include Adobe inference and allow model downloads. Run `ruff check tmid` and `mypy` at the root. Place development utilities in `tools/` and document each tool's purpose, invocation, dependencies, inputs, outputs and side effects.
 
+Document the current feature set and design directly. Keep development records separate from product guidance. Verify the [four-bit prefix](docs/dev/spec/PAYLOAD.md#framing) against independent vectors for every ECC scheme.
+
 Keep `--stats` opt-in. When changing TrustMark or PyTorch versions, use the live tests in `tmid/tests/test_live.py` to verify score capture and BCH correction counts for all four schemes.
 
 Use the GitHub connector for supported operations and the GitHub API or CLI with a separately configured token for the rest. Keep credentials out of repository files and logs. Publish a tagged GitHub release with notes after each verified, integrated implementation phase.

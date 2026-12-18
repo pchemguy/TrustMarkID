@@ -259,6 +259,18 @@ def test_remove_saved(
         ),
         (Detection(True, "short", Scheme.BCH_3), ops.InspectionStatus.INCOMPATIBLE),
         (
+            Detection(False, f"{0x20000001000000000:068b}", Scheme.BCH_4),
+            ops.InspectionStatus.NOT_DETECTED,
+        ),
+        (
+            Detection(True, f"{0x20000001000000000:068b}", Scheme.BCH_4),
+            ops.InspectionStatus.INCOMPATIBLE,
+        ),
+        (
+            Detection(True, f"{0xA0000001000000000:068b}", Scheme.BCH_4),
+            Identifier(Kind.UInt64, 1 << 36),
+        ),
+        (
             Detection(True, f"{0x64105C0000:040b}", Scheme.BCH_SUPER),
             Identifier(Kind.ASCII6, "007"),
         ),
@@ -278,10 +290,10 @@ def test_measured_inspection(
         assert ops.inspect_image(im, ordinary) == expected
     ordinary.decode_with_stats.assert_not_called()
     scheme = got.scheme if got.detected else None
-    limit = 3 if scheme is Scheme.BCH_3 else 8
+    limit = {Scheme.BCH_3: 3, Scheme.BCH_4: 4, Scheme.BCH_SUPER: 8}.get(scheme)
     stats = (
         ReadStats(3.0, 2.0, 4.0, 0, limit, 0.0)
-        if scheme
+        if limit is not None
         else ReadStats(3.0, 2.0, 4.0, None, None, None)
     )
     model.decode_with_stats.return_value = (got, stats)

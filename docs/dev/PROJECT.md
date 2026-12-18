@@ -31,10 +31,12 @@ For example, `acme-co` and `ACME CO` both read back as `ACME_CO` by default. Pre
 
 Use model `P` for all watermark operations. Enable error correction and use binary mode for encoding and decoding. Pass the embedding strength directly as `WM_STRENGTH`, defaulting to `1.5` unless the user supplies `--strength`.
 
-Choose the strongest error correction that fits the entire identifier, including its four-bit type tag and any required end bit. Reject identifiers that exceed the largest protected capacity of 75 bits. Never truncate an identifier or turn off error correction to make it fit.
+Choose the strongest error correction that fits the entire identifier, including the [four-bit prefix](spec/PAYLOAD.md#framing) and any required end bit. Reject identifiers that exceed the largest protected capacity of 75 bits. Never truncate an identifier or turn off error correction to make it fit.
+
+The first protected bit is the XOR of the two TrustMark version bits that select the scheme. The next three bits identify the data type. A detected mark whose parity disagrees with the scheme is `incompatible`. Only a valid frame can yield an identifier.
 
 A successful read establishes format compatibility. It cannot identify who embedded the watermark or authenticate the image. Removal is best effort. A negative result means only that model P did not detect a watermark.
 
-## Proposed file handling
+## File handling
 
-Allow a dry run without an output path or model weights. Have `embed` and `remove` refuse to overwrite an existing file so a reused output path cannot destroy an earlier copy.
+A dry run requires no output path or model weights. `embed` and `remove` create files exclusively and refuse to overwrite any destination. A failed saved-copy check leaves the file available for inspection.

@@ -1,5 +1,7 @@
 # Documentation package review
 
+**Campaign evidence.** [Scope and owners](README.md). The [main checklist](../../TASKS.md#phase-6--ecc-scheme-parity) alone controls product tasks.
+
 **Ready.** The brief, owner interfaces, acceptance checks, phase exits and task dependencies agree on the four-bit prefix. Counts include the same four protected bits in every example. The low type bits and the unprotected trailer are independent fields. Two selectors have parity one. Direct checks of both integer vectors and all four XOR results passed. CLI privacy, image verification, retained diagnostics, text limits and known error cases have test owners. The project architecture and package layout support this work without a new dependency.
 
 ## Reviewed inputs
