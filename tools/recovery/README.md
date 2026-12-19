@@ -42,4 +42,26 @@ The second command replays all checkpointed packets and measures missing blocks.
 
 All encoded packets and digest fields are text. The two ID columns store JSON strings including for integers. Raw decisions at positions 96 and 97 give `upper_bits`. The final two determine the scheme. `selector_errors` compares them with the embedded selector. `errors_96` compares hard decisions with the embedded codeword, while `reencoding_distance` compares them with the recovered codeword. The labels `none`, `upper`, `full` and `either` refer to current validation, requiring upper bits 00, requiring at least one unused correction, and requiring both. A value of 1 in a rejection column means the corresponding rule would suppress that wrong ID. The CLI does not apply any of these extra rules.
 
+## Rebuild the combined report
+
+[combine.py](combine.py) runs with Python 3.11 or newer and the standard library. Use the repository checkout containing the original [unmarked control](../../docs/dev/reports/synthetic_false_positives/2026-12-19-07-unmarked-jpeg-series/README.md) and its checksums. The first argument is the directory containing all five measured types, including the 14 sets of cell metadata and blocks and each type's `wrong.csv`. The second argument is the output directory. Rebuild the [published comparison](../../docs/dev/reports/marked_recovery/README.md) in a separate folder with the following command.
+
+```console
+python tools/recovery/combine.py docs/dev/reports/marked_recovery rebuilt
+```
+
+The command checks input hashes, environment agreement, coverage, row consistency, matched text assignments and the individual wrong-ID lists. It performs no inference, embeds no images and makes no network requests. It creates the output directory and writes or replaces the eight CSV files in `tables/` and `TrustMarkID-recovery.html`. Other files in the output directory are left in place. The [page builder](explorer.py) and [template](explorer.html) are internal inputs to this command. Open the generated HTML locally with JavaScript enabled. The page embeds the data it needs. Search narrows the list of wrong IDs without changing the rate denominators.
+
+| Output | How to read it |
+| --- | --- |
+| `outcomes.csv` | File counts, distinct seeds, outcomes and bit diagnostics. The dimensions are scope, embedded type, embedded scheme, family and format. `all` pools a dimension. Choose one level per dimension to avoid double counting. |
+| `policies.csv` | The same groups under each rule. Rates are fractions. The denominators are correct reads, wrong reads, retained acceptances and attempts respectively. An empty rate has a zero denominator. Distinct source counts are unions across the chosen group. |
+| `pairs.csv` | Text comparisons matched on seed, scheme and format. Left and right refer to the named types. A verified pair requires both corresponding PNGs to be correct. Correctness and wrong acceptance each have their own four-way table. |
+| `selectors.csv` | Counts by number of mismatched selector bits, selected scheme and outcome. A missing selected scheme records no detection. |
+| `corrections.csv` | Accepted reads by selected scheme, reported corrections, capacity, outcome and upper-bit flag. This and the selector table list only observed combinations. |
+| `wrong.csv`, `survivors.csv` | All wrong acceptances and the subset kept by both checks. Each row includes the corresponding unfiltered PNG status, original and observed decisions, JSON identifiers and rejection flags. |
+| `controls.csv` | A single unmarked series by format and policy, independent of the number of marked types. `false_per_attempt` divides false acceptances kept by unmarked files read. |
+
+## Tests
+
 Run the offline tests with `python -m pytest tools/recovery`. They require the project development dependencies and do not download models.

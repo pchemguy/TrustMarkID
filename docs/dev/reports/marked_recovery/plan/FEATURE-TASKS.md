@@ -114,24 +114,29 @@ Branch `feature/005_657ce32-recovery/phase-13-ascii7`.
 
 ### Milestone 13.1 — ASCII7 results
 
-- [ ] T-079 — Measure ASCII7 with BCH_SUPER
+- [x] T-079 — Measure ASCII7 with BCH_SUPER
     - Depends on T-078.
     - Run ASCII7 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_SUPER.
+    - Verified [ten ASCII7 blocks](../ASCII7/BCH_SUPER/), 20,480 packet replays, 9,028 correct results, 7 wrong IDs reproduced, 111 incompatible and 11,334 undetected. [Issue 133](https://github.com/pchemguy/TrustMarkID/issues/133).
 
-- [ ] T-080 — Measure ASCII7 with BCH_5
+- [x] T-080 — Measure ASCII7 with BCH_5
     - Depends on T-079.
     - Run ASCII7 with BCH_5 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_5.
+    - Verified [ten ASCII7 blocks](../ASCII7/BCH_5/), 20,480 packet replays, 8,313 correct results, 13 wrong IDs reproduced, 159 incompatible and 11,995 undetected. [Issue 134](https://github.com/pchemguy/TrustMarkID/issues/134).
 
-- [ ] T-081 — Measure ASCII7 with BCH_4
+- [x] T-081 — Measure ASCII7 with BCH_4
     - Depends on T-080.
     - Run ASCII7 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_4.
+    - Verified [ten ASCII7 blocks](../ASCII7/BCH_4/), 20,480 packet replays, 7,856 correct results, 43 wrong IDs reproduced, 206 incompatible and 12,375 undetected. [Issue 135](https://github.com/pchemguy/TrustMarkID/issues/135).
 
-- [ ] T-082 — Measure ASCII7 with BCH_3 and report ASCII7 outcomes
+- [x] T-082 — Measure ASCII7 with BCH_3 and report ASCII7 outcomes
     - Depends on T-081.
     - Run ASCII7 with BCH_3 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_3. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+    - Verified [ten ASCII7 blocks](../ASCII7/BCH_3/), 20,480 packet replays, 7,580 correct results, 175 wrong IDs reproduced, 372 incompatible and 12,353 undetected. [Issue 136](https://github.com/pchemguy/TrustMarkID/issues/136). The [type report](../ASCII7/README.md) covers all 81,920 files. Source pairing, filter tables, wrong IDs, checksums, tests and lint passed.
 
 ### Milestone 13.2 — ASCII7 review
 
-- [ ] T-083 — Verify ASCII7 recovery and publish the combined analysis
+- [x] T-083 — Verify ASCII7 recovery and publish the combined analysis
     - Depends on T-082.
     - Review all ASCII7 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff. Verify all 14 cells and 409,600 observations, matched text cohorts and control references. Publish the final analysis, case records, policy comparisons and limits.
+    - The [ASCII7 review](../ASCII7/REVIEW.md) verified 81,920 observations, the task history and the reproducible reports. The [combined analysis](../README.md) covers all 409,600 primary reads and the separate unmarked control. [Issue 137](https://github.com/pchemguy/TrustMarkID/issues/137).

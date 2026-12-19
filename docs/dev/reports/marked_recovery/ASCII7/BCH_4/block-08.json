@@ -1,0 +1,11 @@
+{
+  "inputs": "e399e215cefd8c2df9da3dedaec55f2bbe6cbe2e03bf8ca8216fd426a9a4f945",
+  "outcomes": {
+    "correct": 781,
+    "incompatible": 19,
+    "not-detected": 1248
+  },
+  "rows": 2048,
+  "sha256": "f2beb1dc5a6af20df5986bce27e8609032bdb2c34c78fa54b55ea407d4cf9b8e",
+  "wrong_reproduced": 0
+}
