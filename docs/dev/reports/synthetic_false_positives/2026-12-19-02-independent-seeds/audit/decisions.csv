@@ -1,0 +1,6 @@
+decision,PNG,JPEG,total
+ECC scheme selector mismatch,213,210,423
+accepted,13,22,35
+incorrect integer width,7,6,13
+missing or misaligned text terminator,8,13,21
+nonzero partial group,10,11,21

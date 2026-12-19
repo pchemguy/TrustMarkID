@@ -1,0 +1,21 @@
+{
+  "runs": 10,
+  "sources": 10240,
+  "unique_files": 20480,
+  "unique_rgb": 20480,
+  "shared_with_fixed": 0,
+  "images": 20480,
+  "adobe": 513,
+  "incompatible": 478,
+  "accepted": 35,
+  "adobe_percent": 2.50488281,
+  "accepted_percent": 0.17089844,
+  "detected_sources": 503,
+  "accepted_sources": 35,
+  "distinct_payloads": 513,
+  "distinct_typed_ids": 35,
+  "full_ecc": 478,
+  "accepted_full_ecc": 30,
+  "distance_mismatches": 85,
+  "accepted_distance_mismatches": 4
+}

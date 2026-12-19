@@ -1,0 +1,31 @@
+Run 01 / 10 | seeds 21010000..21011023 | generating in run-01
+Run 01 | 2048 distinct files in 9.3s | decoding
+Run 01 | 66.6s | Adobe / accepted PNG 28/3 JPEG 24/0 Total 52/3
+Run 02 / 10 | seeds 21020000..21021023 | generating in run-02
+Run 02 | 2048 distinct files in 9.7s | decoding
+Run 02 | 70.0s | Adobe / accepted PNG 34/2 JPEG 20/1 Total 54/3
+Run 03 / 10 | seeds 21030000..21031023 | generating in run-03
+Run 03 | 2048 distinct files in 9.3s | decoding
+Run 03 | 70.2s | Adobe / accepted PNG 15/0 JPEG 22/2 Total 37/2
+Run 04 / 10 | seeds 21040000..21041023 | generating in run-04
+Run 04 | 2048 distinct files in 8.7s | decoding
+Run 04 | 68.8s | Adobe / accepted PNG 22/1 JPEG 27/3 Total 49/4
+Run 05 / 10 | seeds 21050000..21051023 | generating in run-05
+Run 05 | 2048 distinct files in 8.3s | decoding
+Run 05 | 69.5s | Adobe / accepted PNG 24/1 JPEG 35/5 Total 59/6
+Run 06 / 10 | seeds 21060000..21061023 | generating in run-06
+Run 06 | 2048 distinct files in 9.5s | decoding
+Run 06 | 71.2s | Adobe / accepted PNG 18/1 JPEG 32/1 Total 50/2
+Run 07 / 10 | seeds 21070000..21071023 | generating in run-07
+Run 07 | 2048 distinct files in 9.7s | decoding
+Run 07 | 73.3s | Adobe / accepted PNG 30/2 JPEG 34/3 Total 64/5
+Run 08 / 10 | seeds 21080000..21081023 | generating in run-08
+Run 08 | 2048 distinct files in 10.1s | decoding
+Run 08 | 75.1s | Adobe / accepted PNG 20/1 JPEG 27/2 Total 47/3
+Run 09 / 10 | seeds 21090000..21091023 | generating in run-09
+Run 09 | 2048 distinct files in 10.2s | decoding
+Run 09 | 71.7s | Adobe / accepted PNG 27/1 JPEG 16/2 Total 43/3
+Run 10 / 10 | seeds 21100000..21101023 | generating in run-10
+Run 10 | 2048 distinct files in 10.1s | decoding
+Run 10 | 73.7s | Adobe / accepted PNG 33/1 JPEG 25/3 Total 58/4
+Completed 10 runs, 10240 sources, 20480 distinct files.
