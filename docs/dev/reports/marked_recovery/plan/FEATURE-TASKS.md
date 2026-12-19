@@ -96,9 +96,10 @@ Branch `feature/005_657ce32-recovery/phase-12-ascii6`.
     - Run ASCII6 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_4.
     - Verified [ten ASCII6 blocks](../ASCII6/BCH_4/), 20,480 packet replays, 8,034 correct results, 32 wrong IDs reproduced, 222 incompatible and 12,192 undetected. [Issue 130](https://github.com/pchemguy/TrustMarkID/issues/130).
 
-- [ ] T-077 — Measure ASCII6 with BCH_3 and report ASCII6 outcomes
+- [x] T-077 — Measure ASCII6 with BCH_3 and report ASCII6 outcomes
     - Depends on T-076.
     - Run ASCII6 with BCH_3 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_3. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+    - Verified [ten ASCII6 blocks](../ASCII6/BCH_3/), 20,480 packet replays, 7,625 correct results, 110 wrong IDs reproduced, 436 incompatible and 12,309 undetected. [Issue 131](https://github.com/pchemguy/TrustMarkID/issues/131). The [type report](../ASCII6/README.md) covers all 81,920 files. Source pairing, filter tables, wrong IDs, checksums, tests and lint passed.
 
 ### Milestone 12.2 — ASCII6 review
 
