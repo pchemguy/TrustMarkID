@@ -6,11 +6,13 @@
 
 ## Reports
 
-Start with a report README for the method, results, scripts and reproduction instructions. Download the corresponding standalone HTML file and open it in a browser to search by filename, identifier or payload bits.
+Start with a report README for the method, results, scripts and reproduction instructions. Download the standalone HTML files to search detections or explore score cutoffs in a browser.
 
 ### Corrected BCH decoder
 
 [04 · Detection audit](2026-12-19-04-detection-audit/README.md) applies the corrected Adobe decoder and TrustMarkID 0.8.0 to each stored model P observation from the independent sets. It reports re-encoding differences, correction limits, rejection reasons and data types. Six sources were detected in both formats, yielding 428 - 6 = 422 distinct images.
+
+[05 · Decoder scores and false positives](2026-12-19-05-logit-distributions/README.md) gives the three score distributions for the 428 detections and 31 accepted IDs. It tests cutoffs on separate unmarked and marked controls. A mean absolute score of at least 0.5 retained all 781 correct reads on marked files and two of the three wrong IDs on marked JPEGs. The [interactive comparison](2026-12-19-05-logit-distributions/TrustMarkID-logit-distributions.html) shows how the counts change with the cutoff.
 
 ### Image generation and model observations
 
@@ -38,7 +40,7 @@ All five false IDs in the fixed set used the full reported ECC capacity. In the 
 
 Re-encoding the candidate and counting differences over the first 96 bits offers a separate consistency check. This distance exceeded the scheme limit for four accepted IDs, including all three with zero reported corrections. The other 31 false IDs fell within the limit.
 
-Each 512 by 512 RGB source yields a PNG and a quality-75 JPEG with 4:2:0 chroma subsampling. The four synthetic image families are rings, shapes, text tables and multiscale textures. No image is watermarked or passed through removal. The observed rates apply to this generator and decoder configuration. The two encodings of a source are paired observations.
+Each 512 by 512 RGB source yields a PNG and a quality-75 JPEG with 4:2:0 chroma subsampling. The four synthetic image families are rings, shapes, text tables and multiscale textures. The original experiments used unmarked images with no removal step. The observed rates apply to this generator and decoder configuration. The two encodings of a source are paired observations.
 
 ## Evidence and reproduction
 
@@ -48,6 +50,8 @@ Each 512 by 512 RGB source yields a PNG and a quality-75 JPEG with 4:2:0 chroma 
 | Fixed seed | [HTML](2026-12-19-01-fixed-seed/TrustMarkID-false-positives.html) | [62 cases](2026-12-19-01-fixed-seed/audit/payloads.csv) · [All 620 detections](2026-12-19-01-fixed-seed/audit/payloads-by-run.csv) | [CSV](2026-12-19-01-fixed-seed/audit/accepted.csv) | [CSV](2026-12-19-01-fixed-seed/runs/summary.csv) |
 | Independent seeds | [HTML](2026-12-19-02-independent-seeds/TrustMarkID-independent-seeds.html) | [All 513 detections](2026-12-19-02-independent-seeds/audit/payloads.csv) | [CSV](2026-12-19-02-independent-seeds/audit/accepted.csv) | [CSV](2026-12-19-02-independent-seeds/runs/summary.csv) |
 
-Both experiments use the [repository generator](../../../../tools/README.md#generating-unmarked-controls) and the same model P reader. Generated images and model weights are excluded. Each report has an offline audit. The scripts for experiment 02 import the reader and catalog helpers from experiment 01. Keep both directories together when checking out these reports.
+Report 05 provides [per-file scores](2026-12-19-05-logit-distributions/evidence/scores.csv), [distributions](2026-12-19-05-logit-distributions/evidence/distributions.csv), [cutoff counts](2026-12-19-05-logit-distributions/evidence/cutoffs.csv) and [all 3,840 control readings](2026-12-19-05-logit-distributions/evidence/controls.csv).
+
+The two original experiments use the [repository generator](../../../../tools/README.md#generating-unmarked-controls) and the same model P reader. Generated images and model weights are excluded. Each report has an offline audit. The scripts for experiment 02 import the reader and catalog helpers from experiment 01. Keep both directories together when checking out these reports.
 
 For a new experiment, add a dated, numbered directory with its own README and include it in this index. Keep each experiment's individual cycles in `runs/run-NN/` subdirectories. Preserve published paths and checksum manifests.
