@@ -1,0 +1,139 @@
+{
+  "run": 7,
+  "sha256": {
+    "BCH_SUPER.csv": "e77b857e360d3ae954c38c7aa502fe459013532afa87bd831de43cbca4f478f2",
+    "BCH_5.csv": "6957cddb1641da953936056f4d7e4b4da370eb15eaa11b83332583f419fb8cdd",
+    "BCH_4.csv": "2eae150d7814ac3c9c226dbe43d14ba550eba598b0127eab8947cc42caf7a84c",
+    "BCH_3.csv": "2bcc45e228f32165ff952c8cfb8deaade71606b15c92951b5dfd271ec8b270bb"
+  },
+  "packets": 7168,
+  "cli_checks": 21,
+  "wrong": [
+    {
+      "seed": 24070094,
+      "format": "JPEG-10",
+      "errors_96": 46,
+      "errors_ss": 2
+    },
+    {
+      "seed": 24070306,
+      "format": "JPEG-20",
+      "errors_96": 10,
+      "errors_ss": 1
+    },
+    {
+      "seed": 24070360,
+      "format": "JPEG-20",
+      "errors_96": 4,
+      "errors_ss": 1
+    },
+    {
+      "seed": 24070423,
+      "format": "JPEG-10",
+      "errors_96": 52,
+      "errors_ss": 1
+    },
+    {
+      "seed": 24070715,
+      "format": "JPEG-75",
+      "errors_96": 15,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070788,
+      "format": "JPEG-5",
+      "errors_96": 31,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070789,
+      "format": "JPEG-5",
+      "errors_96": 41,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070812,
+      "format": "JPEG-30",
+      "errors_96": 7,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070817,
+      "format": "JPEG-10",
+      "errors_96": 25,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070824,
+      "format": "JPEG-10",
+      "errors_96": 4,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070841,
+      "format": "JPEG-10",
+      "errors_96": 9,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070847,
+      "format": "JPEG-20",
+      "errors_96": 32,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070863,
+      "format": "JPEG-50",
+      "errors_96": 29,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070883,
+      "format": "JPEG-50",
+      "errors_96": 23,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070888,
+      "format": "JPEG-30",
+      "errors_96": 4,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070924,
+      "format": "JPEG-20",
+      "errors_96": 4,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070925,
+      "format": "JPEG-20",
+      "errors_96": 6,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070959,
+      "format": "JPEG-75",
+      "errors_96": 24,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070990,
+      "format": "JPEG-10",
+      "errors_96": 19,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24070995,
+      "format": "PNG",
+      "errors_96": 28,
+      "errors_ss": 0
+    },
+    {
+      "seed": 24071008,
+      "format": "JPEG-20",
+      "errors_96": 5,
+      "errors_ss": 0
+    }
+  ]
+}

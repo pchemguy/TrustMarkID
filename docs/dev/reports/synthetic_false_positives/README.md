@@ -14,6 +14,12 @@ Start with a report README for the method, results, scripts and reproduction ins
 
 [05 · Decoder scores and false positives](2026-12-19-05-logit-distributions/README.md) gives the three score distributions for the 428 detections and 31 accepted IDs. It tests cutoffs on separate unmarked and marked controls. A mean absolute score of at least 0.5 retained all 781 correct reads on marked files and two of the three wrong IDs on marked JPEGs. The [interactive comparison](2026-12-19-05-logit-distributions/TrustMarkID-logit-distributions.html) shows how the counts change with the cutoff.
 
+### Incorrect recovery on marked images
+
+[06 · Incorrect IDs that pass validation](2026-12-19-06-marked-recovery/README.md) examines ten sets of 1,024 marked sources. TrustMarkID accepted 31,942 of 71,680 reads, including 169 wrong IDs. The P10 cutoff of 0.5 caught 88 of those 169 errors and lost 35 correct reads. Among JPEGs from correctly decoded PNGs, it caught 41 of 120 errors. The marked files are separate from the unmarked controls above.
+
+[All 169 wrong reads](2026-12-19-06-marked-recovery/cases.md) · [Cutoff comparison](2026-12-19-06-marked-recovery/TrustMarkID-marked-recovery.html) · [Per-case decisions](2026-12-19-06-marked-recovery/evidence/wrong.csv) · [All cutoff counts](2026-12-19-06-marked-recovery/evidence/cutoffs.csv)
+
 ### Image generation and model observations
 
 The counts below describe the original experiment environments. Use report 04 for the corrected decoder on the independent sets.
