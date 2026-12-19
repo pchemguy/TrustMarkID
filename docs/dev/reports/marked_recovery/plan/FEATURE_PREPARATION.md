@@ -21,3 +21,9 @@ Verified clean published main, the integrated predecessor branches and the close
 Accepted the brief under the confirmed 409,600-read scope. The same control pixels support paired comparisons. Separate the cost of filtering valid reads from undetected or incompatible results. Verification and publication are included.
 
 Reviewed Git blobs [FEATURE.md](FEATURE.md) 0b9faaf5ed.
+
+### FDOCS-003 · [#112](https://github.com/pchemguy/TrustMarkID/issues/112)
+
+Accepted a balanced family-stratified design with identical cross-type text assignments. Verified the four integer and text capacity constraints against the payload contract and the archived PNG hashes. The model and CLI architecture is reused unchanged.
+
+Reviewed Git blobs [FEATURE_ARCHITECTURE.md](FEATURE_ARCHITECTURE.md) 8c359c5526.
