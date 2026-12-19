@@ -81,9 +81,10 @@ Branch `feature/005_657ce32-recovery/phase-12-ascii6`.
 
 ### Milestone 12.1 — ASCII6 results
 
-- [ ] T-074 — Measure ASCII6 with BCH_SUPER
+- [x] T-074 — Measure ASCII6 with BCH_SUPER
     - Depends on T-073.
     - Run ASCII6 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_SUPER.
+    - Verified [ten ASCII6 blocks](../ASCII6/BCH_SUPER/), 20,480 packet replays, 9,063 correct results, 6 wrong IDs reproduced, 103 incompatible and 11,308 undetected. [Issue 128](https://github.com/pchemguy/TrustMarkID/issues/128).
 
 - [ ] T-075 — Measure ASCII6 with BCH_5
     - Depends on T-074.
