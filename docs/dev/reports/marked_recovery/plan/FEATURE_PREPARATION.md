@@ -27,3 +27,9 @@ Reviewed Git blobs [FEATURE.md](FEATURE.md) 0b9faaf5ed.
 Accepted a balanced family-stratified design with identical cross-type text assignments. Verified the four integer and text capacity constraints against the payload contract and the archived PNG hashes. The model and CLI architecture is reused unchanged.
 
 Reviewed Git blobs [FEATURE_ARCHITECTURE.md](FEATURE_ARCHITECTURE.md) 8c359c5526.
+
+### FDOCS-004 · [#113](https://github.com/pchemguy/TrustMarkID/issues/113)
+
+Accepted the independent replay and per-block evidence boundaries. Checked the model hook, inspection result, unpack errors and raw packet interfaces. Each embedding starts from unmarked pixels. Reports never infer correctness from acceptance or correction distance.
+
+Reviewed Git blobs [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) c9a22c2076.
