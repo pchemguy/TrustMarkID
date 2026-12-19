@@ -45,3 +45,9 @@ Reviewed Git blobs [FEATURE-SPEC.md](FEATURE-SPEC.md) 3b25808408 · [FEATURE-SPE
 Accepted the five-phase delivery strategy after checking the source, scheme and encoding products. Retain ten local block checkpoints per cell and a verified remote checkpoint per scheme. Assign the complete analysis to the last phase review.
 
 Reviewed Git blobs [FEATURE-PLAN.md](FEATURE-PLAN.md) 69de8c1d74 · [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) 04d95100cf.
+
+### FDOCS-007 · [#116](https://github.com/pchemguy/TrustMarkID/issues/116)
+
+Accepted layout in the experiment plan. The tool and report roots are disjoint from package inputs and the product task hierarchy. The top-level product handoff remains unchanged.
+
+Reviewed Git blobs [FEATURE-PLAN.md](FEATURE-PLAN.md) f71b203c66 · [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) 1e889b4515.

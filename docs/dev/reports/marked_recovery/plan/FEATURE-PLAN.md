@@ -27,3 +27,10 @@ The first phase follows the completed product baseline. Each subsequent phase re
 ## Analysis
 
 Compare the four rules in [R4](FEATURE-SPEC.md), including partial use of each correction budget. Highlight incorrect acceptances with spare capacity or matching version bits. Report correct IDs lost and wrong IDs caught per quality, including the verified-PNG subset. Keep repeated observations paired by source. Treat report 07 as one separate unmarked baseline. Explain whether the added upper-bit check changes the residual error count beyond the capacity rule.
+
+## File layout
+
+- `tools/recovery/` holds the experiment runner, summarizer, integrity checks, tests and usage instructions, linked from `tools/README.md`. It does not ship in the product wheel.
+- `docs/dev/reports/marked_recovery/plan/` owns this protocol, planning reviews, handoff and single checklist. No active product documentation is modified.
+- The report root contains one directory per type named exactly as in the table. A scheme subdirectory contains provenance, compressed CSV blocks and audit evidence. A type README and summary tables cover its delivery milestone. A separate review file records phase checks.
+- The final report root README links the type reports, case data, combined tables and reproduction instructions. Keep temporary files, model weights, image bytes and worker logs outside the commit. Verify all data checksums and relative links.
