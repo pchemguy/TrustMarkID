@@ -37,9 +37,10 @@ Branch `feature/005_657ce32-recovery/phase-10-uint64`.
 
 ### Milestone 10.2 — UInt64 review
 
-- [ ] T-068 — Verify UInt64 recovery and report phase 10
+- [x] T-068 — Verify UInt64 recovery and report phase 10
     - Depends on T-067.
     - Review all UInt64 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+    - The [UInt64 review](../UInt64/REVIEW.md) passed independent checks of all 81,920 readings, task history and reproducible reports. [Issue 122](https://github.com/pchemguy/TrustMarkID/issues/122).
 
 ## Phase 11 — ASCII5 recovery
 
