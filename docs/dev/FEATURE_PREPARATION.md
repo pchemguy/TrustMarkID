@@ -26,6 +26,12 @@ Accepted the adapter and development boundaries after checking ModelP, inspectio
 
 Reviewed [FEATURE_ARCHITECTURE.md](FEATURE_ARCHITECTURE.md) `a195db2d25`.
 
+### FDOCS-004 · [#99](https://github.com/pchemguy/TrustMarkID/issues/99)
+
+Accepted the component contracts. Checked each producer, consumer and failure boundary against the format specification. The nullable scalar fits the existing immutable read model and JSON contract.
+
+Reviewed [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) `9f076c8ac0`.
+
 ## Active boundary
 
-Confirm publication and completed closure of FDOCS-003 before FDOCS-004.
+Confirm publication and completed closure of FDOCS-004 before FDOCS-005.
