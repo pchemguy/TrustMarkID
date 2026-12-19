@@ -300,9 +300,9 @@ def test_measured_inspection(
     scheme = got.scheme if got.detected else None
     limit = {Scheme.BCH_3: 3, Scheme.BCH_4: 4, Scheme.BCH_SUPER: 8}.get(scheme)
     stats = (
-        ReadStats(3.0, 2.0, 4.0, 0, limit, 0.0)
+        ReadStats(3.0, 2.0, 4.0, 0, limit, 0.0, 0)
         if limit is not None
-        else ReadStats(3.0, 2.0, 4.0, None, None, None)
+        else ReadStats(3.0, 2.0, 4.0, None, None, None, None)
     )
     model.decode_with_stats.return_value = (got, stats)
     before = source.read_bytes()

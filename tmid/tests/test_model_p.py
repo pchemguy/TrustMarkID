@@ -16,6 +16,11 @@ def adobe(monkeypatch: pytest.MonkeyPatch) -> MagicMock:
     cls = MagicMock()
     cls.Encoding = SimpleNamespace(BCH_SUPER=0, BCH_5=1, BCH_4=2, BCH_3=3)
     monkeypatch.setitem(sys.modules, "trustmark", SimpleNamespace(TrustMark=cls))
+    layer = MagicMock()
+    layer.return_value.encode_binary.return_value = [[0] * 100]
+    monkeypatch.setitem(
+        sys.modules, "trustmark.datalayer", SimpleNamespace(DataLayer=layer)
+    )
     return cls
 
 
@@ -155,11 +160,13 @@ def test_read_stats() -> None:
     from tmid.model_p import ReadStats, _summarize
 
     scores = [(-1.0) ** i * i for i in range(100)]
-    assert _summarize(scores, (3, 8)) == ReadStats(49.5, 9.9, 98.0, 3, 8, 0.375)
-    assert _summarize(scores[::-1], None) == ReadStats(49.5, 9.9, 0.0, None, None, None)
+    assert _summarize(scores, (3, 8, 11)) == ReadStats(49.5, 9.9, 98.0, 3, 8, 0.375, 11)
+    assert _summarize(scores[::-1], None) == ReadStats(
+        49.5, 9.9, 0.0, None, None, None, None
+    )
     # The two reserved version bits do not select the scheme.
     scores[-4:] = [0.0, 0.0, -8.0, -2.5]
-    assert _summarize(scores, (0, 5)).schema_min_abs_logit == 2.5
+    assert _summarize(scores, (0, 5, 0)).schema_min_abs_logit == 2.5
 
 
 @pytest.mark.parametrize("capacity", [8, 5, 4, 3])
@@ -167,7 +174,7 @@ def test_usage_bounds(capacity: int) -> None:
     from tmid.model_p import _summarize
 
     for used in (0, 1, capacity):
-        measured = _summarize([-4.0] * 100, (used, capacity))
+        measured = _summarize([-4.0] * 100, (used, capacity, used))
         assert measured.mean_abs_logit == measured.p10_abs_logit == 4.0
         assert measured.corrected_bits == used
         assert measured.correction_capacity == capacity
@@ -194,10 +201,12 @@ def test_invalid_corrections(corrections: tuple[int, int]) -> None:
     from tmid.model_p import _summarize
 
     with pytest.raises(ValueError, match="correction"):
-        _summarize([1.0] * 100, corrections)
+        _summarize([1.0] * 100, (*corrections, 0))
 
 
-def _mock_scores(adobe: MagicMock, scores: list[float]) -> MagicMock:
+def _mock_scores(
+    adobe: MagicMock, scores: list[float], bits: str = "0" * 40, version: int = 0
+) -> MagicMock:
     impl = adobe.return_value
     head = impl.decoder.decoder
     output = MagicMock(shape=(1, 100))
@@ -207,16 +216,17 @@ def _mock_scores(adobe: MagicMock, scores: list[float]) -> MagicMock:
         assert MODE == "binary"
         hook = head.register_forward_hook.call_args.args[0]
         assert hook(head, (image,), output) is None
-        return ("0" * 40, True, 0)
+        return (bits, True, version)
 
     impl.decode.side_effect = decode
-    state = SimpleNamespace(t=8, errloc=[2, 41])
+    limit = (8, 5, 4, 3)[version]
+    state = SimpleNamespace(t=limit, errloc=[2, 41])
     impl.ecc.raw_payload_split.return_value = (
-        8,
+        limit,
         "",
         "",
         SimpleNamespace(ECCstate=state),
-        0,
+        version,
     )
     return output
 
@@ -231,7 +241,7 @@ def test_single_decode(adobe: MagicMock) -> None:
     with Image.new("RGB", (12, 12)) as im:
         detection, stats = model.decode_with_stats(im)
         assert detection == Detection(True, "0" * 40, Scheme.BCH_SUPER)
-        assert stats == ReadStats(1.04, 1.0, 2.0, 2, 8, 0.25)
+        assert stats == ReadStats(1.04, 1.0, 2.0, 2, 8, 0.25, 48)
         impl.decode.assert_called_once_with(im, MODE="binary")
         impl.ecc.raw_payload_split.assert_called_once_with([0, 1] * 49 + [0, 0])
         register.return_value.remove.assert_called_once_with()
@@ -261,7 +271,9 @@ def test_unavailable_corrections(adobe: MagicMock, flag: bool, version: int) -> 
         None,
         None,
     )
+    assert stats.reencoding_distance is None
     impl.ecc.raw_payload_split.assert_not_called()
+    sys.modules["trustmark.datalayer"].DataLayer.assert_not_called()
 
 
 @pytest.mark.parametrize(
@@ -311,3 +323,62 @@ def test_statistics_failure(adobe: MagicMock, case: str) -> None:
     ):
         ModelP().decode_with_stats(im)
     impl.decoder.decoder.register_forward_hook.return_value.remove.assert_called_once_with()
+
+
+@pytest.mark.parametrize("version,size", [(0, 40), (1, 61), (2, 68), (3, 75)])
+@pytest.mark.parametrize("distance", [0, 2, 11, 96])
+def test_reference_distance(
+    adobe: MagicMock, version: int, size: int, distance: int
+) -> None:
+    # Independent decisions include the two ignored version bits. Use zero
+    # scores to check the strict threshold and a noncanonical payload.
+    bits = "1" + "0" * (size - 1)
+    selector = [version >> 1, version & 1]
+    reference = [1] + [0] * 94 + [1] + [0, 0] + selector
+    scores = [float(b) for b in reference]
+    scores[96:98] = [1.0, 1.0]
+    flips = [0, 95, *range(1, 95)][:distance]
+    for pos in flips:
+        scores[pos] = 1.0 - scores[pos]
+    _mock_scores(adobe, scores, bits, version)
+    factory = sys.modules["trustmark.datalayer"].DataLayer
+    factory.return_value.encode_binary.return_value = [reference]
+    impl = adobe.return_value
+    impl.ecc.raw_payload_split.return_value[3].ECCstate.errloc = []
+    with Image.new("RGB", (8, 8)) as image:
+        result, stats = ModelP().decode_with_stats(image)
+    assert result.bits == bits
+    assert stats.reencoding_distance == distance
+    assert type(stats.reencoding_distance) is int
+    assert stats.corrected_bits == stats.ecc_utilization == 0
+    factory.assert_called_once_with(100, verbose=False, encoding_mode=version)
+    factory.return_value.encode_binary.assert_called_once_with([bits])
+    impl.ecc.encode_binary.assert_not_called()
+    impl.encode.assert_not_called()
+    impl.decode.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    "bits,reference",
+    [
+        ("0" * 39, [0] * 100),
+        ("0" * 41, [0] * 100),
+        ("0" * 39 + "?", [0] * 100),
+        ("0" * 40, [0] * 99),
+        ("0" * 40, [0] * 101),
+        ("0" * 40, [0] * 95 + [0.5] + [0] * 4),
+        ("0" * 40, [1] + [0] * 99),
+        ("0" * 40, [0] * 99 + [1]),
+    ],
+)
+def test_bad_reference(adobe: MagicMock, bits: str, reference: list[float]) -> None:
+    _mock_scores(adobe, [-1.0] * 100, bits)
+    factory = sys.modules["trustmark.datalayer"].DataLayer
+    factory.return_value.encode_binary.return_value = [reference]
+    with (
+        Image.new("RGB", (8, 8)) as image,
+        pytest.raises(ModelError, match="statistics"),
+    ):
+        ModelP().decode_with_stats(image)
+    hook = adobe.return_value.decoder.decoder.register_forward_hook
+    hook.return_value.remove.assert_called_once_with()

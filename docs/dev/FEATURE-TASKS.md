@@ -13,7 +13,7 @@
 
             _Requires T-060._ Exercise known false detections from the replay and valid controls with the real decoder. Verify recorded metadata against an actual Git install and inspect packaging and tool boundaries. Review the dependency and commit 8.1.md with the handoff.
     - [ ] Milestone 8.2 — Re-encoding distance
-        - [ ] T-062 — Measure and expose the protected re-encoding distance
+        - [x] T-062 — Measure and expose the protected re-encoding distance
 
             _Requires T-061._ Implement the nullable distance in the model adapter and both measured commands. Test exact protected positions, all schemes, a disagreement, exclusions, malformed references, hook lifetime, unknown and incompatible packets, plain calls and command output. Retain the existing correction accounting.
         - [ ] T-063 — Verify the installed statistics and document interpretation

@@ -40,18 +40,19 @@ class ReadStats:
     corrected_bits: int | None
     correction_capacity: int | None
     ecc_utilization: float | None
+    reencoding_distance: int | None
 
 
 def _summarize(
-    scores: Sequence[float], corrections: tuple[int, int] | None
+    scores: Sequence[float], bch: tuple[int, int, int] | None
 ) -> ReadStats:
     if len(scores) != 100 or not all(isfinite(x) for x in scores):
         raise ValueError("expected 100 finite decoder scores")
     magnitudes = [abs(x) for x in scores]
-    if corrections is None:
-        used = capacity = utilization = None
+    if bch is None:
+        used = capacity = utilization = distance = None
     else:
-        used, capacity = corrections
+        used, capacity, distance = bch
         if capacity <= 0 or not 0 <= used <= capacity:
             raise ValueError("invalid correction count or capacity")
         utilization = used / capacity
@@ -62,6 +63,7 @@ def _summarize(
         used,
         capacity,
         utilization,
+        distance,
     )
 
 
@@ -85,6 +87,30 @@ _CORRECTION_LIMIT = {
     Scheme.BCH_4: 4,
     Scheme.BCH_3: 3,
 }
+
+
+def _reencoding_distance(
+    packet: list[int], bits: str, scheme: Scheme, version: int
+) -> int:
+    """Count protected decisions that differ from the recovered codeword."""
+    # Adobe pads and truncates inputs. Do not let it repair a malformed response.
+    if len(bits) != scheme.capacity or set(bits) - {"0", "1"}:
+        raise ValueError("invalid recovered binary payload")
+
+    # Keep the active decoder state intact and preserve even incompatible frames.
+    layer = import_module("trustmark.datalayer").DataLayer(
+        100, verbose=False, encoding_mode=version
+    )
+    (encoded,) = layer.encode_binary([bits])
+    if len(encoded) != 100 or any(bit not in (0, 1) for bit in encoded):
+        raise ValueError("invalid re-encoded packet")
+    reference = [int(bit) for bit in encoded]
+    if (
+        reference[: scheme.capacity] != [int(bit) for bit in bits]
+        or reference[-2:] != packet[-2:]
+    ):
+        raise ValueError("re-encoded payload or scheme mismatch")
+    return sum(a != b for a, b in zip(packet[:96], reference[:96], strict=True))
 
 
 class ModelP:
@@ -148,12 +174,14 @@ class ModelP:
             if len(captures) != 1:
                 raise ValueError("expected one decoder output")
             scores = captures[0]
-            corrections = None
+            bch = None
             if result.detected and result.scheme is not None:
-                corrections = self._corrections(scores, result.scheme)
-            return result, _summarize(scores, corrections)
+                bch = self._bch_stats(scores, result.bits, result.scheme)
+            return result, _summarize(scores, bch)
 
-    def _corrections(self, scores: list[float], scheme: Scheme) -> tuple[int, int]:
+    def _bch_stats(
+        self, scores: list[float], bits: str, scheme: Scheme
+    ) -> tuple[int, int, int]:
         # Ask Adobe which decoder handled this packet. Its decoder keys need
         # not match the version bits (notably for BCH_SUPER).
         packet = [int(x > 0) for x in scores]
@@ -166,7 +194,8 @@ class ModelP:
         locations = decoder.ECCstate.errloc
         if len(set(locations)) != len(locations):
             raise ValueError("duplicate BCH error locations")
-        return len(locations), _CORRECTION_LIMIT[scheme]
+        distance = _reencoding_distance(packet, bits, scheme, version)
+        return len(locations), _CORRECTION_LIMIT[scheme], distance
 
     def encode(self, image: Image.Image, bits: str, *, strength: float) -> Image.Image:
         """Validate exact protected length before Adobe can truncate or pad."""
