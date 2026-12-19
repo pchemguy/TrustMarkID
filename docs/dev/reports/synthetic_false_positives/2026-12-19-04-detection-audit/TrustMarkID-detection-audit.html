@@ -58,7 +58,7 @@ summary{cursor:pointer;font-weight:600}code,.mono{font: .86rem/1.5 ui-monospace,
 <noscript>Open cases.md for a static table of all 428 detections. This page needs JavaScript for filtering.</noscript>
 </section>
 <section class="info"><h2>Counting files and sources</h2>
-<p>Adobe detected 208 PNG files and 220 JPEGs. TrustMarkID accepted 11 PNGs and 20 JPEGs. Six sources produced detections in both formats, so 422/10,240 sources (4.121%) had at least one detection. In run 07, source 0165 passed in JPEG and failed the selector check in PNG. None passed in both formats.</p>
+<p>Adobe detected 208 PNG files and 220 JPEGs. TrustMarkID accepted 11 PNGs and 20 JPEGs. Six sources were detected in both formats, yielding 428 - 6 = 422 distinct images. This represents 4.121% of the 10,240 sources. In run 07, source 0165 passed in JPEG and failed the selector check in PNG. None passed in both formats.</p>
 <p><b>Re-encoding distance</b> counts differing positions in the payload and ECC bits after encoding the recovered binary payload under the detected scheme. The 96 positions start at zero. All four version bits are excluded. <b>Capacity</b> is the maximum number of errors the selected BCH scheme is designed to correct. With no original watermark, a distance cannot tell us how many embedded bits were corrupted.</p>
 </section>
 </main>

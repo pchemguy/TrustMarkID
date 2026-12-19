@@ -10,7 +10,7 @@ Start with a report README for the method, results, scripts and reproduction ins
 
 ### Corrected BCH decoder
 
-[04 · Detection audit](2026-12-19-04-detection-audit/README.md) applies the corrected Adobe decoder and TrustMarkID 0.8.0 to each stored model P observation from the independent sets. It reports re-encoding differences, correction limits, rejection reasons and data types. Six sources had detections in both formats.
+[04 · Detection audit](2026-12-19-04-detection-audit/README.md) applies the corrected Adobe decoder and TrustMarkID 0.8.0 to each stored model P observation from the independent sets. It reports re-encoding differences, correction limits, rejection reasons and data types. Six sources were detected in both formats, yielding 428 - 6 = 422 distinct images.
 
 ### Image generation and model observations
 

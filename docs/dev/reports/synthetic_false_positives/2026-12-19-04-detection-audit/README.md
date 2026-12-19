@@ -4,7 +4,7 @@
 
 [All 428 detections](cases.md) · [Searchable HTML](TrustMarkID-detection-audit.html) · [Accepted IDs](#all-31-accepted-identifiers) · [Rejection checks](#why-trustmarkid-rejected-397-detections) · [Report index](../README.md)
 
-**Adobe detected a watermark in 428 of 20,480 unmarked files. TrustMarkID accepted 31 of those detections and rejected 397.** The files represent 10,240 independent sources. Counting a source once if either encoding produced a detection gives **422 detected sources and 31 accepted sources**. Every accepted ID is a false positive.
+**Adobe detected a watermark in 428 of 20,480 unmarked files. TrustMarkID accepted 31 of those detections and rejected 397.** The files represent 10,240 independent sources. Six sources were detected in both formats, yielding 428 - 6 = 422 distinct images. TrustMarkID accepted an ID for 31 distinct images. Every accepted ID is a false positive.
 
 ## Files and sources
 
