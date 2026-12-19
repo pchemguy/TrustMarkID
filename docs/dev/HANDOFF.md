@@ -2,7 +2,7 @@
 
 ## BCH validation and measured inspection
 
-The [dependency review](features/004_99bf92a-bch-validation/8.1.md) passes. Reconcile [milestone 8.1](https://github.com/pchemguy/TrustMarkID/milestone/29) before T-062. The [implementation checklist](FEATURE-TASKS.md) owns Phase 8. Its [specification](FEATURE-SPEC.md) defines the independent 96-bit comparison.
+The [adapter and CLI review](features/004_99bf92a-bch-validation/8.2.md) passes. Verify [milestone 8.2](https://github.com/pchemguy/TrustMarkID/milestone/30) closure before [T-064](FEATURE-TASKS.md). Incorporate into the main owners, verify the complete suite and publish the reviewed phase.
 
 ## Scope and authority
 

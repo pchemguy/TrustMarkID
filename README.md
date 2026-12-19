@@ -165,7 +165,7 @@ tmid read --stats recipient.jpg
 Both commands return `status`, `scheme` and `stats`. Only `read` includes `identifier` and `encoding`. Here is an illustrative result for a compressed copy.
 
 ```json
-{"status":"compatible","scheme":"BCH_SUPER","identifier":"007","encoding":"ASCII6","stats":{"mean_abs_logit":7.1,"p10_abs_logit":2.3,"schema_min_abs_logit":7.4,"corrected_bits":3,"correction_capacity":8,"ecc_utilization":0.375}}
+{"status":"compatible","scheme":"BCH_SUPER","identifier":"007","encoding":"ASCII6","stats":{"mean_abs_logit":7.1,"p10_abs_logit":2.3,"schema_min_abs_logit":7.4,"corrected_bits":3,"correction_capacity":8,"ecc_utilization":0.375,"reencoding_distance":3}}
 ```
 
 A **logit** is the raw, signed score that model P produces for one bit. Before error correction, TrustMark converts each of the 100 decoder scores to `1` if it is positive and `0` otherwise.
@@ -178,6 +178,15 @@ A **logit** is the raw, signed score that model P produces for one bit. Before e
 | `corrected_bits` | Number of bits the BCH decoder corrected in the 96 payload and ECC bits, including any correction to the protected prefix. |
 | `correction_capacity` | Maximum number of bit errors the detected scheme can correct. |
 | `ecc_utilization` | Fraction of the limit used. Three corrections out of eight give 0.375, or 37.5%. |
+| `reencoding_distance` | Number of positions that differ between the 96 observed payload and ECC bits and the 96 bits regenerated from the recovered binary payload. |
+
+### Interpreting re-encoding distance
+
+TrustMarkID takes the hard bit decisions from the same model pass that produced the result. It runs Adobe’s binary encoder on the entire recovered payload under the detected scheme, keeping the prefix, identifier, end bit and padding exactly as recovered. It compares the two packets bit by bit, excluding all four version bits. This Hamming distance ranges from 0 to 96. No image is rewritten and no second model pass is needed.
+
+For example, if one payload bit and two ECC bits differ, `reencoding_distance` is 3. A consistent BCH correction also reports `corrected_bits` of 3. The two numbers are computed independently. A mismatch flags an inconsistency and leaves the reported status unchanged. Zero distance means the observed protected bits already match the regenerated packet. Even a perfect match can occur on an [unmarked image](docs/dev/reports/synthetic_false_positives/2026-12-19-03-bch-validation/README.md) or for a different ID.
+
+### ECC schemes and capacity
 
 In each 100-bit TrustMark watermark, the payload and ECC bits always add up to 96. The ECC-protected payload contains the [four-bit prefix](#trustmarkid-data-type-tags) and the identifier field. Subtract the two scheme bits and two type bits from payload capacity to get identifier capacity.
 
@@ -198,7 +207,7 @@ This comparison detects a changed selector when the protected copy is intact. It
 
 Larger absolute scores indicate stronger model preferences. These measurements cannot give a probability that the ID is correct.
 
-A successful BCH decode with a known scheme reports correction use even when the selectors disagree or the payload is otherwise incompatible. With no detection or an unknown scheme, `scheme` and the three correction fields are `null`. The signal measurements remain available. A measured zero means no corrections were needed.
+A successful BCH decode with a known scheme reports all four BCH measurements even when the selectors disagree or the payload is otherwise incompatible. With no detection or an unknown scheme, `scheme`, `corrected_bits`, `correction_capacity`, `ecc_utilization` and `reencoding_distance` are `null`. The three signal measurements remain available.
 
 A completed `check --stats` exits 0. If `read --stats` cannot return an ID, it emits the JSON record with null ID and encoding and exits 1. Errors exit 2 or 3 with a diagnostic on standard error and no JSON. Measurement uses the current Adobe decoder internals in the same inference. A missing or malformed measurement causes a processing error.
 
