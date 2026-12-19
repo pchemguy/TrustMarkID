@@ -1,0 +1,26 @@
+{
+  "adobe": {
+    "released": "4a1a3ce97b3f81bb00b73bed4512038171508f87",
+    "corrected": "4c60b9fdb4125fca3001f0803e6890a6b55371ac"
+  },
+  "results": {
+    "01-fixed-seed": {
+      "files": 2048,
+      "released_detections": 62,
+      "released_accepted": 5,
+      "corrected_detections": 55,
+      "corrected_accepted": 5,
+      "data alignment padding changed": 6,
+      "two roots required, none found": 1
+    },
+    "02-independent-seeds": {
+      "files": 20480,
+      "released_detections": 513,
+      "released_accepted": 35,
+      "corrected_detections": 428,
+      "corrected_accepted": 31,
+      "data alignment padding changed": 66,
+      "two roots required, none found": 19
+    }
+  }
+}

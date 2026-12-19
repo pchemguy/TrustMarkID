@@ -11,6 +11,8 @@ Start with a report README for the method, results, scripts and reproduction ins
 | [01 · Fixed seed](2026-12-19-01-fixed-seed/README.md) | Does regenerating and decoding the same images change the result? | 1,024 | 62/2,048 (3.03%) per run | 5/2,048 (0.24%) per run |
 | [02 · Independent seeds](2026-12-19-02-independent-seeds/README.md) | How much do results vary across ten disjoint image sets? | 10,240 | 513/20,480 (2.50%) | 35/20,480 (0.17%) |
 
+The [BCH validation report](2026-12-19-03-bch-validation/README.md) replays the stored decisions with two Adobe revisions. The corrected decoder retained 428 detections and 31 accepted IDs across the independent files. This comparison uses the same samples and adds no observations to the table.
+
 The ten fixed-seed runs returned byte-identical reading logs. All 62 payloads and five accepted IDs recurred on the same files. Four source images accounted for the five false IDs. The PNG and JPEG versions of source 0973 produced different accepted ASCII7 IDs.
 
 In the independent experiment, each set contributed 1,024 new sources. Each set yielded 37 to 64 Adobe detections and 2 to 6 accepted IDs. The reported totals exclude the fixed set. A source is counted once in the source analysis even if both formats produce a detection. TrustMarkID accepted at least one format for 35/10,240 (0.34%) independent sources.
