@@ -119,9 +119,10 @@ Branch `feature/005_657ce32-recovery/phase-13-ascii7`.
     - Run ASCII7 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_SUPER.
     - Verified [ten ASCII7 blocks](../ASCII7/BCH_SUPER/), 20,480 packet replays, 9,028 correct results, 7 wrong IDs reproduced, 111 incompatible and 11,334 undetected. [Issue 133](https://github.com/pchemguy/TrustMarkID/issues/133).
 
-- [ ] T-080 — Measure ASCII7 with BCH_5
+- [x] T-080 — Measure ASCII7 with BCH_5
     - Depends on T-079.
     - Run ASCII7 with BCH_5 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_5.
+    - Verified [ten ASCII7 blocks](../ASCII7/BCH_5/), 20,480 packet replays, 8,313 correct results, 13 wrong IDs reproduced, 159 incompatible and 11,995 undetected. [Issue 134](https://github.com/pchemguy/TrustMarkID/issues/134).
 
 - [ ] T-081 — Measure ASCII7 with BCH_4
     - Depends on T-080.
