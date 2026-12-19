@@ -30,9 +30,10 @@ Branch `feature/005_657ce32-recovery/phase-10-uint64`.
 
 ### Milestone 10.1 — UInt64 results
 
-- [ ] T-067 — Measure UInt64 with BCH_4 and report UInt64 outcomes
+- [x] T-067 — Measure UInt64 with BCH_4 and report UInt64 outcomes
     - Depends on T-066.
     - Run UInt64 with BCH_4 on 10,240 sources (81,920 reads). Save verified blocks and audit evidence under UInt64/BCH_4. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+    - Verified [ten UInt64 blocks](../UInt64/BCH_4/), 81,920 packet replays, 31,822 correct results, 158 wrong IDs reproduced, 872 incompatible and 49,068 undetected. [Issue 121](https://github.com/pchemguy/TrustMarkID/issues/121). The [type report](../UInt64/README.md) covers all 81,920 files. Source pairing, filter tables, wrong IDs, checksums, tests and lint passed.
 
 ### Milestone 10.2 — UInt64 review
 
