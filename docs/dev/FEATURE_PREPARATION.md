@@ -20,6 +20,12 @@ Accepted under the delegated brief decision. The archived replay establishes obs
 
 Reviewed [FEATURE.md](FEATURE.md) `2941879a1d`.
 
+### FDOCS-003 · [#98](https://github.com/pchemguy/TrustMarkID/issues/98)
+
+Accepted the adapter and development boundaries after checking ModelP, inspection, CLI serialization and the upstream data layer. The isolated encoder preserves correction state and excludes image writes.
+
+Reviewed [FEATURE_ARCHITECTURE.md](FEATURE_ARCHITECTURE.md) `a195db2d25`.
+
 ## Active boundary
 
-Confirm publication and completed closure of FDOCS-002 before FDOCS-003.
+Confirm publication and completed closure of FDOCS-003 before FDOCS-004.
