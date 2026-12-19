@@ -19,9 +19,10 @@ Branch `feature/005_657ce32-recovery/phase-9-uint36`.
 
 ### Milestone 9.2 — UInt36 review
 
-- [ ] T-066 — Verify UInt36 recovery and report phase 9
+- [x] T-066 — Verify UInt36 recovery and report phase 9
     - Depends on T-065.
     - Review all UInt36 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+    - The [UInt36 review](../UInt36/REVIEW.md) passed independent checks of all 81,920 readings, task history and reproducible reports. [Issue 120](https://github.com/pchemguy/TrustMarkID/issues/120).
 
 ## Phase 10 — UInt64 recovery
 
