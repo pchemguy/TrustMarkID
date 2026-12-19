@@ -1,0 +1,3 @@
+# Execution checklist review
+
+**Ready.** The [checklist](FEATURE-TASKS.md) has five type phases, ten milestones, 14 scheme tasks and five review tasks. T-065 through T-083 are distinct and follow the completed product T-064. Each type has a single delivery milestone, so the last scheme task carries its report and handoff. Each subsequent review milestone has one task. T-083 owns the combined report. No other task may count an additional read as primary evidence. Checked the dependency chain, phase branch allocation and the 2 × 1 plus 3 × 4 scheme matrix against the plan. The only shared runner work belongs to T-065 and the combined analysis belongs to T-083.

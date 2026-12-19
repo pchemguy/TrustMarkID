@@ -51,3 +51,9 @@ Reviewed Git blobs [FEATURE-PLAN.md](FEATURE-PLAN.md) 69de8c1d74 · [FEATURE-PLA
 Accepted layout in the experiment plan. The tool and report roots are disjoint from package inputs and the product task hierarchy. The top-level product handoff remains unchanged.
 
 Reviewed Git blobs [FEATURE-PLAN.md](FEATURE-PLAN.md) f71b203c66 · [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) 1e889b4515.
+
+### FDOCS-008 · [#117](https://github.com/pchemguy/TrustMarkID/issues/117)
+
+Accepted 19 ordered tasks with 14 independent measurement boundaries. Confirmed unique numbering, folded type-level reviews and a single final analysis owner. Full autonomous scope includes package QC and all five phases.
+
+Reviewed Git blobs [FEATURE-TASKS.md](FEATURE-TASKS.md) 2c66c18fe7 · [FEATURE-TASKS-REVIEW-REPORT.md](FEATURE-TASKS-REVIEW-REPORT.md) fe1952486e.
