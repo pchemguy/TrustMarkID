@@ -44,6 +44,12 @@ Accepted one bounded Phase 8 with sequential dependency and inspection milestone
 
 Reviewed [FEATURE-PLAN.md](FEATURE-PLAN.md) `ae8ca03000`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `29324b1380`.
 
+### FDOCS-007 · [#102](https://github.com/pchemguy/TrustMarkID/issues/102)
+
+Accepted existing layout with explicit placement of the provenance tool and the packet comparison. Combined review covers both consumers, packaging boundaries and the campaign archive.
+
+Reviewed [FEATURE-PLAN.md](FEATURE-PLAN.md) `c45e7da11d`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `a7cf64ac69`.
+
 ## Active boundary
 
-Confirm publication and completed closure of FDOCS-006 before FDOCS-007.
+Confirm publication and completed closure of FDOCS-007 before FDOCS-008.
