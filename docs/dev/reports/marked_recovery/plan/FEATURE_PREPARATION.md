@@ -1,0 +1,17 @@
+# Recovery experiment preparation
+
+Campaign `005_657ce32` starts at [main 657ce32](https://github.com/pchemguy/TrustMarkID/commit/657ce3241163dd647fc9f8308ca4c1315d511a21). The maintainer requests autonomous planning, execution, verification, five per-type reports and final analysis, covering all checkpoints through publication. One strict pass. No product integration, version change, release, or tag. The selected matrix has 409,600 reads. Each text type uses the same 2,560 sources per scheme. The experiment reuses the source set from [the unmarked study](../../synthetic_false_positives/2026-12-19-07-unmarked-jpeg-series/README.md).
+
+## Ownership
+
+[Preparation checklist](FEATURE_DOCS_TASKS.md) and [milestone 32](https://github.com/pchemguy/TrustMarkID/milestone/32) cover nine ordered planning tasks. [Handoff](HANDOFF.md) identifies the execution boundary. The experiment retains its own design, checks and task checklist here. No checkboxes, behavior, or guidance transfer to the product documents. The maintainer delegates design decisions within the confirmed workload, including QC, integration of the standalone reports and phase transitions.
+
+Preparation uses `design-docs/005_657ce32-recovery` from and into `main`. Delivery uses `feature/005_657ce32-recovery/campaign` from the verified planning merge. Each child branch under `feature/005_657ce32-recovery/` starts at the campaign tip and merges back after review. The final report and experiment tools return to `main` together. All integrations preserve both parents.
+
+The [project](../../../PROJECT.md), [architecture](../../../ARCHITECTURE.md), [components](../../../DECOMPOSITION.md), [specification](../../../SPEC.md), [payload](../../../spec/PAYLOAD.md), [plan](../../../PLAN.md), [layout](../../../layout.md), [tasks](../../../TASKS.md) and [preparation evidence](../../../DOCS_PREPARATION.md) remain the accepted product baseline. Experiment phase and task numbers start after Phase 8 and T-064. [Report 06](../../synthetic_false_positives/2026-12-19-06-marked-recovery/README.md) informs the analysis. Its measurements do not enter the new sample.
+
+## Decisions and evidence
+
+### FDOCS-001 · [#110](https://github.com/pchemguy/TrustMarkID/issues/110)
+
+Verified clean published main, the integrated predecessor branches and the closed Phase 8 milestone. The preparation milestone and all nine unique task markers and native associations passed readback before the first branch write. Reuse repository provenance and model controls. Keep this campaign and its handoff under the experiment report directory.
