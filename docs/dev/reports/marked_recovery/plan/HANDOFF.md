@@ -1,7 +1,7 @@
 # Matched recovery experiment · 005_657ce32
 
-The planning pass covers all five types and the final analysis.
+Experiment plan ready on `design-docs/005_657ce32-recovery`.
 
-Check [preparation tasks](FEATURE_DOCS_TASKS.md) for whole-package QC, then verify the preparation merge and milestone closure. Do not begin the first [experiment task](FEATURE-TASKS.md) before tracking readback.
+Verify the two-parent planning merge into main and closure of [milestone 32](https://github.com/pchemguy/TrustMarkID/milestone/32). Then establish `feature/005_657ce32-recovery/campaign`, verify Phase 9 associations and follow [T-065](FEATURE-TASKS.md).
 
 See [planning records](FEATURE_PREPARATION.md) for branch ownership and delegated scope. Reconcile the GitHub issue, milestone, published commits and checklist before resuming. Reuse verified outputs only. Retain all product files and tags. Stop after the standalone experiment has been merged, verified and published.
