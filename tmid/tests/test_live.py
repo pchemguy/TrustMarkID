@@ -453,3 +453,38 @@ def test_installed_stats(
             assert stats["corrected_bits"] == differences
             assert stats["correction_capacity"] == 8
             assert stats["ecc_utilization"] == differences / 8
+
+
+
+def test_adobe_bch_validation() -> None:
+    """Reject unmarked controls that triggered invalid BCH successes."""
+    import numpy as np
+    from trustmark.datalayer import DataLayer
+
+    # The protected 96 bits come from the BCH validation report. Only the
+    # low two version bits select the decoder. All four reads used BCH_3.
+    invalid = (
+        # Independent run 1, 0681.png (data alignment padding changed).
+        "111110000110001110100011100000000111001000000111"
+        "100101100000000011001111001000110101110000101100",
+        # Independent run 3, 0769.jpg (two roots required, none found).
+        "111110011010010010100111010111011111010001001001"
+        "110011110000101011111110001011111111100101100100",
+        # Independent run 6, 0428.png (two roots required, none found).
+        "111110000011110111111010010111101111001100010101"
+        "100011100000101111011100001110010101110000101000",
+        # Independent run 7, 0132.jpg (two roots required, none found).
+        "110000001111001100110111110000001110010100011101"
+        "101111010010111111000011011110000011100011110110",
+    )
+    decoder = DataLayer(100, verbose=False, encoding_mode=3)
+    packets = np.array([[int(c) for c in raw + "0011"] for raw in invalid])
+    results = decoder.decode_bitstream(packets, MODE="binary")
+    assert [(flag, mode) for _, flag, mode in results] == [(False, 3)] * 4
+
+    # A blanket rejection of an unaligned message would lose real marks.
+    for mode, size in enumerate((40, 61, 68, 75)):
+        data = "1" * size
+        packet = DataLayer(100, False, mode).encode_binary([data])
+        packet[0, [0, 95]] = 1 - packet[0, [0, 95]]
+        assert decoder.decode_bitstream(packet, MODE="binary") == [(data, True, mode)]
