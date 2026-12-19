@@ -2,7 +2,7 @@
 
 ## BCH validation and measured inspection
 
-[Preparation](FEATURE_PREPARATION.md) controls document completion. [Phase 8 tasks](FEATURE-TASKS.md) own T-060 through T-064. Complete the package review and verified documentation merge before activation.
+[Package review](FEATURE-QC-REPORT.md) passes. Verify preparation publication and [milestone 28](https://github.com/pchemguy/TrustMarkID/milestone/28) closure after integration. Reconcile the label, all three milestones and all five issues for [Phase 8](FEATURE-TASKS.md) before implementation.
 
 ## Scope and authority
 

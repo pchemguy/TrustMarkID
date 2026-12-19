@@ -56,6 +56,12 @@ Accepted the task inventory after confirming ID uniqueness, dependency order and
 
 Reviewed [FEATURE-TASKS.md](FEATURE-TASKS.md) `30d6739a6c`, [FEATURE-TASKS-REVIEW-REPORT.md](FEATURE-TASKS-REVIEW-REPORT.md) `18c2a4c78c`.
 
+### FDOCS-009 · [#104](https://github.com/pchemguy/TrustMarkID/issues/104)
+
+Package review passed. Verified scope, links, issue and document provenance, preparation order and all five pending implementation tasks. Publication, integration and phase readiness are independent checks.
+
+Reviewed [FEATURE-QC-REPORT.md](FEATURE-QC-REPORT.md) `1a211902fe`.
+
 ## Active boundary
 
-Confirm publication and completed closure of FDOCS-008 before FDOCS-009.
+Verify publication and issue closure, integrate the accepted package on main, then reconcile the preparation milestone. Activate Phase 8 separately.
