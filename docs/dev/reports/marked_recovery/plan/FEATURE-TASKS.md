@@ -86,9 +86,10 @@ Branch `feature/005_657ce32-recovery/phase-12-ascii6`.
     - Run ASCII6 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_SUPER.
     - Verified [ten ASCII6 blocks](../ASCII6/BCH_SUPER/), 20,480 packet replays, 9,063 correct results, 6 wrong IDs reproduced, 103 incompatible and 11,308 undetected. [Issue 128](https://github.com/pchemguy/TrustMarkID/issues/128).
 
-- [ ] T-075 — Measure ASCII6 with BCH_5
+- [x] T-075 — Measure ASCII6 with BCH_5
     - Depends on T-074.
     - Run ASCII6 with BCH_5 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_5.
+    - Verified [ten ASCII6 blocks](../ASCII6/BCH_5/), 20,480 packet replays, 8,239 correct results, 11 wrong IDs reproduced, 185 incompatible and 12,045 undetected. [Issue 129](https://github.com/pchemguy/TrustMarkID/issues/129).
 
 - [ ] T-076 — Measure ASCII6 with BCH_4
     - Depends on T-075.
