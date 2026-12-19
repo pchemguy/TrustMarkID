@@ -4,14 +4,16 @@ Use `tmid` to mark an image with a short identifier, check for a watermark, read
 
 ## Installation
 
-From the repository root, use Python 3.11 or newer.
+Use Python 3.11 or newer and Git. Run these commands from the repository root in a clean Python environment.
 
 ```console
 python -m pip install .
 tmid --help
 ```
 
-Installation brings in Pillow, TrustMark and its PyTorch dependencies. The first image operation may download Adobe weights. Previewing an ID requires neither weights nor a real image.
+The package installs Pillow, PyTorch dependencies and Adobe TrustMark from [Git revision 4c60b9fdb4](https://github.com/adobe/trustmark/commit/4c60b9fdb4125fca3001f0803e6890a6b55371ac). This revision includes [Adobe’s BCH validation fix](https://github.com/adobe/trustmark/commit/d513671a8f22d89fd943ce39da6baff787a5ac45). Several builds identify themselves as `0.9.2`. Use [the experiment recorder](tools/README.md#recording-the-installed-trustmark-revision) to verify the installed Git revision or to test Adobe’s `main` branch.
+
+The first image operation may download Adobe weights. Previewing an ID requires neither weights nor a real image.
 
 ## Previewing the stored ID
 

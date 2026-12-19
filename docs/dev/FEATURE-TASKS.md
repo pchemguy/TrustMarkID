@@ -6,7 +6,7 @@
 
 - [ ] Phase 8 — BCH validation
     - [ ] Milestone 8.1 — Adobe dependency
-        - [ ] T-060 — Pin Adobe TrustMark and record experiment revisions
+        - [x] T-060 — Pin Adobe TrustMark and record experiment revisions
 
             _Requires T-059._ Declare the tested Adobe Git revision and subdirectory, enable building the direct requirement, and add the experiment record utility. Test wheel metadata, full Git identity, rejection of ambiguous sources, side effects and script status. Document installation and experiment usage.
         - [ ] T-061 — Verify corrected BCH decoding and review provenance

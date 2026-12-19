@@ -1,5 +1,29 @@
 # Development tools
 
+## Recording the installed TrustMark revision
+
+Run [record_trustmark.py](record_trustmark.py) before each experiment that uses Adobe TrustMark. Keep the resulting JSON alongside the measurements. The tool requires Python 3.11 or newer and a non-editable Git installation of Adobe’s Python package. It reads the installation record locally with the standard library. It does not load the model or contact GitHub.
+
+From the repository root, choose a new output path in an existing directory. The first command only records the environment. The second also launches your own experiment script with the same Python interpreter, current directory and remaining arguments.
+
+```console
+python tools/record_trustmark.py trustmark.json
+python tools/record_trustmark.py run-01.json experiment.py --seed 17
+```
+
+The JSON stores the package `version`, the full installed `commit_id` and the `requested_revision` (null if unspecified). A branch name can resolve to a different commit on the next install. The commit ID identifies the source used for this run. URLs and script arguments stay out of the record. An existing file, missing Git metadata, unknown origin or write error stops the launch. The tool keeps the record and forwards the child’s exit status even if the experiment fails. Use the same installation throughout the run.
+
+### Testing Adobe main
+
+The project pins a tested revision. To study the current branch head, start with a separate environment containing the [normal installation](../README.md#installation). With Git on PATH, replace only TrustMark for the experiment. Force a fresh install because different revisions can share a package version.
+
+```console
+python -m pip install --force-reinstall --no-deps "trustmark @ git+https://github.com/adobe/trustmark.git@main#subdirectory=python"
+python tools/record_trustmark.py main-run.json
+```
+
+To repeat a run, replace `main` in the install command with the recorded 40-character `commit_id`. The override assumes the installed dependencies still satisfy that revision. Retain the exact inputs, model variant, package environment and seeds with the experiment. The Git revision alone cannot reproduce model output.
+
 ## Generating unmarked controls
 
 Use [generate_unmarked.py](generate_unmarked.py) to test for false detections on images that have never been watermarked. It draws 1,024 synthetic 512 × 512 RGB images and saves each source twice, as a lossless PNG and as a JPEG at quality 75 with 4:2:0 chroma subsampling. Both encodings use the same source pixels. Generation runs offline and requires no input images, TrustMark installation or model weights.
