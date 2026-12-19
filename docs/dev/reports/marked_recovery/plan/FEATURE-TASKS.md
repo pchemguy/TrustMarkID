@@ -48,27 +48,32 @@ Branch `feature/005_657ce32-recovery/phase-11-ascii5`.
 
 ### Milestone 11.1 — ASCII5 results
 
-- [ ] T-069 — Measure ASCII5 with BCH_SUPER
+- [x] T-069 — Measure ASCII5 with BCH_SUPER
     - Depends on T-068.
     - Run ASCII5 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_SUPER.
+    - Verified [ten ASCII5 blocks](../ASCII5/BCH_SUPER/), 20,480 packet replays, 9,134 correct results, 4 wrong IDs reproduced, 116 incompatible and 11,226 undetected. [Issue 123](https://github.com/pchemguy/TrustMarkID/issues/123).
 
-- [ ] T-070 — Measure ASCII5 with BCH_5
+- [x] T-070 — Measure ASCII5 with BCH_5
     - Depends on T-069.
     - Run ASCII5 with BCH_5 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_5.
+    - Verified [ten ASCII5 blocks](../ASCII5/BCH_5/), 20,480 packet replays, 8,316 correct results, 15 wrong IDs reproduced, 202 incompatible and 11,947 undetected. [Issue 124](https://github.com/pchemguy/TrustMarkID/issues/124).
 
-- [ ] T-071 — Measure ASCII5 with BCH_4
+- [x] T-071 — Measure ASCII5 with BCH_4
     - Depends on T-070.
     - Run ASCII5 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_4.
+    - Verified [ten ASCII5 blocks](../ASCII5/BCH_4/), 20,480 packet replays, 7,955 correct results, 37 wrong IDs reproduced, 221 incompatible and 12,267 undetected. [Issue 125](https://github.com/pchemguy/TrustMarkID/issues/125).
 
-- [ ] T-072 — Measure ASCII5 with BCH_3 and report ASCII5 outcomes
+- [x] T-072 — Measure ASCII5 with BCH_3 and report ASCII5 outcomes
     - Depends on T-071.
     - Run ASCII5 with BCH_3 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_3. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+    - Verified [ten ASCII5 blocks](../ASCII5/BCH_3/), 20,480 packet replays, 7,555 correct results, 200 wrong IDs reproduced, 405 incompatible and 12,320 undetected. [Issue 126](https://github.com/pchemguy/TrustMarkID/issues/126). The [type report](../ASCII5/README.md) covers all 81,920 files. Source pairing, filter tables, wrong IDs, checksums, tests and lint passed.
 
 ### Milestone 11.2 — ASCII5 review
 
-- [ ] T-073 — Verify ASCII5 recovery and report phase 11
+- [x] T-073 — Verify ASCII5 recovery and report phase 11
     - Depends on T-072.
     - Review all ASCII5 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+    - The [ASCII5 review](../ASCII5/REVIEW.md) passed independent checks of all 81,920 readings, task history and reproducible reports. [Issue 127](https://github.com/pchemguy/TrustMarkID/issues/127).
 
 ## Phase 12 — ASCII6 recovery
 
