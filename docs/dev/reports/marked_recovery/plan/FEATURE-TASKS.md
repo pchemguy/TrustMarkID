@@ -12,9 +12,10 @@ Branch `feature/005_657ce32-recovery/phase-9-uint36`.
 
 ### Milestone 9.1 — UInt36 results
 
-- [ ] T-065 — Measure UInt36 with BCH_SUPER and report UInt36 outcomes
+- [x] T-065 — Measure UInt36 with BCH_SUPER and report UInt36 outcomes
     - Depends on T-064.
     - Implement and test the restartable experiment runner, replay and per-type analysis under tools/recovery. Document the commands and outputs. Run UInt36 with BCH_SUPER on 10,240 sources (81,920 reads). Save verified blocks and audit evidence under UInt36/BCH_SUPER. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+    - Verified [ten UInt36 blocks](../UInt36/BCH_SUPER/), 81,920 packet replays, 36,298 correct results, 29 wrong IDs reproduced, 442 incompatible and 45,151 undetected. [Issue 119](https://github.com/pchemguy/TrustMarkID/issues/119). The [type report](../UInt36/README.md) covers all 81,920 files. Source pairing, filter tables, wrong IDs, checksums, tests and lint passed.
 
 ### Milestone 9.2 — UInt36 review
 
