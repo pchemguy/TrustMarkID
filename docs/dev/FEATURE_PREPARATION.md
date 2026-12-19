@@ -32,6 +32,12 @@ Accepted the component contracts. Checked each producer, consumer and failure bo
 
 Reviewed [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) `9f076c8ac0`.
 
+### FDOCS-005 · [#100](https://github.com/pchemguy/TrustMarkID/issues/100)
+
+Accepted the specification and passing review under delegated authority. Checked the seven-field JSON shape, nulls, unbounded-by-capacity distance, error precedence and reproducibility requirements against Adobe and the existing command contract.
+
+Reviewed [FEATURE-SPEC.md](FEATURE-SPEC.md) `bcea2ff283`, [FEATURE-SPEC-REVIEW-REPORT.md](FEATURE-SPEC-REVIEW-REPORT.md) `12f6d73ba8`.
+
 ## Active boundary
 
-Confirm publication and completed closure of FDOCS-004 before FDOCS-005.
+Confirm publication and completed closure of FDOCS-005 before FDOCS-006.
