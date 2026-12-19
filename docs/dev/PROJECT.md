@@ -11,7 +11,9 @@ TrustMarkID lets people who distribute images mark each copy with a short identi
 | `embed IMAGE ID -o OUTPUT` | Save a marked copy. Reopen it and verify both the selected data type and the normalized identifier before reporting success. |
 | `remove IMAGE -o OUTPUT` | Attempt removal on a copy. Reopen the saved file and report whether a model P watermark is still detectable. |
 
-Use `--stats` with `check` or `read` to compare the model's bit decisions and error correction across copies. Both commands report a single JSON record with the classification and [six measurements](SPEC.md#statistics-fields). Only `read` can return the ID. These measurements cannot establish that a recovered ID is correct.
+Use `--stats` with `check` or `read` to compare the model's bit decisions and error correction across copies. Both commands report a single JSON record with the classification and [seven measurements](SPEC.md#statistics-fields), including the distance between the observed protected bits and the codeword for the recovered payload. Only `read` can return the ID. These measurements cannot establish that a recovered ID is correct.
+
+Use [the tested Adobe revision](SPEC.md#model-boundary) for every image operation. Record the installed Git commit with each TrustMark experiment so results can be reproduced even when package versions coincide.
 
 Keep the source file unchanged. Report processing failures, such as an unreadable image, separately from detection outcomes.
 

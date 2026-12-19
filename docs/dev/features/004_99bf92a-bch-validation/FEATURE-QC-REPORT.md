@@ -1,5 +1,7 @@
 # BCH validation package review
 
+**Campaign evidence.** The [archive index](README.md) identifies the current owners.
+
 **Pass for documentation integration.** Verified the [brief](FEATURE.md), [architecture](FEATURE_ARCHITECTURE.md), [components](FEATURE_DECOMPOSITION.md), [contract](FEATURE-SPEC.md), [plan and layout](FEATURE-PLAN.md) and [task inventory](FEATURE-TASKS.md). The [contract review](FEATURE-SPEC-REVIEW-REPORT.md), [strategy and layout review](FEATURE-PLAN-REVIEW-REPORT.md) and [task review](FEATURE-TASKS-REVIEW-REPORT.md) pass. [Preparation evidence](FEATURE_PREPARATION.md) records authority and provenance.
 
 | Acceptance question | Verified design | Execution |

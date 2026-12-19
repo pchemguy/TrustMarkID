@@ -153,7 +153,11 @@ def test_installed_stats_options(
             capture_output=True,
             check=True,
         )
-        assert ("--stats" in help_result.stdout) == (verb in ("check", "read"))
+        measured = verb in ("check", "read")
+        assert ("--stats" in help_result.stdout) == measured
+        assert (
+            "re-encoding distance" in " ".join(help_result.stdout.split())
+        ) == measured
         assert not help_result.stderr
     for argv, code, needle in [
         (["check", "--stats", "missing.png"], 3, "missing.png"),

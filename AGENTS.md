@@ -54,6 +54,6 @@ TrustMarkID wraps Adobe TrustMark model P. See the [brief](docs/dev/PROJECT.md),
 
 Document the current feature set and design directly. Keep development records separate from product guidance. Verify the [`sstt` prefix](docs/dev/spec/PAYLOAD.md#framing) against independent vectors for every ECC scheme. Keep integer width tied to the detected scheme.
 
-Keep `--stats` opt-in. When changing TrustMark or PyTorch versions, use the live tests in `tmid/tests/test_live.py` to verify score capture and BCH correction counts for all four schemes.
+Keep `--stats` opt-in. When changing TrustMark or PyTorch versions, use the live tests in `tmid/tests/test_live.py` to verify score capture and BCH correction counts for all four schemes. Before each TrustMark experiment, [record the installed Git commit](tools/README.md#recording-the-installed-trustmark-revision) with the run results.
 
 Use the GitHub connector for supported operations and the GitHub API or CLI with a separately configured token for the rest. Keep credentials out of repository files and logs. Publish a tagged GitHub release with notes after each verified, integrated implementation phase.

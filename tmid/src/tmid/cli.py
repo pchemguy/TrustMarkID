@@ -36,7 +36,7 @@ def _parser() -> argparse.ArgumentParser:
         command.add_argument(
             "--stats",
             action="store_true",
-            help="report the result, signal magnitudes and BCH correction use as JSON",
+            help="show re-encoding distance, BCH corrections and scores as JSON",
         )
     embed = commands.add_parser(
         "embed", allow_abbrev=False, help="embed an ID in a new PNG or JPEG"

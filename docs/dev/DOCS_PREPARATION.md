@@ -32,4 +32,6 @@ The [documentation milestone](https://github.com/pchemguy/TrustMarkID/milestone/
 | [DOCS-008](https://github.com/pchemguy/TrustMarkID/issues/8) | Implementation tasks | [c5d9596b](https://github.com/pchemguy/TrustMarkID/commit/c5d9596bc6d87dfe2251f7911562506cc01b9d51) |
 | [DOCS-009](https://github.com/pchemguy/TrustMarkID/issues/9) | Package review | [1dfeaf5c](https://github.com/pchemguy/TrustMarkID/commit/1dfeaf5cd1ba468ea66811fa4f290aeb8b60d2bb) |
 
+The [BCH validation campaign](features/004_99bf92a-bch-validation/README.md) covers the Adobe revision, experiment provenance and measured distance. [Its decision record](features/004_99bf92a-bch-validation/FEATURE_PREPARATION.md) identifies the accepted scope and verification inputs.
+
 The [feature records](features/) identify the owners and checks for each campaign. The governing documents above define the supported behavior.

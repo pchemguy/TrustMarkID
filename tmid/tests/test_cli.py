@@ -472,6 +472,7 @@ def test_stats_json(
         corrected_bits=3 if limit else None,
         correction_capacity=limit,
         ecc_utilization=3 / limit if limit else None,
+        reencoding_distance=11 if limit else None,
     )
     result = ops.Identifier(Kind[kind], value) if kind else ops.InspectionStatus(status)
     measured = MagicMock(return_value=(result, scheme, ReadStats(**fields)))
@@ -521,7 +522,10 @@ def test_selector_mismatch(
     got = Detection(True, bits, scheme)
     model = factory.return_value
     model.decode.return_value = got
-    model.decode_with_stats.return_value = got, ReadStats(8, 3, 2, 1, limit, 1 / limit)
+    model.decode_with_stats.return_value = (
+        got,
+        ReadStats(8, 3, 2, 1, limit, 1 / limit, 1),
+    )
     read = verb == "read"
     assert main([verb, str(path)]) == int(read)
     assert capsys.readouterr() == (
@@ -533,6 +537,7 @@ def test_selector_mismatch(
     record = json.loads(out)
     assert record["status"] == "incompatible" and record["scheme"] == scheme.name
     assert record["stats"]["ecc_utilization"] == 1 / limit
+    assert record["stats"]["reencoding_distance"] == 1
     if read:
         assert record["identifier"] is None and record["encoding"] is None
     else:

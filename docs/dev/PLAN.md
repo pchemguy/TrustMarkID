@@ -50,9 +50,9 @@ Measure a single inference and compare the reported results with independent dec
 
 | Milestone | Integrated outcome and exit evidence |
 | --- | --- |
-| **5.1 · Decoder measurements** | Verify the six [statistics fields](SPEC.md#statistics-fields) on independent score vectors and real model P reads. Observe exactly one inference. Test correction counts across all four schemes, unknown and absent detections, malformed captures, repeated calls and hook cleanup. Confirm ordinary decoding works without instrumentation. |
+| **5.1 · Decoder measurements** | Verify the [statistics fields](SPEC.md#statistics-fields) on independent score vectors and real model P reads. Observe exactly one inference. Test correction counts across all four schemes, unknown and absent detections, malformed captures, repeated calls and hook cleanup. Confirm ordinary decoding works without instrumentation. |
 | **5.2 · Installed command results** | Use the shared classifier to deliver the [JSON record](SPEC.md#read-statistics) from both commands. Compare default and flagged output, status, privacy, escaping and diagnostics. Install the candidate outside the checkout and check both formats, the documentation and a compressed copy. |
-| **5.3 · Phase review** | Reconcile the six measurements and both commands with the accepted contracts. Verify regressions, complete command documentation and release readiness. Record the phase results and aggregate any outstanding findings. |
+| **5.3 · Phase review** | Reconcile the measurements and both commands with the accepted contracts. Verify regressions, complete command documentation and release readiness. Record the phase results and aggregate any outstanding findings. |
 
 <a id="phase-6--ecc-scheme-parity"></a>
 
@@ -75,6 +75,16 @@ Check the protected pair in [every prefix](spec/PAYLOAD.md#framing), including a
 | **7.1 · Protected prefix** | Verify the exact protected selector and type mapping with independent frames. Cover the complete prefix matrix, width constraints, invalid fields and all character limits. Verify the marked fixtures with Adobe. |
 | **7.2 · Inspection and saved copies** | Exercise ordinary and measured inspection, saved-copy checks and release installation. Verify real model P reads, an incompatible scheme and JPEG compression outcomes. Check examples, metadata and source distribution. |
 | **7.3 · Phase review** | Review all phase interactions, run the complete regression suite, reconcile documentation and confirm readiness for integration and source publication. |
+
+## Phase 8 — BCH validation
+
+Use Adobe’s corrected BCH implementation for every operation. Verify the installed source and the [statistics contract](SPEC.md#statistics-fields) independently.
+
+| Milestone | Exit |
+| --- | --- |
+| **8.1 · Adobe dependency** | After Phase 7, install the tested Adobe Git revision from the Python subdirectory. Check wheel metadata and provenance capture, rejected invalid packets and valid recovery under all four schemes. |
+| **8.2 · Re-encoding distance** | After 8.1, verify the 96-bit distance independently for `check --stats` and `read --stats`, including nulls, incompatible frames, discrepancies and errors. Exercise ordinary commands and installed examples. |
+| **8.3 · Phase review** | After both delivery reviews, reconcile current product documents and task ownership. Verify offline and live suites, static checks and source release readiness. Record the [phase review](features/004_99bf92a-bch-validation/PHASE-REPORT.md). |
 
 ## Verification and product decisions
 

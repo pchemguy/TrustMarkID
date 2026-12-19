@@ -39,7 +39,11 @@ The adapter returns the detection flag, detected scheme and binary payload. The 
 
 ### Optional inspection statistics
 
-On `check --stats` or `read --stats` the adapter observes the scores before thresholding and the correction state from that same inference. The application reuses its classifier and the CLI emits [the measured result](SPEC.md#read-statistics). A selector mismatch suppresses the ID and preserves the measurements of the detected scheme. Ordinary inspection and both writers bypass measurement. Only the adapter depends on Adobe's internal decoder structure.
+On `check --stats` or `read --stats` the adapter observes the scores before thresholding and the correction state from that same inference. For a positive result with a known scheme, a separate Adobe data layer regenerates the packet from the recovered binary payload. The adapter compares the 96 protected positions and reports the distance independently of the correction count. The active decoder stays intact. The application reuses its classifier and the CLI emits [the measured result](SPEC.md#read-statistics). A selector mismatch suppresses the ID and preserves the measurements of the detected scheme. Ordinary inspection and both writers bypass measurement. Only the adapter depends on Adobe's internal decoder structure.
+
+### Dependency and experiment records
+
+The [build definition](../../pyproject.toml) pins Adobe’s Python subdirectory by Git commit. The [experiment recorder](../../tools/README.md#recording-the-installed-trustmark-revision) reads the installed distribution metadata separately from the CLI. It records the resolved commit even for experiments that request a moving branch.
 
 ## Saved copies
 

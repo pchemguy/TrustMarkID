@@ -197,6 +197,8 @@ def test_installed_selector_mismatch(
     assert record["status"] == "incompatible" and record["scheme"] == scheme
     assert record["identifier"] is None and record["encoding"] is None
     assert record["stats"]["correction_capacity"] == capacity
+    assert type(record["stats"]["reencoding_distance"]) is int
+    assert record["stats"]["reencoding_distance"] == record["stats"]["corrected_bits"]
     assert source.read_bytes() == before
 
 
@@ -354,7 +356,9 @@ def test_stats_packets() -> None:
             bits = "10" * (scheme.capacity // 2) + "1" * (scheme.capacity % 2)
             original = DataLayer(100, False, version).encode_binary([bits])[0]
             packet = original.copy()
-            packet[[1, scheme.capacity + 1]] = 1 - packet[[1, scheme.capacity + 1]]
+            # Two protected errors plus both ignored version positions.
+            flips = [1, scheme.capacity + 1, 96, 97]
+            packet[flips] = 1 - packet[flips]
             logits = torch.tensor(
                 [float((2 * bit - 1) * (i + 1)) for i, bit in enumerate(packet)]
             ).unsqueeze(0)
@@ -370,6 +374,7 @@ def test_stats_packets() -> None:
                 stats.mean_abs_logit == 50.5
                 and stats.p10_abs_logit == pytest.approx(10.9)
             )
+            assert stats.reencoding_distance == 2
             assert stats.schema_min_abs_logit == 99
         assert model.decode(im) == got
 
@@ -415,6 +420,16 @@ def test_installed_stats(
         assert not result.stderr and result.stdout.count("\n") == 1
         record = json.loads(result.stdout)
         stats = record["stats"]
+        assert len(stats) == 7
+        if detected:
+            from trustmark.datalayer import DataLayer
+
+            layer = DataLayer(100, verbose=False, encoding_mode=version)
+            reference = layer.encode_binary([bits])[0]
+            distance = int(np.count_nonzero((raw[:96] > 0) != reference[:96]))
+            assert stats["reencoding_distance"] == distance
+        else:
+            assert stats["reencoding_distance"] is None
         values = np.abs(raw.astype(np.float64))
         assert stats["mean_abs_logit"] == pytest.approx(float(values.mean()), abs=1e-5)
         assert stats["p10_abs_logit"] == pytest.approx(
@@ -450,6 +465,41 @@ def test_installed_stats(
             else:
                 assert record["identifier"] == "007" and record["encoding"] == "ASCII6"
             differences = int(np.count_nonzero((raw[:96] > 0) != original[:96]))
+            assert stats["reencoding_distance"] == differences
             assert stats["corrected_bits"] == differences
             assert stats["correction_capacity"] == 8
             assert stats["ecc_utilization"] == differences / 8
+
+
+def test_adobe_bch_validation() -> None:
+    """Reject unmarked controls that triggered invalid BCH successes."""
+    import numpy as np
+    from trustmark.datalayer import DataLayer
+
+    # The protected 96 bits come from the BCH validation report. Only the
+    # low two version bits select the decoder. All four reads used BCH_3.
+    invalid = (
+        # Independent run 1, 0681.png (data alignment padding changed).
+        "111110000110001110100011100000000111001000000111"
+        "100101100000000011001111001000110101110000101100",
+        # Independent run 3, 0769.jpg (two roots required, none found).
+        "111110011010010010100111010111011111010001001001"
+        "110011110000101011111110001011111111100101100100",
+        # Independent run 6, 0428.png (two roots required, none found).
+        "111110000011110111111010010111101111001100010101"
+        "100011100000101111011100001110010101110000101000",
+        # Independent run 7, 0132.jpg (two roots required, none found).
+        "110000001111001100110111110000001110010100011101"
+        "101111010010111111000011011110000011100011110110",
+    )
+    decoder = DataLayer(100, verbose=False, encoding_mode=3)
+    packets = np.array([[int(c) for c in raw + "0011"] for raw in invalid])
+    results = decoder.decode_bitstream(packets, MODE="binary")
+    assert [(flag, mode) for _, flag, mode in results] == [(False, 3)] * 4
+
+    # A blanket rejection of an unaligned message would lose real marks.
+    for mode, size in enumerate((40, 61, 68, 75)):
+        data = "1" * size
+        packet = DataLayer(100, False, mode).encode_binary([data])
+        packet[0, [0, 95]] = 1 - packet[0, [0, 95]]
+        assert decoder.decode_bitstream(packet, MODE="binary") == [(data, True, mode)]

@@ -1,5 +1,7 @@
 # Corrected BCH and packet distance contract
 
+**Campaign evidence.** The [archive index](README.md) identifies the current owners.
+
 ## Installation and experiments
 
 The wheel and source package require `trustmark @ git+https://github.com/adobe/trustmark.git@4c60b9fdb4125fca3001f0803e6890a6b55371ac#subdirectory=python`. The [upstream correction](https://github.com/adobe/trustmark/commit/d513671a8f22d89fd943ce39da6baff787a5ac45) is present at this revision. Use a clean installation with Git. Existing installations can have the same package version.
@@ -8,7 +10,7 @@ The wheel and source package require `trustmark @ git+https://github.com/adobe/t
 
 ## Inspection
 
-Use the corrected dependency for ordinary and measured operations. Apply [command rules](SPEC.md#command-results) and the [framing contract](spec/PAYLOAD.md#framing) to Adobe's returned detection. Under `--stats`, extend the six existing fields with `reencoding_distance` on both commands.
+Use the corrected dependency for ordinary and measured operations. Apply [command rules](../../SPEC.md#command-results) and the [framing contract](../../spec/PAYLOAD.md#framing) to Adobe's returned detection. Under `--stats`, include `reencoding_distance` on both commands.
 
 1. Use the same inference as detection. Form hard bits with `score > 0`, including zero as a zero bit.
 2. On a negative flag or unknown scheme, return null for the four BCH measurements. Retain the signal values.
