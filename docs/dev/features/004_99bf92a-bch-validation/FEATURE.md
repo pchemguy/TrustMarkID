@@ -1,6 +1,8 @@
 # BCH validation and measured inspection
 
-Operators need to distinguish how many bit positions Adobe reports correcting from how well the recovered packet agrees with the observation. In the [control replay](reports/synthetic_false_positives/2026-12-19-03-bch-validation/README.md), three unusable packets produced apparently valid IDs with an empty correction list. Use the upstream correction in all decoding paths. Give experimenters a repeatable way to name the actual implementation.
+**Campaign evidence.** The [archive index](README.md) identifies the current owners.
+
+Operators need to distinguish how many bit positions Adobe reports correcting from how well the recovered packet agrees with the observation. In the [control replay](../../reports/synthetic_false_positives/2026-12-19-03-bch-validation/README.md), three unusable packets produced apparently valid IDs with an empty correction list. Use the upstream correction in all decoding paths. Give experimenters a repeatable way to name the actual implementation.
 
 ## Required outcomes
 

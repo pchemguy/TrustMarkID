@@ -1,5 +1,7 @@
 # BCH validation delivery
 
+**Campaign evidence.** The [archive index](README.md) identifies the current owners.
+
 ## Phase 8 — BCH validation
 
 Start only from the accepted documentation merge on main after Phase 7 and complete tracking activation. Use a single feature branch and one v0.8.0 release. The [specification](FEATURE-SPEC.md) controls observable results.
@@ -14,4 +16,4 @@ Integrate the exact passing tree, verify main and then prepare the version, rele
 
 ## Layout
 
-Reuse [project layout](layout.md). `pyproject.toml` owns distribution metadata. `tools/record_trustmark.py` and `tools/README.md` own experiment capture. In `tmid/src/tmid/` use `model_p.py` for measurement and the existing operation and CLI projection for delivery. Test metadata, experiment handling, packet validation, JSON and real inference in `tmid/tests/`. Keep the README and accepted design in their current locations. Store campaign evidence under `docs/dev/features/004_99bf92a-bch-validation/`. Keep historical datasets untouched.
+Reuse [project layout](../../layout.md). `pyproject.toml` owns distribution metadata. `tools/record_trustmark.py` and `tools/README.md` own experiment capture. In `tmid/src/tmid/` use `model_p.py` for measurement and the existing operation and CLI projection for delivery. Test metadata, experiment handling, packet validation, JSON and real inference in `tmid/tests/`. Keep the README and accepted design in their current locations. Store campaign evidence under `docs/dev/features/004_99bf92a-bch-validation/`. Keep historical datasets untouched.

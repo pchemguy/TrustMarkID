@@ -178,7 +178,7 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
     - [x] Milestone 5.1 — Decoder measurements
         - [x] T-044 — Compute signal and correction statistics
 
-            _Requires T-043._ Implement the immutable measurements in `model_p.py`. Use `test_model_p.py` to verify the [six fields](SPEC.md#statistics-fields) against independent vectors. Cover signed inputs, the final two scheme bits, interpolated percentile, zero and full correction use and malformed data.
+            _Requires T-043._ Implement the immutable measurements in `model_p.py`. Use `test_model_p.py` to verify the [statistics fields](SPEC.md#statistics-fields) against independent vectors. Cover signed inputs, the final two scheme bits, interpolated percentile, zero and full correction use and malformed data.
         - [x] T-045 — Observe one real model P decode
 
             _Requires T-044._ Capture the raw scores and selected BCH result in `ModelP.decode_with_stats`. Verify all four scheme limits with controlled payload and BCH bit errors, negative and unknown results, missing internals and cleanup. Exercise the real decoder with `test_live.py`. Review the adapter and ordinary path and commit [5.1.md](features/001_53f6fd0-read-stats/5.1.md) and the handoff.
@@ -191,11 +191,11 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
             _Requires T-046._ Expose `--stats` in `cli.py` and help. In `test_cli.py` compare both [result shapes](SPEC.md#read-statistics), all statuses and streams, escaping, large integers and option placement. Reject the option on writers. Recheck ordinary output.
         - [x] T-048 — Verify installed statistics on saved images
 
-            _Requires T-047._ Prepare the release candidate and document the six fields. Verify help and diagnostics in `test_install.py` and compare measured and ordinary reads of real PNG and JPEG samples in `test_live.py`. Include a compressed copy, distinguish a negative from zero corrections and exercise an isolated install. Review both commands and commit [5.2.md](features/001_53f6fd0-read-stats/5.2.md) and the handoff.
+            _Requires T-047._ Prepare the release candidate and document the statistics fields. Verify help and diagnostics in `test_install.py` and compare measured and ordinary reads of real PNG and JPEG samples in `test_live.py`. Include a compressed copy, distinguish a negative from zero corrections and exercise an isolated install. Review both commands and commit [5.2.md](features/001_53f6fd0-read-stats/5.2.md) and the handoff.
     - [x] Milestone 5.3 — Phase review
         - [x] T-049 — Review, test and report phase 5
 
-            _Requires T-045, T-048._ After both delivery milestones close, review the [phase exits](PLAN.md#phase-5--read-statistics). Recheck the entire CLI, all six fields, default behavior and release readiness. Incorporate the accepted feature into the current documents, reconcile the task owners and link the supporting review evidence. Commit [PHASE-REPORT.md](features/001_53f6fd0-read-stats/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/001_53f6fd0-read-stats/IMPLEMENTATION-REPORT.md) and the handoff.
+            _Requires T-045, T-048._ After both delivery milestones close, review the [phase exits](PLAN.md#phase-5--read-statistics). Recheck the entire CLI, all statistics fields, default behavior and release readiness. Incorporate the accepted feature into the current documents, reconcile the task owners and link the supporting review evidence. Commit [PHASE-REPORT.md](features/001_53f6fd0-read-stats/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/001_53f6fd0-read-stats/IMPLEMENTATION-REPORT.md) and the handoff.
 
 <a id="phase-6--ecc-scheme-parity"></a>
 
@@ -242,3 +242,25 @@ Use [DECOMPOSITION](DECOMPOSITION.md) for internal types and interfaces, [SPEC](
         - [x] T-059 — Review, test and report phase 7
 
             _Requires T-056, T-058._ Review all [phase outcomes](PLAN.md#phase-7--protected-scheme-selector) after the delivery milestones close. Reconcile the design and examples, verify packaging and run the full suite. Commit [PHASE-REPORT.md](features/003_3db9529-sstt/PHASE-REPORT.md), [IMPLEMENTATION-REPORT.md](features/003_3db9529-sstt/IMPLEMENTATION-REPORT.md) and the handoff.
+
+## Phase 8 — BCH validation
+
+- [x] Phase 8 — BCH validation
+    - [x] Milestone 8.1 — Adobe dependency
+        - [x] T-060 — Pin Adobe TrustMark and record experiment revisions
+
+            _Requires T-059._ Declare the tested Adobe Git revision and subdirectory, enable building the direct requirement, and add the experiment record utility. Test wheel metadata, full Git identity, rejection of ambiguous sources, side effects and script status. Document installation and experiment usage.
+        - [x] T-061 — Verify corrected BCH decoding and review provenance
+
+            _Requires T-060._ Exercise known false detections from the replay and valid controls with the real decoder. Verify recorded metadata against an actual Git install and inspect packaging and tool boundaries. Review the dependency and commit [8.1.md](features/004_99bf92a-bch-validation/8.1.md) with the handoff.
+    - [x] Milestone 8.2 — Re-encoding distance
+        - [x] T-062 — Measure and expose the protected re-encoding distance
+
+            _Requires T-061._ Implement the nullable distance in the model adapter and both measured commands. Test exact protected positions, all schemes, a disagreement, exclusions, malformed references, hook lifetime, unknown and incompatible packets, plain calls and command output. Retain the existing correction accounting.
+        - [x] T-063 — Verify the installed statistics and document interpretation
+
+            _Requires T-062._ Independently compare measured results for live model P, actual BCH corrections, both installed commands and negative reads. Review examples, errors and ordinary behavior. Document the field, limits and interpretation. Commit [8.2.md](features/004_99bf92a-bch-validation/8.2.md) and the handoff.
+    - [x] Milestone 8.3 — Phase review
+        - [x] T-064 — Review, test and report phase 8
+
+            _Requires T-061, T-063._ After both delivery reviews close, reconcile the product documents and main checklist. Verify offline and live suites, lint, types, package artifacts, release readiness and source-only delivery. Record the [phase review](features/004_99bf92a-bch-validation/PHASE-REPORT.md), [campaign report](features/004_99bf92a-bch-validation/IMPLEMENTATION-REPORT.md), incorporated evidence and handoff.

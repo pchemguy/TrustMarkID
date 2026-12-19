@@ -62,7 +62,7 @@ Diagnostics identify the failed argument or operation and explain the cause. Rep
 
 For each completed inspection, print one newline-terminated JSON object on standard output and leave standard error empty. Include `status`, `scheme` and `stats`. Only `read` adds `identifier` and `encoding`. A compatible ID is a JSON string in its stored form, including unsigned decimal integers. JSON handles escaping directly. Use the exact [kind and scheme names](spec/PAYLOAD.md#framing). On an unusable read both ID fields are null.
 
-| Status | Scheme | Correction fields | Check exit | Read exit |
+| Status | Scheme | BCH fields | Check exit | Read exit |
 | --- | --- | --- | ---: | ---: |
 | `compatible` | Detected name | Measured | 0 | 0 |
 | `incompatible`, known scheme | Detected name | Measured | 0 | 1 |
@@ -73,7 +73,7 @@ An invalid invocation returns 2. Processing failures return 3. Both leave stdout
 
 ### Statistics fields
 
-The `stats` object always contains exactly these six keys. Use finite JSON numbers when available. The three signal measurements use the magnitudes of the single model P inference's 100 pre-threshold scores. They are model-specific diagnostics and have no probability interpretation.
+The `stats` object always contains exactly these seven keys. Use finite JSON numbers when available. The three signal measurements use the magnitudes of the single model P inference's 100 pre-threshold scores. They are model-specific diagnostics and have no probability interpretation.
 
 | Key | Definition |
 | --- | --- |
@@ -83,18 +83,27 @@ The `stats` object always contains exactly these six keys. Use finite JSON numbe
 | `corrected_bits` | BCH corrections in the 96 payload and ECC bits, including any correction to the prefix. Exclude the four version bits. |
 | `correction_capacity` | Integer correction limit in bits for the detected scheme. BCH_SUPER allows 8, BCH_5 allows 5, BCH_4 allows 4 and BCH_3 allows 3. |
 | `ecc_utilization` | `corrected_bits / correction_capacity` as a fraction from 0 through 1. |
+| `reencoding_distance` | Integer Hamming distance from 0 through 96 between the observed protected bits and the codeword for the recovered binary payload under the detected scheme. |
 
-The correction fields are the final three rows. Report them for a successful BCH decode with a known scheme even when the protected selector disagrees with that scheme or the frame is otherwise invalid. A negative flag takes precedence over any apparent payload or decoder state. Version errors can select the wrong scheme. These counts describe the decoder's actions and cannot reveal every error relative to an unknown original.
+The BCH fields are the final four rows. Report them for a successful BCH decode with a known scheme even when the protected selector disagrees with that scheme or the frame is otherwise invalid. A negative flag takes precedence over any apparent payload or decoder state. Version errors can select the wrong scheme. These counts describe the decoder's actions and cannot reveal every error relative to an unknown original.
+
+To measure distance, map each captured score to 1 if strictly positive and 0 otherwise. Use the entire recovered bit string, including the protected selector, type, identifier, end bit and padding where applicable. Re-encode it once with [Adobe’s binary data layer](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py#L107-L148) under the detected scheme. Count disagreements in the first 96 positions. Exclude all four version bits. There is no second inference, image embedding or identifier normalization.
+
+A distance different from `corrected_bits` indicates an inconsistency. Report both values independently. Do not clip the distance to capacity or change the classification. A distance of zero establishes codeword agreement only. A malformed recovered binary string or invalid reference packet on a known positive prevents a required measurement and gives exit 3. A well-sized binary payload with invalid TrustMarkID framing still supplies a distance.
 
 A valid output for `read --stats` with illustrative scores is
 
 ```json
-{"status":"compatible","scheme":"BCH_SUPER","identifier":"007","encoding":"ASCII6","stats":{"mean_abs_logit":7.1,"p10_abs_logit":2.3,"schema_min_abs_logit":7.4,"corrected_bits":3,"correction_capacity":8,"ecc_utilization":0.375}}
+{"status":"compatible","scheme":"BCH_SUPER","identifier":"007","encoding":"ASCII6","stats":{"mean_abs_logit":7.1,"p10_abs_logit":2.3,"schema_min_abs_logit":7.4,"corrected_bits":3,"correction_capacity":8,"ecc_utilization":0.375,"reencoding_distance":3}}
 ```
 
-For acceptance, magnitudes 0 through 99 in order must give 49.5, 9.9 and 98. Verify zero and full utilization, corrections to payload and BCH bits, all four schemes, incompatible and negative detections, and one decode per request. Reject missing or repeated score captures, nonfinite values, unexpected shapes and inconsistent correction state. Remove the hook even on failure. Check unflagged reads and both writers without that hook.
+For acceptance, magnitudes 0 through 99 in order must give 49.5, 9.9 and 98. Verify zero, nonzero and maximum distance, ignored version bits, disagreement with the correction count, zero and full utilization, corrections to payload and BCH bits, all four schemes, incompatible and negative detections, and one decode per request. Reject missing or repeated score captures, nonfinite values, unexpected shapes and inconsistent correction state. Remove the hook even on failure. Check unflagged reads and both writers without that hook.
 
 ## Model boundary
+
+Install `trustmark @ git+https://github.com/adobe/trustmark.git@4c60b9fdb4125fca3001f0803e6890a6b55371ac#subdirectory=python` through [project metadata](../../pyproject.toml). This revision includes [BCH validation](https://github.com/adobe/trustmark/commit/d513671a8f22d89fd943ce39da6baff787a5ac45) for missing error locations and corrections to untransmitted padding. Verify rejection of the [captured invalid packets](reports/synthetic_false_positives/2026-12-19-03-bch-validation/README.md) and recovery of valid controls under each scheme.
+
+For each TrustMark experiment, [record the installed source](../../tools/README.md#recording-the-installed-trustmark-revision). The development tool writes `version`, `commit_id` and `requested_revision` to a new JSON file before any optional Python script starts. Require the Adobe Git origin, Python subdirectory and complete resolved SHA even when the requested revision is `main`. Exclude URLs and arguments. On unverifiable metadata or file failure stop before launch. Use the same interpreter, preserve the record and return the script’s exit status.
 
 Only the [adapter](DECOMPOSITION.md#image-io-and-model-adapter) imports TrustMark, on demand. For an image command, create one instance with `model_type="P"` and `use_ECC=True`. Set `loadRemover=True` for `remove` and `False` otherwise. Model initialization may fetch weights. Report initialization failures, [missing required models](https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/trustmark.py#L125-L161) and inference failures as `ModelError`.
 

@@ -2,7 +2,7 @@
 
 ## BCH validation and measured inspection
 
-The [adapter and CLI review](features/004_99bf92a-bch-validation/8.2.md) passes. Verify [milestone 8.2](https://github.com/pchemguy/TrustMarkID/milestone/30) closure before [T-064](FEATURE-TASKS.md). Incorporate into the main owners, verify the complete suite and publish the reviewed phase.
+The [Phase 8 review](features/004_99bf92a-bch-validation/PHASE-REPORT.md) passes. [Main tasks](TASKS.md#phase-8--bch-validation) own T-060 through T-064. [Campaign evidence](features/004_99bf92a-bch-validation/README.md) includes acceptance, verification and the main document mapping. Confirm [milestone 8.3](https://github.com/pchemguy/TrustMarkID/milestone/31), the verified merge on main, and v0.8.0 publication with matching notes, tag and empty asset inventory. A matching published release completes the authorized scope.
 
 ## Scope and authority
 

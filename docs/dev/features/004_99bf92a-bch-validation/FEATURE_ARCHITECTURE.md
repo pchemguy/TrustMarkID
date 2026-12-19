@@ -1,6 +1,8 @@
 # BCH validation architecture
 
-[Architecture](ARCHITECTURE.md) retains one Adobe boundary. Every call uses the same corrected distribution. The package definition selects its Git source. Development tooling reads installation metadata independently, without importing the neural network or adding a runtime CLI dependency.
+**Campaign evidence.** The [archive index](README.md) identifies the current owners.
+
+[Architecture](../../ARCHITECTURE.md) retains one Adobe boundary. Every call uses the same corrected distribution. The package definition selects its Git source. Development tooling reads installation metadata independently, without importing the neural network or adding a runtime CLI dependency.
 
 ## Measured path
 

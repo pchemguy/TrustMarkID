@@ -1,6 +1,8 @@
 # BCH validation components
 
-The [component design](DECOMPOSITION.md) applies with these responsibilities.
+**Campaign evidence.** The [archive index](README.md) identifies the current owners.
+
+The [component design](../../DECOMPOSITION.md) applies with these responsibilities.
 
 | Owner | Input and output | Failure behavior |
 | --- | --- | --- |
