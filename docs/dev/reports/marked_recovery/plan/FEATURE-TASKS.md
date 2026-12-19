@@ -81,27 +81,32 @@ Branch `feature/005_657ce32-recovery/phase-12-ascii6`.
 
 ### Milestone 12.1 — ASCII6 results
 
-- [ ] T-074 — Measure ASCII6 with BCH_SUPER
+- [x] T-074 — Measure ASCII6 with BCH_SUPER
     - Depends on T-073.
     - Run ASCII6 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_SUPER.
+    - Verified [ten ASCII6 blocks](../ASCII6/BCH_SUPER/), 20,480 packet replays, 9,063 correct results, 6 wrong IDs reproduced, 103 incompatible and 11,308 undetected. [Issue 128](https://github.com/pchemguy/TrustMarkID/issues/128).
 
-- [ ] T-075 — Measure ASCII6 with BCH_5
+- [x] T-075 — Measure ASCII6 with BCH_5
     - Depends on T-074.
     - Run ASCII6 with BCH_5 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_5.
+    - Verified [ten ASCII6 blocks](../ASCII6/BCH_5/), 20,480 packet replays, 8,239 correct results, 11 wrong IDs reproduced, 185 incompatible and 12,045 undetected. [Issue 129](https://github.com/pchemguy/TrustMarkID/issues/129).
 
-- [ ] T-076 — Measure ASCII6 with BCH_4
+- [x] T-076 — Measure ASCII6 with BCH_4
     - Depends on T-075.
     - Run ASCII6 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_4.
+    - Verified [ten ASCII6 blocks](../ASCII6/BCH_4/), 20,480 packet replays, 8,034 correct results, 32 wrong IDs reproduced, 222 incompatible and 12,192 undetected. [Issue 130](https://github.com/pchemguy/TrustMarkID/issues/130).
 
-- [ ] T-077 — Measure ASCII6 with BCH_3 and report ASCII6 outcomes
+- [x] T-077 — Measure ASCII6 with BCH_3 and report ASCII6 outcomes
     - Depends on T-076.
     - Run ASCII6 with BCH_3 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_3. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+    - Verified [ten ASCII6 blocks](../ASCII6/BCH_3/), 20,480 packet replays, 7,625 correct results, 110 wrong IDs reproduced, 436 incompatible and 12,309 undetected. [Issue 131](https://github.com/pchemguy/TrustMarkID/issues/131). The [type report](../ASCII6/README.md) covers all 81,920 files. Source pairing, filter tables, wrong IDs, checksums, tests and lint passed.
 
 ### Milestone 12.2 — ASCII6 review
 
-- [ ] T-078 — Verify ASCII6 recovery and report phase 12
+- [x] T-078 — Verify ASCII6 recovery and report phase 12
     - Depends on T-077.
     - Review all ASCII6 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+    - The [ASCII6 review](../ASCII6/REVIEW.md) verified 81,920 observations, the task history and the reproducible reports. [Issue 132](https://github.com/pchemguy/TrustMarkID/issues/132).
 
 ## Phase 13 — ASCII7 recovery
 
