@@ -48,9 +48,10 @@ Branch `feature/005_657ce32-recovery/phase-11-ascii5`.
 
 ### Milestone 11.1 — ASCII5 results
 
-- [ ] T-069 — Measure ASCII5 with BCH_SUPER
+- [x] T-069 — Measure ASCII5 with BCH_SUPER
     - Depends on T-068.
     - Run ASCII5 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_SUPER.
+    - Verified [ten ASCII5 blocks](../ASCII5/BCH_SUPER/), 20,480 packet replays, 9,134 correct results, 4 wrong IDs reproduced, 116 incompatible and 11,226 undetected. [Issue 123](https://github.com/pchemguy/TrustMarkID/issues/123).
 
 - [ ] T-070 — Measure ASCII5 with BCH_5
     - Depends on T-069.
