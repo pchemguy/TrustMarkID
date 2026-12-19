@@ -1,0 +1,9 @@
+format,files,detections_reproduced,rejected_reproduced,accepted_cli_verified
+png,10240,170,160,10
+jpeg-75,10240,208,193,15
+jpeg-50,10240,222,207,15
+jpeg-30,10240,214,202,12
+jpeg-20,10240,234,218,16
+jpeg-15,10240,205,194,11
+jpeg-10,10240,183,166,17
+jpeg-5,10240,209,202,7

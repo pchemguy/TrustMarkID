@@ -1,0 +1,64 @@
+format,candidate_type,detected,accepted,rejected,selector_conflicts
+png,ASCII5,23,1,22,18
+png,ASCII6,53,0,53,45
+png,ASCII7,57,6,51,48
+png,UInt36,0,0,0,0
+png,UInt64,20,3,17,17
+png,Invalid 57-bit integer,0,0,0,0
+png,Invalid 71-bit integer,17,0,17,13
+jpeg-75,ASCII5,34,3,31,25
+jpeg-75,ASCII6,63,0,63,51
+jpeg-75,ASCII7,72,9,63,56
+jpeg-75,UInt36,0,0,0,0
+jpeg-75,UInt64,11,3,8,8
+jpeg-75,Invalid 57-bit integer,0,0,0,0
+jpeg-75,Invalid 71-bit integer,28,0,28,14
+jpeg-50,ASCII5,49,4,45,38
+jpeg-50,ASCII6,62,0,62,51
+jpeg-50,ASCII7,69,9,60,57
+jpeg-50,UInt36,0,0,0,0
+jpeg-50,UInt64,12,2,10,10
+jpeg-50,Invalid 57-bit integer,0,0,0,0
+jpeg-50,Invalid 71-bit integer,30,0,30,26
+jpeg-30,ASCII5,30,1,29,24
+jpeg-30,ASCII6,58,0,58,43
+jpeg-30,ASCII7,88,10,78,72
+jpeg-30,UInt36,0,0,0,0
+jpeg-30,UInt64,12,1,11,11
+jpeg-30,Invalid 57-bit integer,0,0,0,0
+jpeg-30,Invalid 71-bit integer,26,0,26,18
+jpeg-20,ASCII5,35,5,30,29
+jpeg-20,ASCII6,73,0,73,53
+jpeg-20,ASCII7,79,8,71,62
+jpeg-20,UInt36,0,0,0,0
+jpeg-20,UInt64,11,3,8,8
+jpeg-20,Invalid 57-bit integer,1,0,1,0
+jpeg-20,Invalid 71-bit integer,35,0,35,27
+jpeg-15,ASCII5,34,2,32,26
+jpeg-15,ASCII6,62,1,61,53
+jpeg-15,ASCII7,63,5,58,52
+jpeg-15,UInt36,0,0,0,0
+jpeg-15,UInt64,14,3,11,11
+jpeg-15,Invalid 57-bit integer,1,0,1,0
+jpeg-15,Invalid 71-bit integer,31,0,31,23
+jpeg-10,ASCII5,28,2,26,25
+jpeg-10,ASCII6,59,0,59,48
+jpeg-10,ASCII7,67,12,55,45
+jpeg-10,UInt36,0,0,0,0
+jpeg-10,UInt64,12,3,9,9
+jpeg-10,Invalid 57-bit integer,1,0,1,1
+jpeg-10,Invalid 71-bit integer,16,0,16,11
+jpeg-5,ASCII5,25,1,24,22
+jpeg-5,ASCII6,67,0,67,54
+jpeg-5,ASCII7,73,4,69,62
+jpeg-5,UInt36,0,0,0,0
+jpeg-5,UInt64,13,2,11,11
+jpeg-5,Invalid 57-bit integer,0,0,0,0
+jpeg-5,Invalid 71-bit integer,31,0,31,25
+all,ASCII5,258,19,239,207
+all,ASCII6,497,1,496,398
+all,ASCII7,568,63,505,454
+all,UInt36,0,0,0,0
+all,UInt64,105,20,85,85
+all,Invalid 57-bit integer,3,0,3,1
+all,Invalid 71-bit integer,214,0,214,157

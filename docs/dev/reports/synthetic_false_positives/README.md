@@ -1,6 +1,10 @@
 # Synthetic false positives
 
-**[Corrected decoder results](2026-12-19-04-detection-audit/README.md)** · Adobe detected 428 of 20,480 unmarked files (2.090%) and TrustMarkID accepted 31 (0.151%). The files are PNG and JPEG pairs from 10,240 distinct sources. Of those sources, 422 had a detection in at least one format and 31 had an accepted ID.
+**[07 · One unmarked set across eight encodings](2026-12-19-07-unmarked-jpeg-series/README.md)** · One set of 10,240 sources yielded 81,920 files, one PNG and seven JPEGs per source. Adobe detected 1,645 (2.008%), and TrustMarkID accepted 103 (0.126%) and rejected 1,542. Across encodings, 1,529 distinct sources had a detection and 103 had an accepted ID. This set uses a separate seed range from the PNG and JPEG 75 pairs in report 04.
+
+[Counts by quality](2026-12-19-07-unmarked-jpeg-series/README.md#false-positives-by-quality) · [Version bits](2026-12-19-07-unmarked-jpeg-series/README.md#ecc-version-bits) · [Accepted IDs](2026-12-19-07-unmarked-jpeg-series/accepted.md) · [Interactive report](2026-12-19-07-unmarked-jpeg-series/TrustMarkID-unmarked-jpeg-series.html)
+
+**[04 · Corrected decoder on PNG and JPEG 75 pairs](2026-12-19-04-detection-audit/README.md)** · Adobe detected 428 of 20,480 unmarked files (2.090%) and TrustMarkID accepted 31 (0.151%). The files are PNG and JPEG pairs from 10,240 distinct sources. Of those sources, 422 had a detection in at least one format and 31 had an accepted ID.
 
 [All 428 detections](2026-12-19-04-detection-audit/cases.md) · [Matched types and identifiers](2026-12-19-04-detection-audit/README.md#all-31-accepted-identifiers) · [First failing checks](2026-12-19-04-detection-audit/README.md#why-trustmarkid-rejected-397-detections) · [Searchable HTML](2026-12-19-04-detection-audit/TrustMarkID-detection-audit.html)
 
@@ -9,6 +13,8 @@
 Start with a report README for the method, results, scripts and reproduction instructions. Download the standalone HTML files to search detections or explore score cutoffs in a browser.
 
 ### Corrected BCH decoder
+
+[07 · Unmarked PNG and JPEG series](2026-12-19-07-unmarked-jpeg-series/README.md) compares PNG with JPEG qualities 75, 50, 30, 20, 15, 10 and 5. Of 1,645 detections, 1,302 disagreed with the protected ECC selector and 1,197 had nonzero upper version bits. Both conditions occurred in 936 files. The [detection records](2026-12-19-07-unmarked-jpeg-series/evidence/detections.csv) include the payload, candidate type, validation outcome and differing bit positions.
 
 [04 · Detection audit](2026-12-19-04-detection-audit/README.md) applies the corrected Adobe decoder and TrustMarkID 0.8.0 to each stored model P observation from the independent sets. It reports re-encoding differences, correction limits, rejection reasons and data types. Six sources were detected in both formats, yielding 428 - 6 = 422 distinct images.
 
@@ -50,9 +56,10 @@ Each 512 by 512 RGB source yields a PNG and a quality-75 JPEG with 4:2:0 chroma 
 
 ## Evidence and reproduction
 
-| Report | Interactive report | Complete payloads | Accepted IDs | Per-run counts |
+| Report | Interactive report | Complete payloads | Accepted IDs | Counts |
 | --- | --- | --- | --- | --- |
-| Corrected decoder | [HTML](2026-12-19-04-detection-audit/TrustMarkID-detection-audit.html) | [All 428 detections](2026-12-19-04-detection-audit/evidence/detections.csv) · [397 rejections](2026-12-19-04-detection-audit/evidence/rejected.csv) | [CSV](2026-12-19-04-detection-audit/evidence/accepted.csv) | [CSV](2026-12-19-04-detection-audit/evidence/runs.csv) |
+| Unmarked series | [HTML](2026-12-19-07-unmarked-jpeg-series/TrustMarkID-unmarked-jpeg-series.html) | [All 1,645 detections](2026-12-19-07-unmarked-jpeg-series/evidence/detections.csv) | [CSV](2026-12-19-07-unmarked-jpeg-series/evidence/accepted.csv) | [By quality](2026-12-19-07-unmarked-jpeg-series/evidence/quality.csv) |
+| PNG and JPEG 75 pairs | [HTML](2026-12-19-04-detection-audit/TrustMarkID-detection-audit.html) | [All 428 detections](2026-12-19-04-detection-audit/evidence/detections.csv) · [397 rejections](2026-12-19-04-detection-audit/evidence/rejected.csv) | [CSV](2026-12-19-04-detection-audit/evidence/accepted.csv) | [CSV](2026-12-19-04-detection-audit/evidence/runs.csv) |
 | Fixed seed | [HTML](2026-12-19-01-fixed-seed/TrustMarkID-false-positives.html) | [62 cases](2026-12-19-01-fixed-seed/audit/payloads.csv) · [All 620 detections](2026-12-19-01-fixed-seed/audit/payloads-by-run.csv) | [CSV](2026-12-19-01-fixed-seed/audit/accepted.csv) | [CSV](2026-12-19-01-fixed-seed/runs/summary.csv) |
 | Independent seeds | [HTML](2026-12-19-02-independent-seeds/TrustMarkID-independent-seeds.html) | [All 513 detections](2026-12-19-02-independent-seeds/audit/payloads.csv) | [CSV](2026-12-19-02-independent-seeds/audit/accepted.csv) | [CSV](2026-12-19-02-independent-seeds/runs/summary.csv) |
 
