@@ -63,9 +63,10 @@ Branch `feature/005_657ce32-recovery/phase-11-ascii5`.
     - Run ASCII5 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_4.
     - Verified [ten ASCII5 blocks](../ASCII5/BCH_4/), 20,480 packet replays, 7,955 correct results, 37 wrong IDs reproduced, 221 incompatible and 12,267 undetected. [Issue 125](https://github.com/pchemguy/TrustMarkID/issues/125).
 
-- [ ] T-072 — Measure ASCII5 with BCH_3 and report ASCII5 outcomes
+- [x] T-072 — Measure ASCII5 with BCH_3 and report ASCII5 outcomes
     - Depends on T-071.
     - Run ASCII5 with BCH_3 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_3. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+    - Verified [ten ASCII5 blocks](../ASCII5/BCH_3/), 20,480 packet replays, 7,555 correct results, 200 wrong IDs reproduced, 405 incompatible and 12,320 undetected. [Issue 126](https://github.com/pchemguy/TrustMarkID/issues/126). The [type report](../ASCII5/README.md) covers all 81,920 files. Source pairing, filter tables, wrong IDs, checksums, tests and lint passed.
 
 ### Milestone 11.2 — ASCII5 review
 

@@ -1,0 +1,53 @@
+{
+  "adobe": {
+    "commit_id": "4c60b9fdb4125fca3001f0803e6890a6b55371ac",
+    "requested_revision": "4c60b9fdb4125fca3001f0803e6890a6b55371ac",
+    "version": "0.9.2"
+  },
+  "binary": true,
+  "code": {
+    "tmid/src/tmid/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tmid/src/tmid/cli.py": "ef8b47f4c409534780b0f7bba06e321bd0eb7852a150dc1dac66b2a92840a446",
+    "tmid/src/tmid/codec.py": "4b72f728f85e244e6b08ebdd40cc346fd8d20d2440e500b13f034fd7280aafcf",
+    "tmid/src/tmid/images.py": "8fbaab4a5b08a4e204601d7a6155152bbef1a45c1f66bc675fd09e6fbc196c32",
+    "tmid/src/tmid/model_p.py": "cfdd5f634617c66b9d116c78bf2e3a2214c0538b7fef53c0ca06800a2f96cf6c",
+    "tmid/src/tmid/operations.py": "70a5a35a8a247fb376c9aaee8b2657fa6a11da8da998a2fab3c733b482bacae4",
+    "tools/recovery/design.py": "e78596ac74417e13f6eaa38b6b11dc01ef56c16d16ff50d99639facb943afc6d",
+    "tools/recovery/run.py": "183514d4a262144224769e8fe870215802ac9afe346d2a93270e15c35ccebeef"
+  },
+  "controls": "e39c553d9ed2ea42c88788c98ef835797daa7054afb1958f004c98b39261ccb8",
+  "device": "cpu",
+  "ecc": true,
+  "formats": [
+    "png",
+    "jpeg-75",
+    "jpeg-50",
+    "jpeg-30",
+    "jpeg-20",
+    "jpeg-15",
+    "jpeg-10",
+    "jpeg-5"
+  ],
+  "inputs": {
+    "tools/generate_unmarked.py": "205baf28028f3207fd0a89dd7e18bcd1e45b3b953c3b1154882de0dd9081fe4c",
+    "tools/unmarked/DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8"
+  },
+  "kind": "ASCII5",
+  "model": "P",
+  "models": {
+    "decoder_P.ckpt": "f5f1d570c889c5908c6e4a28c07dc90cf33990ebaf24037254ebe0b8849b1bdc",
+    "encoder_P.ckpt": "659d427f72d16eea4e8fbda175ae72e3a78830dc6cf44b63642a5a4b28a2b4e2",
+    "trustmark_P.yaml": "43f37103f92efa8bd6b1c5902bb537cc12a981dc699fca19d9bb7de8c62d03d9"
+  },
+  "packages": {
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5",
+    "torch": "2.7.1+cpu",
+    "torchvision": "0.22.1+cpu",
+    "trustmark": "0.9.2"
+  },
+  "python": "3.12.16",
+  "scheme": "BCH_3",
+  "strength": 1.5,
+  "threads": 1
+}
