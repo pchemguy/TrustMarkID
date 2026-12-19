@@ -38,6 +38,12 @@ Accepted the specification and passing review under delegated authority. Checked
 
 Reviewed [FEATURE-SPEC.md](FEATURE-SPEC.md) `bcea2ff283`, [FEATURE-SPEC-REVIEW-REPORT.md](FEATURE-SPEC-REVIEW-REPORT.md) `12f6d73ba8`.
 
+### FDOCS-006 · [#101](https://github.com/pchemguy/TrustMarkID/issues/101)
+
+Accepted one bounded Phase 8 with sequential dependency and inspection milestones and a final review. Checked prerequisite, acceptance and release order against the campaign authorization and Phase 7 exit.
+
+Reviewed [FEATURE-PLAN.md](FEATURE-PLAN.md) `ae8ca03000`, [FEATURE-PLAN-REVIEW-REPORT.md](FEATURE-PLAN-REVIEW-REPORT.md) `29324b1380`.
+
 ## Active boundary
 
-Confirm publication and completed closure of FDOCS-005 before FDOCS-006.
+Confirm publication and completed closure of FDOCS-006 before FDOCS-007.
