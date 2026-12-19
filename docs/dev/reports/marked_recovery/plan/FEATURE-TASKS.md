@@ -58,9 +58,10 @@ Branch `feature/005_657ce32-recovery/phase-11-ascii5`.
     - Run ASCII5 with BCH_5 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_5.
     - Verified [ten ASCII5 blocks](../ASCII5/BCH_5/), 20,480 packet replays, 8,316 correct results, 15 wrong IDs reproduced, 202 incompatible and 11,947 undetected. [Issue 124](https://github.com/pchemguy/TrustMarkID/issues/124).
 
-- [ ] T-071 — Measure ASCII5 with BCH_4
+- [x] T-071 — Measure ASCII5 with BCH_4
     - Depends on T-070.
     - Run ASCII5 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_4.
+    - Verified [ten ASCII5 blocks](../ASCII5/BCH_4/), 20,480 packet replays, 7,955 correct results, 37 wrong IDs reproduced, 221 incompatible and 12,267 undetected. [Issue 125](https://github.com/pchemguy/TrustMarkID/issues/125).
 
 - [ ] T-072 — Measure ASCII5 with BCH_3 and report ASCII5 outcomes
     - Depends on T-071.

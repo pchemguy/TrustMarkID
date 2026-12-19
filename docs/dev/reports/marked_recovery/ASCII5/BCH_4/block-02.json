@@ -1,0 +1,12 @@
+{
+  "inputs": "7997c74f75d5738f83ca28863587c09edcd9aa031312bc32f3b2a9c46573b8a7",
+  "outcomes": {
+    "correct": 849,
+    "incompatible": 19,
+    "not-detected": 1179,
+    "wrong-id": 1
+  },
+  "rows": 2048,
+  "sha256": "055bd5087b72a84da001954ea1af0c7b0d8f7265c35fbd91ba5abd5dbcacd3c9",
+  "wrong_reproduced": 1
+}
