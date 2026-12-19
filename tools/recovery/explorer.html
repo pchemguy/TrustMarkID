@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustMarkID · Matched recovery</title>
+<style>
+:root{color-scheme:light;--ink:#152f37;--muted:#506771;--teal:#006c65;--pale:#deefeb;--line:#cddbd9;--rust:#ac411e;--shade:#f3f6f4;--paper:white}
+*{box-sizing:border-box}
+body{margin:0;background:var(--shade);color:var(--ink);font:15px/1.44 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1180px;margin:auto;padding:0 24px}
+header{background:#13343c;color:white;padding:26px 0 27px;border-bottom:4px solid #68cabe}
+header p,footer{color:#c2dcd9;margin:0}
+h1,h2,p{margin:0 0 8px}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.13;letter-spacing:-.045em;font-weight:680}
+h2{font-size:22px;letter-spacing:-.025em;margin:0}
+small,.note,footer{color:var(--muted);font-size:13px}
+.kicker{font-size:12px;font-weight:750;color:#97dfd4;letter-spacing:.13em;text-transform:uppercase;margin-bottom:10px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:16px 0}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.fields{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr 1fr auto;gap:12px;align-items:end;margin:20px 0}
+label{display:grid;min-width:0;gap:5px;color:var(--muted);font-size:12px;font-weight:650}
+select,button,input{background:white;padding:8px 10px;border:1px solid #a9bfbc;border-radius:6px;font:500 14px system-ui;color:var(--ink);min-height:38px;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,summary:hover,select:hover{background:#e6f2ee}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #c57221;outline-offset:2px}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;background:white}
+.numbers>div{padding:15px 20px;border-left:1px solid var(--line)}
+.numbers>div:first-child{border:0}
+.numbers b{display:block;font-size:32px;font-weight:670;letter-spacing:-.04em}
+.numbers span{font-size:13px;color:var(--muted);font-weight:600}
+.good{color:var(--teal)}
+.bad{color:var(--rust)}
+.scroll{max-width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;white-space:nowrap;margin-top:10px}
+td,th{padding:8px 10px;border-bottom:1px solid #e1e8e7}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+tbody tr:last-child td{border:0}
+.active td{background:#e3f3ef;font-weight:670}
+#policies button{border:0;color:var(--teal);font-weight:inherit;padding:4px 6px;min-height:30px;background:transparent}
+#policies button:hover{text-decoration:underline}
+#policies button[aria-pressed=true]::before{content:"✓ ";font-weight:750}
+.plot{display:grid;grid-template-columns:80px 1.55fr 1fr;column-gap:22px;row-gap:10px;align-items:center;margin:17px 0 10px;font-size:13px}
+.plot .title{font-weight:660;color:var(--muted);line-height:1.35}
+.track{background:#edf2f1;height:13px;display:flex;border-radius:3px;overflow:hidden}
+.track i{background:var(--teal)}
+.track em{background:#9ecac2}
+.misses i{background:var(--rust)}
+.misses em{background:#e8b69c}
+.out{display:grid;grid-template-columns:1fr 116px;align-items:center;gap:9px;text-align:right}
+.misses{grid-template-columns:1fr 87px}
+.out b{font-weight:620}
+.selected{background:#e8f4f1;box-shadow:0 0 0 4px #e8f4f1}
+#quality{padding:4px 0 6px}
+#cases{margin:12px 0}
+details{border-top:1px solid var(--line)}
+summary{padding:12px 6px;display:grid;grid-template-columns:1.05fr 1fr 1.28fr 1.4fr minmax(160px,2fr) 60px;gap:12px;align-items:center;font-size:13px}
+summary::marker{content:""}
+summary strong:before{content:"＋ ";color:var(--teal)}
+details[open] summary strong:before{content:"− "}
+details[open]{background:#f1f7f5}
+code{font:13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.detail{padding:8px 18px 18px;overflow-wrap:anywhere}
+.detail div{margin:5px 0}
+.bits{font-size:12px;letter-spacing:.05em;line-height:1.8}
+mark{background:#ffd9be;color:#812c0b}
+#pages{display:flex;align-items:center;gap:12px}
+footer{padding:4px 0 30px}
+@media(max-width:850px){.fields{grid-template-columns:repeat(3,1fr)}.numbers{grid-template-columns:repeat(2,1fr)}.numbers>div{border:0;padding:14px}summary{grid-template-columns:1fr 1fr 1fr}.out{grid-template-columns:1fr;gap:3px;text-align:left}.numbers b{font-size:26px}}
+@media(max-width:590px){main,header>div{padding:0 12px}header{padding:20px 0}.fields{grid-template-columns:1fr 1fr;gap:10px}.fields label:first-child{grid-column:span 2}.fields button{grid-column:span 2}section{padding:14px 12px}.numbers>div{padding:10px}.numbers b{font-size:23px}.numbers span,small{font-size:12px}.plot{grid-template-columns:60px 1.35fr 1fr;gap:10px;font-size:12px}summary{grid-template-columns:1fr 1fr;gap:7px}.title{font-size:11px}.out{font-size:12px}td,th{padding:8px}h2{font-size:20px}.detail{padding:8px}.bits{letter-spacing:0}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="kicker">TrustMarkID &nbsp; / &nbsp; Matched recovery study</div>
+<h1>When does a wrong ID pass?</h1>
+<p>10,240 synthetic images · 51,200 embeddings · 409,600 reads · Model P at strength 1.5</p>
+</div></header>
+<main>
+<noscript>Enable JavaScript to inspect the local data. The Markdown report and CSV tables work without scripts.</noscript>
+<div class="fields">
+<label>Sample<select id="scope"><option value="all">All files</option><option value="verified">Correct PNG → JPEG</option></select></label>
+<label>Embedded type<select id="kind"></select></label>
+<label>Embedded ECC<select id="scheme"></select></label>
+<label>Image family<select id="family"></select></label>
+<label>Encoding<select id="format"></select></label>
+<button id="reset">Reset</button>
+</div>
+<div class="numbers" id="metrics" aria-live="polite"></div>
+<section>
+<div class="row"><h2>Cost of each rule</h2><small>Select a row to apply the rule below.</small></div>
+<div class="scroll" tabindex="0">
+<table id="policies"><thead><tr><th>Requirement</th><th>Correct lost</th><th>Loss rate</th><th>Wrong caught</th><th>Catch rate</th><th>Wrong kept</th><th>Wrong / kept</th></tr></thead><tbody></tbody></table>
+</div>
+<p id="delta" class="note"></p>
+</section>
+<section>
+<div class="row"><h2>Recovery by encoding</h2><small id="rule"></small></div>
+<div id="quality" class="plot"></div>
+<p class="note">Dark bars show reads kept by the selected rule. Pale segments show reads discarded. The left scale runs from zero to all files at that quality. The right scale runs from zero to the highest wrong count shown. Change the encoding above to focus on one row.</p>
+</section>
+<section>
+<div class="row"><h2>Wrong IDs still accepted</h2><label>Filter by seed or ID<input type="search" id="query" placeholder="Search cases" autocomplete="off"></label></div>
+<p class="note">Expand a row to see the two IDs, version bits and protected bit errors. IDs use JSON quoting so control characters remain visible. The last column shows corrections used / available.</p>
+<div id="cases"></div>
+<div class="row"><span id="casecount" class="note"></span><div id="pages"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</section>
+<section>
+<h2>Unmarked control</h2>
+<p id="control"></p><p class="note">This separate baseline follows only the encoding and rule selections. Unmarked files have no embedded type or scheme. The same controls informed the rules.</p>
+</section>
+<footer>All data are embedded in this file. Each source contributes five independently marked copies and eight encodings per copy. The correct-PNG subset includes only JPEGs whose own lossless copy read correctly before filtering. A dash means the denominator is zero. The checks are retrospective and leave the CLI unchanged.</footer>
+</main>
+<script type="application/json" id="data">__STUDY_DATA__</script>
+<script>
+"use strict";
+const by=id=>document.getElementById(id), data=JSON.parse(by('data').textContent);
+const rules=['Current validation','Upper bits 00','Spare capacity','Both checks'];
+const matrix=new Map(data.groups.map(r=>[r[0],r.slice(1)]));
+const names=['scope','kind','scheme','family','format'],fmt=x=>x==='all'?'All':x.replace('jpeg-','JPEG ').replace('png','PNG');
+const formats=['png',...[75,50,30,20,15,10,5].map(n=>'jpeg-'+n)];
+const n=x=>Number(x).toLocaleString('en-US'),pct=(x,total)=>total?(100*x/total).toFixed(x>0&&x/total<.001?4:2)+'%':'—';
+const node=(tag,text,cls)=>{const el=document.createElement(tag);el.textContent=text??'';if(cls)el.className=cls;return el};
+function options(id,values){
+  const sel=by(id),previous=sel.value;
+  sel.replaceChildren(...['all',...values].map(x=>new Option(fmt(x),x)));
+  sel.value=values.includes(previous)?previous:'all';
+}
+options('kind',['UInt36','UInt64','ASCII5','ASCII6','ASCII7']);
+options('family',['rings','shapes','text','texture']);
+let rule=3,page=0,matched=[],selected=0;
+const size=15;
+const read=(q=by('format').value)=>matrix.get(names.slice(0,4).map(i=>by(i).value).concat(q).join('/'));
+function stats(arr){
+  if(!arr) return {files:0,sources:0,correct:0,wrong:0,undetected:0,incompatible:0,policies:Array.from({length:4},()=>[0,0,0])};
+  const [files,sources,correct,wrong,undetected,incompatible,...policy]=arr;
+  return {files,sources,correct,wrong,undetected,incompatible,policies:[0,1,2,3].map(i=>policy.slice(i*3,i*3+3))};
+}
+function metric(label,value,caption,cls){
+  const div=node('div');
+  div.append(node('span',label),node('b',n(value),cls),node('small',caption));
+  return div;
+}
+function bar(retained,total,limit,wrong){
+  const box=node('div','',wrong?'out misses':'out'),track=node('div','','track');
+  for(const [tag,value] of [['i',retained],['em',total-retained]]){
+    const segment=node(tag);segment.style.width=(limit?100*value/limit:0)+'%';track.append(segment);
+  }
+  box.append(track,node('b',n(retained)+' / '+n(total),wrong?'bad':'good'));return box;
+}
+function render(){
+  const kind=by('kind').value,scope=by('scope').value;
+  const qs=scope==='verified'?formats.slice(1):formats;
+  options('format',qs);
+  options('scheme',kind==='UInt36'?['BCH_SUPER']:kind==='UInt64'?['BCH_4']:['BCH_SUPER','BCH_5','BCH_4','BCH_3']);
+  const scheme=by('scheme').value,family=by('family').value,q=by('format').value;
+  const s=stats(read()),[lost,caught,affected]=s.policies[rule],ok=s.correct-lost,bad=s.wrong-caught;
+  by('metrics').replaceChildren(
+    metric('Files read',s.files,n(s.sources)+' distinct sources'),
+    metric('Correct IDs kept',ok,pct(ok,s.files)+' of files','good'),
+    metric('Wrong IDs kept',bad,n(affected)+' affected sources','bad'),
+    metric('Correct IDs lost',lost,pct(lost,s.correct)+' of correct reads')
+  );
+  const tbody=by('policies').tBodies[0];tbody.replaceChildren();
+  s.policies.forEach(([l,c],index)=>{
+    const tr=node('tr'),td=node('td'),b=node('button',rules[index]);
+    b.setAttribute('aria-pressed',String(index===rule));
+    tr.onclick=()=>{rule=index;render();tbody.rows[index].querySelector('button').focus({preventScroll:true})};
+    tr.style.cursor='pointer';
+    if(index===rule)tr.className='active';
+    td.append(b);tr.append(td);
+    for(const v of [n(l),pct(l,s.correct),n(c),pct(c,s.wrong),n(s.wrong-c),pct(s.wrong-c,s.correct-l+s.wrong-c)])tr.append(node('td',v));
+    tbody.append(tr);
+  });
+  by('delta').textContent='Adding the upper-bit check to spare capacity removes '+n(s.policies[3][1]-s.policies[2][1])+' more wrong IDs and '+n(s.policies[3][0]-s.policies[2][0])+' more correct reads. Before filtering, '+n(s.undetected)+' files had no detection and '+n(s.incompatible)+' were incompatible.';
+  by('rule').textContent=rules[rule];
+  const plot=by('quality'),rows=qs.map(x=>stats(read(x))),peak=Math.max(...rows.map(r=>r.wrong));
+  plot.replaceChildren(...['Format','Correct kept / correct','Wrong kept / wrong'].map(v=>node('div',v,'title')));
+  rows.forEach((r,i)=>{
+    const [l,c]=r.policies[rule];
+    plot.append(node('strong',fmt(qs[i]),qs[i]===q?'selected':''),bar(r.correct-l,r.correct,r.files,false),bar(r.wrong-c,r.wrong,peak,true));
+  });
+  const control=data.control[q],left=control[2+rule];
+  by('control').textContent=fmt(q)+' · '+n(control[0])+' unmarked files, '+n(control[1])+' detections and '+n(control[2])+' false IDs before filtering. '+rules[rule]+' leaves '+n(left)+' false IDs ('+pct(left,control[0])+' of files).';
+  const search=by('query').value.trim().toLowerCase();
+  const retained=data.wrong.filter(r=>
+    (kind==='all'||kind===r.k)&&(scheme==='all'||scheme===r.s)&&(family==='all'||family===r.f)&&(q==='all'||q===r.q)
+    &&(scope==='all'||(r.q!=='png'&&r.png==='correct'))&&!(rule& r.mask));
+  if(retained.length!==bad)throw new Error('Inconsistent count');
+  selected=retained.length;
+  matched=retained.filter(r=>!search||[r.seed,r.id,r.got].some(s=>s.toLowerCase().includes(search)));
+  page=0;show();
+}
+function packet(value,original){
+  const el=node('code','','bits');
+  for(let j=0;j<100;j++){
+    if(j%8===0&&j>0)el.append(' ');
+    if(j>=96)el.append(node('b',value[j],'good'));
+    else if(original&&value[j]!==original[j])el.append(node('mark',value[j]));
+    else el.append(value[j]);
+  }
+  return el;
+}
+function show(){
+  const container=by('cases');container.replaceChildren();
+  const start=page*size,end=Math.min(matched.length,start+size);
+  for(const r of matched.slice(start,end)){
+    const det=node('details'),summary=node('summary'),info=node('div','','detail');
+    summary.append(node('strong',r.seed),node('span',fmt(r.q)+' · '+r.f),node('span',r.k+' · '+r.s),node('code',r.id),node('code','→ '+r.got,'bad'),node('span',r.used+'/'+r.limit));
+    info.append(node('div','Decoded as '+r.kind+' with '+r.ecc+' · PNG outcome '+r.png+' · Raw version '+r.raw.slice(-4)));
+    info.append(node('div',r.err+' differences from the original 96 protected bits. The recovered codeword is '+r.used+' bits from the same decisions.'));
+    info.append(node('div','Embedded packet','note'),packet(r.ref),node('div','Raw decisions · highlighted differences exclude version bits','note'),packet(r.raw,r.ref));
+    det.append(summary,info);container.append(det);
+  }
+  if(!matched.length)container.append(node('p',selected?'No cases match this search.':'No wrong ID survived this rule in the selected sample.'));
+  by('casecount').textContent=(matched.length?(start+1)+'–'+end+' of ':'')+n(matched.length)+' cases'+(matched.length!==selected?' · '+n(selected)+' before search':'');
+  by('prev').disabled=!page;by('next').disabled=end>=matched.length;
+}
+by('prev').onclick=()=>{if(page){page--;show()}};
+by('next').onclick=()=>{if((page+1)*size<matched.length){page++;show()}};
+by('query').oninput=render;
+names.forEach(id=>by(id).onchange=render);
+by('reset').onclick=()=>{names.forEach(id=>by(id).value='all');by('query').value='';rule=3;render()};
+render();
+</script>
+</body>
+</html>

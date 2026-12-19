@@ -136,6 +136,7 @@ Branch `feature/005_657ce32-recovery/phase-13-ascii7`.
 
 ### Milestone 13.2 — ASCII7 review
 
-- [ ] T-083 — Verify ASCII7 recovery and publish the combined analysis
+- [x] T-083 — Verify ASCII7 recovery and publish the combined analysis
     - Depends on T-082.
     - Review all ASCII7 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff. Verify all 14 cells and 409,600 observations, matched text cohorts and control references. Publish the final analysis, case records, policy comparisons and limits.
+    - The [ASCII7 review](../ASCII7/REVIEW.md) verified 81,920 observations, the task history and the reproducible reports. The [combined analysis](../README.md) covers all 409,600 primary reads and the separate unmarked control. [Issue 137](https://github.com/pchemguy/TrustMarkID/issues/137).
