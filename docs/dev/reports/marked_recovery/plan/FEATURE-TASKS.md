@@ -103,9 +103,10 @@ Branch `feature/005_657ce32-recovery/phase-12-ascii6`.
 
 ### Milestone 12.2 — ASCII6 review
 
-- [ ] T-078 — Verify ASCII6 recovery and report phase 12
+- [x] T-078 — Verify ASCII6 recovery and report phase 12
     - Depends on T-077.
     - Review all ASCII6 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+    - The [ASCII6 review](../ASCII6/REVIEW.md) verified 81,920 observations, the task history and the reproducible reports. [Issue 132](https://github.com/pchemguy/TrustMarkID/issues/132).
 
 ## Phase 13 — ASCII7 recovery
 
