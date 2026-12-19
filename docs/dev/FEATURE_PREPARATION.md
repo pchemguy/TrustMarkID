@@ -1,0 +1,19 @@
+# BCH validation preparation
+
+## Identity and decision authority
+
+Campaign `004_99bf92a` starts at [main](https://github.com/pchemguy/TrustMarkID/commit/99bf92a8a36b54e59b622410a20622e19e479570). Preparation uses `design-docs/004_99bf92a-bch-validation`. Implementation uses `feature/004_99bf92a-bch-validation` from the verified documentation merge. Both integrate into `main`. The maintainer delegates the entire feature from brief to full implementation and release in one autonomous pass (`autodoc/onepass`). Strict scope applies. This preapproval covers all proposal checkpoints. Verification, issue reconciliation and integration remain separate requirements.
+
+## Controls
+
+[Preparation tasks](FEATURE_DOCS_TASKS.md) own the nine preparation checkboxes. [Milestone 28](https://github.com/pchemguy/TrustMarkID/milestone/28) tracks issues #96 through #104. [Handoff](HANDOFF.md) controls resumption. Main inputs are the [brief](PROJECT.md), [architecture](ARCHITECTURE.md), [components](DECOMPOSITION.md), [specification](SPEC.md), [format](spec/PAYLOAD.md), [plan](PLAN.md), [layout](layout.md) and [tasks](TASKS.md). The [BCH replay](reports/synthetic_false_positives/2026-12-19-03-bch-validation/README.md) supplies the regression evidence.
+
+## Decisions and checks
+
+### FDOCS-001 · [#96](https://github.com/pchemguy/TrustMarkID/issues/96)
+
+Verified clean main, the published replay, v0.7.0 and completed predecessor work. Read back the unique preparation milestone and all nine issue identities and associations. Retain repository provenance controls. Preparation owns the feature proposals only. Phase 8 requires separate activation.
+
+## Active boundary
+
+Confirm publication and completed closure of FDOCS-001 before FDOCS-002.
