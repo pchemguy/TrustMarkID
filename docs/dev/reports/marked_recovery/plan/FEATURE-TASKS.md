@@ -70,9 +70,10 @@ Branch `feature/005_657ce32-recovery/phase-11-ascii5`.
 
 ### Milestone 11.2 — ASCII5 review
 
-- [ ] T-073 — Verify ASCII5 recovery and report phase 11
+- [x] T-073 — Verify ASCII5 recovery and report phase 11
     - Depends on T-072.
     - Review all ASCII5 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+    - The [ASCII5 review](../ASCII5/REVIEW.md) passed independent checks of all 81,920 readings, task history and reproducible reports. [Issue 127](https://github.com/pchemguy/TrustMarkID/issues/127).
 
 ## Phase 12 — ASCII6 recovery
 
