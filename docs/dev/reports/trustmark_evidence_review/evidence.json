@@ -1,0 +1,775 @@
+{
+  "title": "TrustMark evidence review | packet replay and benchmark counts",
+  "date": "2026-12-19",
+  "scope": "Independent analysis of published image results and binary BCH packets. No image inference was repeated. Enumerated error patterns are possibilities, not frequencies. Counts from images transformed in more than one way are paired.",
+  "sources": {
+    "benchmark": "https://arxiv.org/abs/2610.04151",
+    "result_files": [
+      "https://github.com/Original-Pictures/soft-bindings-benchmark/blob/6158ae83b55e3353217e4562ddaf7ff56da1e9b5/watermarking/bench-2026-09/results-gpu/image/trustmark-P_at_0.8.json.gz",
+      "https://github.com/Original-Pictures/soft-bindings-benchmark/blob/6158ae83b55e3353217e4562ddaf7ff56da1e9b5/watermarking/bench-2026-09/results-gpu/image/trustmark-P_at_1.json.gz",
+      "https://github.com/Original-Pictures/soft-bindings-benchmark/blob/6158ae83b55e3353217e4562ddaf7ff56da1e9b5/watermarking/bench-2026-09/results-gpu/image/trustmark-P_at_1.5.json.gz"
+    ],
+    "result_generation": [
+      "https://github.com/Original-Pictures/soft-bindings-benchmark/blob/6158ae83b55e3353217e4562ddaf7ff56da1e9b5/watermarking/bench-2026-09/scripts/common.py#L28-L45",
+      "https://github.com/Original-Pictures/soft-bindings-benchmark/blob/6158ae83b55e3353217e4562ddaf7ff56da1e9b5/watermarking/bench-2026-09/scripts/models_image.py#L79-L106",
+      "https://github.com/Original-Pictures/soft-bindings-benchmark/blob/6158ae83b55e3353217e4562ddaf7ff56da1e9b5/watermarking/bench-2026-09/scripts/bench_image.py#L99-L114",
+      "https://github.com/Original-Pictures/soft-bindings-benchmark/blob/6158ae83b55e3353217e4562ddaf7ff56da1e9b5/watermarking/bench-2026-09/scripts/sources.lock.json"
+    ],
+    "benchmark_adobe": [
+      "https://github.com/adobe/trustmark/blob/2ecb73ad28d1a3f66ac9dc19e1b667711f14314f/python/trustmark/datalayer.py",
+      "https://github.com/adobe/trustmark/blob/2ecb73ad28d1a3f66ac9dc19e1b667711f14314f/python/trustmark/bchecc.py"
+    ],
+    "later_adobe": [
+      "https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/datalayer.py",
+      "https://github.com/adobe/trustmark/blob/4c60b9fdb4125fca3001f0803e6890a6b55371ac/python/trustmark/bchecc.py"
+    ],
+    "trustmarkid": "https://github.com/pchemguy/TrustMarkID/blob/d9c41526d98019be062a3957abd2149dfa7f7a5e/tmid/src/tmid/codec.py"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "input_cross_check": {
+      "numpy": "2.4.6",
+      "selected_61_bit_inputs_matched": 12,
+      "selected_100_bit_words_matched": 12
+    }
+  },
+  "replay_method": [
+    "For each strength use the zero-based results record index. Recreate the 61-bit input with common.payload(100, index, salt='100')[:61] and seed 20260923. Form the expected word via Adobe DataLayer(100, False, 1).encode_binary. Positions are zero-based from the left.",
+    "Select all non-exact records with 99 matching bits, plus every native positive with an incorrect payload and at least 95 matching bits. The observation is copied from the public results. Actual error locations and the selected scheme were not released.",
+    "For each selected record, invert every possible subset of exactly 100 minus matches bits, one subset per trial. Decode with the benchmark's Adobe Python data layer in binary mode. Classify as exact if present and equal to the full input, wrong if present but unequal, or rejected if absent.",
+    "Retain the selectors whose outcome agrees with both released flags. These inferences depend on the reconstructed input and pinned decoder. Replacing a damaged selector with 01 leaves at most three other errors in these examples, within BCH_5 capacity."
+  ],
+  "scheme_codes": {
+    "00": "BCH_SUPER",
+    "01": "BCH_5",
+    "10": "BCH_4",
+    "11": "BCH_3"
+  },
+  "selected_records": [
+    {
+      "strength": 0.8,
+      "record_index": 19,
+      "item": "image/kodak/kodim20.png",
+      "transform": "jpeg75",
+      "observed": {
+        "bit_acc": 0.97,
+        "matches": 97,
+        "native_detect": true,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "0000010001001101111110101011000111001110100101101000010010110",
+      "reconstructed_100_bits": "0000010001001101111110101011000111001110100101101000010010110011111101100111101111001011110111000001",
+      "flips": 3,
+      "all_masks": 161700,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 4753
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 152096
+        },
+        {
+          "selector": "10",
+          "outcome": "rejected",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "rejected",
+          "masks": 4380
+        },
+        {
+          "selector": "11",
+          "outcome": "wrong",
+          "masks": 373
+        }
+      ],
+      "inferred_possible_selectors": [
+        "11"
+      ]
+    },
+    {
+      "strength": 0.8,
+      "record_index": 26,
+      "item": "image/clic/ales-krivec-15949.png",
+      "transform": "jpeg90",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "1011111000100110011100001001111011000000100010000111001000000",
+      "reconstructed_100_bits": "1011111000100110011100001001111011000000100010000111001000000001100000010001100110001000110100110001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "rejected",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00",
+        "11"
+      ]
+    },
+    {
+      "strength": 0.8,
+      "record_index": 35,
+      "item": "image/clic/davide-ragusa-716.png",
+      "transform": "webp80",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "1100011110111100000110111100011010110100101000000010000101101",
+      "reconstructed_100_bits": "1100011110111100000110111100011010110100101000000010000101101101101010110101010001111101100001000001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "rejected",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00",
+        "11"
+      ]
+    },
+    {
+      "strength": 0.8,
+      "record_index": 41,
+      "item": "image/clic/jeremy-cai-1174.png",
+      "transform": "crop90",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "1111011110111001000011000100101001011100101110101100001011101",
+      "reconstructed_100_bits": "1111011110111001000011000100101001011100101110101100001011101011000010101101001010111000001100000001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "wrong",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00"
+      ]
+    },
+    {
+      "strength": 0.8,
+      "record_index": 41,
+      "item": "image/clic/jeremy-cai-1174.png",
+      "transform": "jpeg60",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "1111011110111001000011000100101001011100101110101100001011101",
+      "reconstructed_100_bits": "1111011110111001000011000100101001011100101110101100001011101011000010101101001010111000001100000001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "wrong",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00"
+      ]
+    },
+    {
+      "strength": 0.8,
+      "record_index": 41,
+      "item": "image/clic/jeremy-cai-1174.png",
+      "transform": "jpeg75",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "1111011110111001000011000100101001011100101110101100001011101",
+      "reconstructed_100_bits": "1111011110111001000011000100101001011100101110101100001011101011000010101101001010111000001100000001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "wrong",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00"
+      ]
+    },
+    {
+      "strength": 0.8,
+      "record_index": 41,
+      "item": "image/clic/jeremy-cai-1174.png",
+      "transform": "jpeg90",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "1111011110111001000011000100101001011100101110101100001011101",
+      "reconstructed_100_bits": "1111011110111001000011000100101001011100101110101100001011101011000010101101001010111000001100000001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "wrong",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00"
+      ]
+    },
+    {
+      "strength": 0.8,
+      "record_index": 45,
+      "item": "image/clic/martin-wessely-211.png",
+      "transform": "crop90",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "0101101111101101111111101000100001100011000000001001111011010",
+      "reconstructed_100_bits": "0101101111101101111111101000100001100011000000001001111011010111101011010101111101100001000011100001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "rejected",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00",
+        "11"
+      ]
+    },
+    {
+      "strength": 1.0,
+      "record_index": 63,
+      "item": "image/div2k/0804.png",
+      "transform": "bright1.2",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "0111110011100110001101111111000111111000110010101000011010100",
+      "reconstructed_100_bits": "0111110011100110001101111111000111111000110010101000011010100011010011011000100000110111011000010001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "rejected",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00",
+        "11"
+      ]
+    },
+    {
+      "strength": 1.5,
+      "record_index": 23,
+      "item": "image/kodak/kodim24.png",
+      "transform": "jpeg60",
+      "observed": {
+        "bit_acc": 0.96,
+        "matches": 96,
+        "native_detect": true,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "0100101110011101101101110011100000101110010100011110010001111",
+      "reconstructed_100_bits": "0100101110011101101101110011100000101110010100011110010001111011011010100101101110010010011000100001",
+      "flips": 4,
+      "all_masks": 3921225,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 152096
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 3612280
+        },
+        {
+          "selector": "10",
+          "outcome": "rejected",
+          "masks": 4668
+        },
+        {
+          "selector": "10",
+          "outcome": "wrong",
+          "masks": 85
+        },
+        {
+          "selector": "11",
+          "outcome": "rejected",
+          "masks": 140055
+        },
+        {
+          "selector": "11",
+          "outcome": "wrong",
+          "masks": 12041
+        }
+      ],
+      "inferred_possible_selectors": [
+        "10",
+        "11"
+      ]
+    },
+    {
+      "strength": 1.5,
+      "record_index": 35,
+      "item": "image/clic/davide-ragusa-716.png",
+      "transform": "jpeg60",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "1100011110111100000110111100011010110100101000000010000101101",
+      "reconstructed_100_bits": "1100011110111100000110111100011010110100101000000010000101101101101010110101010001111101100001000001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "rejected",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00",
+        "11"
+      ]
+    },
+    {
+      "strength": 1.5,
+      "record_index": 63,
+      "item": "image/div2k/0804.png",
+      "transform": "bright1.2",
+      "observed": {
+        "bit_acc": 0.99,
+        "matches": 99,
+        "native_detect": false,
+        "payload_exact": false
+      },
+      "reconstructed_61_bits": "0111110011100110001101111111000111111000110010101000011010100",
+      "reconstructed_100_bits": "0111110011100110001101111111000111111000110010101000011010100011010011011000100000110111011000010001",
+      "flips": 1,
+      "all_masks": 100,
+      "enumerated_counts": [
+        {
+          "selector": "00",
+          "outcome": "rejected",
+          "masks": 1
+        },
+        {
+          "selector": "01",
+          "outcome": "exact",
+          "masks": 98
+        },
+        {
+          "selector": "11",
+          "outcome": "rejected",
+          "masks": 1
+        }
+      ],
+      "inferred_possible_selectors": [
+        "00",
+        "11"
+      ]
+    }
+  ],
+  "model_P_strength_1.5": {
+    "counts_on_85_marked_images": {
+      "blur1": {
+        "exact": 85
+      },
+      "bright0.8": {
+        "exact": 85
+      },
+      "bright1.2": {
+        "exact": 76,
+        "rejected": 9
+      },
+      "crop50": {
+        "wrong": 2,
+        "rejected": 83
+      },
+      "crop70": {
+        "rejected": 82,
+        "wrong": 3
+      },
+      "crop90": {
+        "exact": 85
+      },
+      "jpeg50": {
+        "exact": 78,
+        "rejected": 7
+      },
+      "jpeg60": {
+        "exact": 82,
+        "rejected": 2,
+        "wrong": 1
+      },
+      "jpeg75": {
+        "exact": 85
+      },
+      "jpeg90": {
+        "exact": 85
+      },
+      "none": {
+        "exact": 85
+      },
+      "resize0.5": {
+        "exact": 85
+      },
+      "resize0.75": {
+        "exact": 85
+      },
+      "webp60": {
+        "exact": 85
+      },
+      "webp80": {
+        "exact": 85
+      }
+    },
+    "blind_positives_on_85_unmarked_images_per_condition": {
+      "none": 4,
+      "jpeg75": 1,
+      "resize0.5": 2,
+      "crop70": 0
+    },
+    "unique_sources_blind_positive_among_85": 5,
+    "cases_with_one_bit_wrong": {
+      "exact": 113,
+      "rejected": 2
+    }
+  },
+  "selector_substitutions": {
+    "method": "For each i from 0 through 1023, call TrustMarkID plan on four strings. In scheme order these are decimal i, ID followed by i padded to six decimal digits, decimal 68719476736+i, and EXAMPLE followed by i padded to four decimal digits. Confirm the intact packet, then substitute each of the three other legal selectors, retaining bits 0-97. Decode via the Adobe data layer, then pass positives through TrustMarkID unpack. This deliberately structured sample has no population interpretation.",
+    "counts": {
+      "benchmark_adobe": {
+        "totals": {
+          "intact_controls_passed": 4096,
+          "adobe_rejected": 12004,
+          "trustmarkid_rejected": 283,
+          "other_identifier": 1
+        },
+        "mutations_by_selector": {
+          "00 to 01": {
+            "adobe_rejected": 1021,
+            "trustmarkid_rejected": 3
+          },
+          "00 to 10": {
+            "adobe_rejected": 1003,
+            "trustmarkid_rejected": 20,
+            "other_identifier": 1
+          },
+          "00 to 11": {
+            "adobe_rejected": 954,
+            "trustmarkid_rejected": 70
+          },
+          "01 to 00": {
+            "adobe_rejected": 1024
+          },
+          "01 to 10": {
+            "adobe_rejected": 1007,
+            "trustmarkid_rejected": 17
+          },
+          "01 to 11": {
+            "adobe_rejected": 947,
+            "trustmarkid_rejected": 77
+          },
+          "10 to 00": {
+            "adobe_rejected": 1024
+          },
+          "10 to 01": {
+            "adobe_rejected": 1024
+          },
+          "10 to 11": {
+            "adobe_rejected": 941,
+            "trustmarkid_rejected": 83
+          },
+          "11 to 00": {
+            "adobe_rejected": 1024
+          },
+          "11 to 01": {
+            "adobe_rejected": 1022,
+            "trustmarkid_rejected": 2
+          },
+          "11 to 10": {
+            "adobe_rejected": 1013,
+            "trustmarkid_rejected": 11
+          }
+        }
+      },
+      "later_adobe": {
+        "totals": {
+          "intact_controls_passed": 4096,
+          "adobe_rejected": 12063,
+          "trustmarkid_rejected": 224,
+          "other_identifier": 1
+        },
+        "mutations_by_selector": {
+          "00 to 01": {
+            "adobe_rejected": 1022,
+            "trustmarkid_rejected": 2
+          },
+          "00 to 10": {
+            "adobe_rejected": 1004,
+            "trustmarkid_rejected": 19,
+            "other_identifier": 1
+          },
+          "00 to 11": {
+            "adobe_rejected": 972,
+            "trustmarkid_rejected": 52
+          },
+          "01 to 00": {
+            "adobe_rejected": 1024
+          },
+          "01 to 10": {
+            "adobe_rejected": 1009,
+            "trustmarkid_rejected": 15
+          },
+          "01 to 11": {
+            "adobe_rejected": 963,
+            "trustmarkid_rejected": 61
+          },
+          "10 to 00": {
+            "adobe_rejected": 1024
+          },
+          "10 to 01": {
+            "adobe_rejected": 1024
+          },
+          "10 to 11": {
+            "adobe_rejected": 961,
+            "trustmarkid_rejected": 63
+          },
+          "11 to 00": {
+            "adobe_rejected": 1024
+          },
+          "11 to 01": {
+            "adobe_rejected": 1022,
+            "trustmarkid_rejected": 2
+          },
+          "11 to 10": {
+            "adobe_rejected": 1014,
+            "trustmarkid_rejected": 10
+          }
+        }
+      }
+    },
+    "example": {
+      "benchmark_adobe": {
+        "00": {
+          "packet": "0001000000000000000000000000001011100110101001010011100101011110100100101110100111110101101011010000",
+          "adobe_present": true,
+          "decoded_payload": "0001000000000000000000000000001011100110",
+          "result": "same_identifier",
+          "value": 742
+        },
+        "01": {
+          "packet": "0001000000000000000000000000001011100110101001010011100101011110100100101110100111110101101011010001",
+          "adobe_present": false,
+          "decoded_payload": null,
+          "result": "adobe_rejected",
+          "value": null
+        },
+        "10": {
+          "packet": "0001000000000000000000000000001011100110101001010011100101011110100100101110100111110101101011010010",
+          "adobe_present": true,
+          "decoded_payload": "10010000000000000000000000000010111001101010010110011101010111101001",
+          "result": "other_identifier",
+          "value": 199352767977
+        },
+        "correct_encoding_of_other_identifier": "1001000000000000000000000000001011100110101001011001110101011110100100101110100111110101101011010010",
+        "differences_from_original": [
+          0,
+          48,
+          50,
+          53,
+          98
+        ],
+        "11": {
+          "packet": "0001000000000000000000000000001011100110101001010011100101011110100100101110100111110101101011010011",
+          "adobe_present": false,
+          "decoded_payload": null,
+          "result": "adobe_rejected",
+          "value": null
+        }
+      },
+      "later_adobe": {
+        "00": {
+          "packet": "0001000000000000000000000000001011100110101001010011100101011110100100101110100111110101101011010000",
+          "adobe_present": true,
+          "decoded_payload": "0001000000000000000000000000001011100110",
+          "result": "same_identifier",
+          "value": 742
+        },
+        "01": {
+          "packet": "0001000000000000000000000000001011100110101001010011100101011110100100101110100111110101101011010001",
+          "adobe_present": false,
+          "decoded_payload": null,
+          "result": "adobe_rejected",
+          "value": null
+        },
+        "10": {
+          "packet": "0001000000000000000000000000001011100110101001010011100101011110100100101110100111110101101011010010",
+          "adobe_present": true,
+          "decoded_payload": "10010000000000000000000000000010111001101010010110011101010111101001",
+          "result": "other_identifier",
+          "value": 199352767977
+        },
+        "correct_encoding_of_other_identifier": "1001000000000000000000000000001011100110101001011001110101011110100100101110100111110101101011010010",
+        "differences_from_original": [
+          0,
+          48,
+          50,
+          53,
+          98
+        ],
+        "11": {
+          "packet": "0001000000000000000000000000001011100110101001010011100101011110100100101110100111110101101011010011",
+          "adobe_present": false,
+          "decoded_payload": null,
+          "result": "adobe_rejected",
+          "value": null
+        }
+      }
+    },
+    "counts_guide": "For substitutions, the outcomes after the Adobe and TrustMarkID stages are mutually exclusive. Omitted counts are zero. Each revision has 4096 separate intact controls in addition to 12288 substitutions."
+  }
+}
