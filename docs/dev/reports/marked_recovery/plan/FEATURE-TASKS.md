@@ -1,0 +1,123 @@
+# Matched recovery tasks
+
+[Protocol](FEATURE-SPEC.md) · [Plan and exits](FEATURE-PLAN.md) · [Resume](HANDOFF.md)
+
+This is the experiment's only implementation checklist. Each task depends on the immediately preceding verified task. [T-064](../../../TASKS.md) is the accepted external prerequisite. Each phase requires the preceding phase's verified integration and GitHub closure. Activate only the eligible phase. A check means the result, checks and evidence are in the corresponding commit.
+
+All scheme tasks implement R1–R5. Verify the source hash, ID and planned frame, run the eight encodings, replay all decisions, re-read every wrong candidate and validate the ten block digests. Report the four outcomes and verify no generated images or weights enter Git. The last scheme in each phase owns that delivery milestone's tests, review, per-type report and handoff. Phase reviews verify evidence, links, counts and scope before integration.
+
+## Phase 9 — UInt36 recovery
+
+Branch `feature/005_657ce32-recovery/phase-9-uint36`.
+
+### Milestone 9.1 — UInt36 results
+
+- [ ] T-065 — Measure UInt36 with BCH_SUPER and report UInt36 outcomes
+    - Depends on T-064.
+    - Implement and test the restartable experiment runner, replay and per-type analysis under tools/recovery. Document the commands and outputs. Run UInt36 with BCH_SUPER on 10,240 sources (81,920 reads). Save verified blocks and audit evidence under UInt36/BCH_SUPER. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+
+### Milestone 9.2 — UInt36 review
+
+- [ ] T-066 — Verify UInt36 recovery and report phase 9
+    - Depends on T-065.
+    - Review all UInt36 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+
+## Phase 10 — UInt64 recovery
+
+Branch `feature/005_657ce32-recovery/phase-10-uint64`.
+
+### Milestone 10.1 — UInt64 results
+
+- [ ] T-067 — Measure UInt64 with BCH_4 and report UInt64 outcomes
+    - Depends on T-066.
+    - Run UInt64 with BCH_4 on 10,240 sources (81,920 reads). Save verified blocks and audit evidence under UInt64/BCH_4. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+
+### Milestone 10.2 — UInt64 review
+
+- [ ] T-068 — Verify UInt64 recovery and report phase 10
+    - Depends on T-067.
+    - Review all UInt64 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+
+## Phase 11 — ASCII5 recovery
+
+Branch `feature/005_657ce32-recovery/phase-11-ascii5`.
+
+### Milestone 11.1 — ASCII5 results
+
+- [ ] T-069 — Measure ASCII5 with BCH_SUPER
+    - Depends on T-068.
+    - Run ASCII5 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_SUPER.
+
+- [ ] T-070 — Measure ASCII5 with BCH_5
+    - Depends on T-069.
+    - Run ASCII5 with BCH_5 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_5.
+
+- [ ] T-071 — Measure ASCII5 with BCH_4
+    - Depends on T-070.
+    - Run ASCII5 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_4.
+
+- [ ] T-072 — Measure ASCII5 with BCH_3 and report ASCII5 outcomes
+    - Depends on T-071.
+    - Run ASCII5 with BCH_3 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII5/BCH_3. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+
+### Milestone 11.2 — ASCII5 review
+
+- [ ] T-073 — Verify ASCII5 recovery and report phase 11
+    - Depends on T-072.
+    - Review all ASCII5 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+
+## Phase 12 — ASCII6 recovery
+
+Branch `feature/005_657ce32-recovery/phase-12-ascii6`.
+
+### Milestone 12.1 — ASCII6 results
+
+- [ ] T-074 — Measure ASCII6 with BCH_SUPER
+    - Depends on T-073.
+    - Run ASCII6 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_SUPER.
+
+- [ ] T-075 — Measure ASCII6 with BCH_5
+    - Depends on T-074.
+    - Run ASCII6 with BCH_5 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_5.
+
+- [ ] T-076 — Measure ASCII6 with BCH_4
+    - Depends on T-075.
+    - Run ASCII6 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_4.
+
+- [ ] T-077 — Measure ASCII6 with BCH_3 and report ASCII6 outcomes
+    - Depends on T-076.
+    - Run ASCII6 with BCH_3 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII6/BCH_3. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+
+### Milestone 12.2 — ASCII6 review
+
+- [ ] T-078 — Verify ASCII6 recovery and report phase 12
+    - Depends on T-077.
+    - Review all ASCII6 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff.
+
+## Phase 13 — ASCII7 recovery
+
+Branch `feature/005_657ce32-recovery/phase-13-ascii7`.
+
+### Milestone 13.1 — ASCII7 results
+
+- [ ] T-079 — Measure ASCII7 with BCH_SUPER
+    - Depends on T-078.
+    - Run ASCII7 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_SUPER.
+
+- [ ] T-080 — Measure ASCII7 with BCH_5
+    - Depends on T-079.
+    - Run ASCII7 with BCH_5 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_5.
+
+- [ ] T-081 — Measure ASCII7 with BCH_4
+    - Depends on T-080.
+    - Run ASCII7 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_4.
+
+- [ ] T-082 — Measure ASCII7 with BCH_3 and report ASCII7 outcomes
+    - Depends on T-081.
+    - Run ASCII7 with BCH_3 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_3. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+
+### Milestone 13.2 — ASCII7 review
+
+- [ ] T-083 — Verify ASCII7 recovery and publish the combined analysis
+    - Depends on T-082.
+    - Review all ASCII7 evidence and the runner. Verify 10,240 distinct sources, balanced assignment, all 81,920 reads, per-block audit results, type report and delivery milestone closure. Publish the review and handoff. Verify all 14 cells and 409,600 observations, matched text cohorts and control references. Publish the final analysis, case records, policy comparisons and limits.

@@ -1,0 +1,3 @@
+# Protocol review
+
+**Ready.** The pairing, outcome definitions, error references and four policies are specified in [R1–R5](FEATURE-SPEC.md). Cross-checked against the generator, the PNG control log, the codec, model statistics and report 06. The integer domains cannot overlap. The width minima for the next text scheme exceed the preceding payload ceiling. The fixed discriminator characters force ASCII6 and ASCII7 while leaving room for the remaining characters. Re-encoding distance cannot substitute for known original errors. The report must retain reads with no detection, preserve failed PNGs and mark undefined rates explicitly. No unresolved interface change.
