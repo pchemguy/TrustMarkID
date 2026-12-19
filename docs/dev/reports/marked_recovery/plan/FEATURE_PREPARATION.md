@@ -33,3 +33,9 @@ Reviewed Git blobs [FEATURE_ARCHITECTURE.md](FEATURE_ARCHITECTURE.md) 8c359c5526
 Accepted the independent replay and per-block evidence boundaries. Checked the model hook, inspection result, unpack errors and raw packet interfaces. Each embedding starts from unmarked pixels. Reports never infer correctness from acceptance or correction distance.
 
 Reviewed Git blobs [FEATURE_DECOMPOSITION.md](FEATURE_DECOMPOSITION.md) c9a22c2076.
+
+### FDOCS-005 · [#114](https://github.com/pchemguy/TrustMarkID/issues/114)
+
+Accepted R1–R5 and protocol QC. Fixed maximum fitting text lengths, extended the series to quality 15 and separated the three version checks. The original and recovered references share only their 96-position comparison range.
+
+Reviewed Git blobs [FEATURE-SPEC.md](FEATURE-SPEC.md) 3b25808408 · [FEATURE-SPEC-REVIEW-REPORT.md](FEATURE-SPEC-REVIEW-REPORT.md) 75ebd71819.
