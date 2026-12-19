@@ -2,7 +2,7 @@
 
 ## BCH validation and measured inspection
 
-[Preparation](FEATURE_PREPARATION.md) and its [checklist](FEATURE_DOCS_TASKS.md) control the feature documents. Reconcile the last published check and corresponding issue before the next task. The [preparation milestone](https://github.com/pchemguy/TrustMarkID/milestone/28) stays open through the verified documentation merge.
+[Preparation](FEATURE_PREPARATION.md) controls document completion. [Phase 8 tasks](FEATURE-TASKS.md) own T-060 through T-064. Complete the package review and verified documentation merge before activation.
 
 ## Scope and authority
 
