@@ -200,4 +200,6 @@ A successful BCH decode with a known scheme reports correction use even when the
 
 A completed `check --stats` exits 0. If `read --stats` cannot return an ID, it emits the JSON record with null ID and encoding and exits 1. Errors exit 2 or 3 with a diagnostic on standard error and no JSON. Measurement uses the current Adobe decoder internals in the same inference. A missing or malformed measurement causes a processing error.
 
+To test for false detections, [generate unmarked PNG and JPEG controls](tools/README.md#generating-unmarked-controls).
+
 See the [project brief](docs/dev/PROJECT.md) for the intended scope. Development uses [SDD Manager](SDD-MANAGER.md). See the [AI-assisted development disclosure](AI_DISCLOSURE.md).

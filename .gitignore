@@ -13,6 +13,8 @@ htmlcov/
 /build/
 /dist/
 /release/
+/samples/
+/tools/samples/
 .venv/
 *.ckpt
 /.release-highlights.md
