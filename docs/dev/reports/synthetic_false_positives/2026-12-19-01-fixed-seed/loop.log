@@ -1,0 +1,31 @@
+Run 01 / 10 | generating in new run-01
+Run 01 | verified 2048 files in 8.3s | decoding
+Run 01 | 66.2s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Run 02 / 10 | generating in new run-02
+Run 02 | verified 2048 files in 8.9s | decoding
+Run 02 | 67.7s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Run 03 / 10 | generating in new run-03
+Run 03 | verified 2048 files in 8.2s | decoding
+Run 03 | 64.1s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Run 04 / 10 | generating in new run-04
+Run 04 | verified 2048 files in 9.0s | decoding
+Run 04 | 64.2s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Run 05 / 10 | generating in new run-05
+Run 05 | verified 2048 files in 9.1s | decoding
+Run 05 | 72.0s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Run 06 / 10 | generating in new run-06
+Run 06 | verified 2048 files in 10.8s | decoding
+Run 06 | 75.4s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Run 07 / 10 | generating in new run-07
+Run 07 | verified 2048 files in 8.8s | decoding
+Run 07 | 63.3s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Run 08 / 10 | generating in new run-08
+Run 08 | verified 2048 files in 9.7s | decoding
+Run 08 | 67.5s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Run 09 / 10 | generating in new run-09
+Run 09 | verified 2048 files in 10.1s | decoding
+Run 09 | 69.7s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Run 10 / 10 | generating in new run-10
+Run 10 | verified 2048 files in 9.1s | decoding
+Run 10 | 70.7s | Adobe / compatible PNG 30/3 JPEG 32/2 Total 62/5 | read logs identical to first: True
+Distinct reading logs: 1

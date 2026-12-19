@@ -1,0 +1,35 @@
+{
+  "runs": 10,
+  "workers": 4,
+  "threads_per_worker": 2,
+  "cpu": "x86_64",
+  "system": "Linux",
+  "python": "3.12.16",
+  "packages": {
+    "trustmark": "0.9.2",
+    "torch": "2.7.1+cpu",
+    "torchvision": "0.22.1+cpu",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "lightning": "2.6.6"
+  },
+  "model": "P",
+  "binary": true,
+  "ecc": true,
+  "repo_commit": "35e9f2c62754f81ae0565425e38adaa18e2a9ebe",
+  "runner_sha256": "7bf1098da1529811f158f7c155b31af1dd222398205ff8a1a50844d7463b8112",
+  "inputs": {
+    "tools/generate_unmarked.py": "205baf28028f3207fd0a89dd7e18bcd1e45b3b953c3b1154882de0dd9081fe4c",
+    "tools/unmarked/DejaVuSansMono.ttf": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+    "tools/unmarked/reference.csv": "bc91bd5d258794c446f2d7fd167b8913bebc04fd85024e47e2e37b07009709d8",
+    "tmid/src/tmid/codec.py": "4b72f728f85e244e6b08ebdd40cc346fd8d20d2440e500b13f034fd7280aafcf",
+    "tmid/src/tmid/model_p.py": "f354c0f640f3bab0a17044e54d697f63b2d3de24a6ed37bb1215e0b2d2d42139",
+    "tmid/src/tmid/operations.py": "70a5a35a8a247fb376c9aaee8b2657fa6a11da8da998a2fab3c733b482bacae4",
+    "tmid/src/tmid/images.py": "8fbaab4a5b08a4e204601d7a6155152bbef1a45c1f66bc675fd09e6fbc196c32"
+  },
+  "model_files": {
+    "decoder_P.ckpt": "f5f1d570c889c5908c6e4a28c07dc90cf33990ebaf24037254ebe0b8849b1bdc",
+    "encoder_P.ckpt": "659d427f72d16eea4e8fbda175ae72e3a78830dc6cf44b63642a5a4b28a2b4e2",
+    "trustmark_P.yaml": "43f37103f92efa8bd6b1c5902bb537cc12a981dc699fca19d9bb7de8c62d03d9"
+  }
+}
