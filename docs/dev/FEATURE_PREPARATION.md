@@ -14,6 +14,12 @@ Campaign `004_99bf92a` starts at [main](https://github.com/pchemguy/TrustMarkID/
 
 Verified clean main, the published replay, v0.7.0 and completed predecessor work. Read back the unique preparation milestone and all nine issue identities and associations. Retain repository provenance controls. Preparation owns the feature proposals only. Phase 8 requires separate activation.
 
+### FDOCS-002 · [#97](https://github.com/pchemguy/TrustMarkID/issues/97)
+
+Accepted under the delegated brief decision. The archived replay establishes observable false positives and separates the upstream decoder from the wrapper. The tested Git pin and explicit branch experiments meet both reproducibility and upstream access needs.
+
+Reviewed [FEATURE.md](FEATURE.md) `2941879a1d`.
+
 ## Active boundary
 
-Confirm publication and completed closure of FDOCS-001 before FDOCS-002.
+Confirm publication and completed closure of FDOCS-002 before FDOCS-003.
