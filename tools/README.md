@@ -61,3 +61,7 @@ python tools/check_release.py --assets "[]"
 The first form inspects a dedicated upload directory that must already exist. The second takes the full JSON array of attachment names read from GitHub, including every page. The example shows an empty inventory. GitHub's automatically generated source downloads are separate.
 
 The tool prints confirmation and exits 0 for an empty inventory. It rejects every unexpected entry, even a hidden file, a directory or a versioned name without an extension. Invalid input or a nonempty inventory produces a diagnostic and a nonzero exit code. The tool does not access the network or modify files.
+
+## Matched recovery experiment
+
+[Recovery tools](recovery/README.md) reproduce the paired model P study. The runner uses the repository's synthetic controls, verifies each block and resumes at the first missing checkpoint. The analysis rebuilds per-type outcome tables and wrong-ID catalogs from the audited CSVs. Use a separate output root for new measurements.
