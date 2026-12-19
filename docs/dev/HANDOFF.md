@@ -1,11 +1,11 @@
 # TrustMarkID handoff
 
-## Protected scheme selector
+## BCH validation and measured inspection
 
-The phase review passes and the [main checklist](TASKS.md#phase-7--protected-scheme-selector) owns T-055 through T-059. The [implementation report](features/003_3db9529-sstt/IMPLEMENTATION-REPORT.md) states the tested scope and limits. The [tracking milestone](https://github.com/pchemguy/TrustMarkID/milestone/27) covers the phase review. The publication boundary requires the approved tree on main, a verified release commit, matching tag and notes, an empty attachment inventory and confirmation of the latest GitHub release. A matching published release completes this work.
+[Package review](FEATURE-QC-REPORT.md) passes. Verify preparation publication and [milestone 28](https://github.com/pchemguy/TrustMarkID/milestone/28) closure after integration. Reconcile the label, all three milestones and all five issues for [Phase 8](FEATURE-TASKS.md) before implementation.
 
-## Scope and control
+## Scope and authority
 
-Campaign `003_3db9529` covers the protected `sstt` prefix, shared unsigned type and exact selector validation. The maintainer delegates decisions from feature brief through verified publication of v0.7.0. The scope is strict and has no other pending work.
+The maintainer delegates the full campaign `004_99bf92a` in one autonomous pass from the brief through v0.8.0 publication. Keep the scope to Adobe's corrected BCH implementation, Git provenance for experiments and the re-encoding distance on both measured commands. No change to identifier syntax, embedding policy or ordinary command output is authorized here.
 
-Preparation uses `design-docs/003_3db9529-sstt` from [main](https://github.com/pchemguy/TrustMarkID/commit/3db9529a584e12ca124c9bd6f1733831a94a9c61). Implementation uses `feature/003_3db9529-sstt` from [the preparation merge](https://github.com/pchemguy/TrustMarkID/commit/9e5c9f453de7a65bfd1bb0e8edabe616dfa97dbf). Both target `main`. [Campaign evidence](features/003_3db9529-sstt/README.md) and [main tasks](TASKS.md#phase-7--protected-scheme-selector) identify the owners. Check the live heads, tracking and [publication](https://github.com/pchemguy/TrustMarkID/releases/tag/v0.7.0) when resuming. A matching published release completes this scope.
+Preparation uses `design-docs/004_99bf92a-bch-validation` from [main](https://github.com/pchemguy/TrustMarkID/commit/99bf92a8a36b54e59b622410a20622e19e479570). Implementation uses `feature/004_99bf92a-bch-validation` from the verified preparation merge. Both target `main`. Verify branch heads, the owning checklist, issue associations, milestone states and [release](https://github.com/pchemguy/TrustMarkID/releases/tag/v0.8.0) before resuming.
