@@ -129,9 +129,10 @@ Branch `feature/005_657ce32-recovery/phase-13-ascii7`.
     - Run ASCII7 with BCH_4 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_4.
     - Verified [ten ASCII7 blocks](../ASCII7/BCH_4/), 20,480 packet replays, 7,856 correct results, 43 wrong IDs reproduced, 206 incompatible and 12,375 undetected. [Issue 135](https://github.com/pchemguy/TrustMarkID/issues/135).
 
-- [ ] T-082 — Measure ASCII7 with BCH_3 and report ASCII7 outcomes
+- [x] T-082 — Measure ASCII7 with BCH_3 and report ASCII7 outcomes
     - Depends on T-081.
     - Run ASCII7 with BCH_3 on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_3. Review the entire type, test coverage and filter counts, and publish its report and handoff.
+    - Verified [ten ASCII7 blocks](../ASCII7/BCH_3/), 20,480 packet replays, 7,580 correct results, 175 wrong IDs reproduced, 372 incompatible and 12,353 undetected. [Issue 136](https://github.com/pchemguy/TrustMarkID/issues/136). The [type report](../ASCII7/README.md) covers all 81,920 files. Source pairing, filter tables, wrong IDs, checksums, tests and lint passed.
 
 ### Milestone 13.2 — ASCII7 review
 
