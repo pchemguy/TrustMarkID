@@ -1,10 +1,20 @@
 # Synthetic false positives
 
-How often does an unmarked image produce a valid-looking ID? Adobe TrustMark model P returned a candidate for **513/20,480 (2.50%)** files in the independent test. TrustMarkID accepted **35/20,480 (0.17%)**. All were false positives.
+**[Corrected decoder results](2026-12-19-04-detection-audit/README.md)** · Adobe detected 428 of 20,480 unmarked files (2.090%) and TrustMarkID accepted 31 (0.151%). The files are PNG and JPEG pairs from 10,240 distinct sources. Of those sources, 422 had a detection in at least one format and 31 had an accepted ID.
+
+[All 428 detections](2026-12-19-04-detection-audit/cases.md) · [Matched types and identifiers](2026-12-19-04-detection-audit/README.md#all-31-accepted-identifiers) · [First failing checks](2026-12-19-04-detection-audit/README.md#why-trustmarkid-rejected-397-detections) · [Searchable HTML](2026-12-19-04-detection-audit/TrustMarkID-detection-audit.html)
 
 ## Reports
 
 Start with a report README for the method, results, scripts and reproduction instructions. Download the corresponding standalone HTML file and open it in a browser to search by filename, identifier or payload bits.
+
+### Corrected BCH decoder
+
+[04 · Detection audit](2026-12-19-04-detection-audit/README.md) applies the corrected Adobe decoder and TrustMarkID 0.8.0 to each stored model P observation from the independent sets. It reports re-encoding differences, correction limits, rejection reasons and data types. Six sources had detections in both formats.
+
+### Image generation and model observations
+
+The counts below describe the original experiment environments. Use report 04 for the corrected decoder on the independent sets.
 
 | Experiment | Question | Distinct sources | Adobe detections | Accepted IDs |
 | --- | --- | ---: | ---: | ---: |
@@ -17,7 +27,7 @@ The ten fixed-seed runs returned byte-identical reading logs. All 62 payloads an
 
 In the independent experiment, each set contributed 1,024 new sources. Each set yielded 37 to 64 Adobe detections and 2 to 6 accepted IDs. The reported totals exclude the fixed set. A source is counted once in the source analysis even if both formats produce a detection. TrustMarkID accepted at least one format for 35/10,240 (0.34%) independent sources.
 
-## Comparing the measurements
+## Comparing the original image experiments
 
 | Format | Fixed detections per run | Fixed accepted per run | Independent detections | Independent accepted |
 | --- | ---: | ---: | ---: | ---: |
@@ -34,6 +44,7 @@ Each 512 by 512 RGB source yields a PNG and a quality-75 JPEG with 4:2:0 chroma 
 
 | Report | Interactive report | Complete payloads | Accepted IDs | Per-run counts |
 | --- | --- | --- | --- | --- |
+| Corrected decoder | [HTML](2026-12-19-04-detection-audit/TrustMarkID-detection-audit.html) | [All 428 detections](2026-12-19-04-detection-audit/evidence/detections.csv) · [397 rejections](2026-12-19-04-detection-audit/evidence/rejected.csv) | [CSV](2026-12-19-04-detection-audit/evidence/accepted.csv) | [CSV](2026-12-19-04-detection-audit/evidence/runs.csv) |
 | Fixed seed | [HTML](2026-12-19-01-fixed-seed/TrustMarkID-false-positives.html) | [62 cases](2026-12-19-01-fixed-seed/audit/payloads.csv) · [All 620 detections](2026-12-19-01-fixed-seed/audit/payloads-by-run.csv) | [CSV](2026-12-19-01-fixed-seed/audit/accepted.csv) | [CSV](2026-12-19-01-fixed-seed/runs/summary.csv) |
 | Independent seeds | [HTML](2026-12-19-02-independent-seeds/TrustMarkID-independent-seeds.html) | [All 513 detections](2026-12-19-02-independent-seeds/audit/payloads.csv) | [CSV](2026-12-19-02-independent-seeds/audit/accepted.csv) | [CSV](2026-12-19-02-independent-seeds/runs/summary.csv) |
 
