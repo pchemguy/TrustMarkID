@@ -15,3 +15,9 @@ The [project](../../../PROJECT.md), [architecture](../../../ARCHITECTURE.md), [c
 ### FDOCS-001 · [#110](https://github.com/pchemguy/TrustMarkID/issues/110)
 
 Verified clean published main, the integrated predecessor branches and the closed Phase 8 milestone. The preparation milestone and all nine unique task markers and native associations passed readback before the first branch write. Reuse repository provenance and model controls. Keep this campaign and its handoff under the experiment report directory.
+
+### FDOCS-002 · [#111](https://github.com/pchemguy/TrustMarkID/issues/111)
+
+Accepted the brief under the confirmed 409,600-read scope. The same control pixels support paired comparisons. Separate the cost of filtering valid reads from undetected or incompatible results. Verification and publication are included.
+
+Reviewed Git blobs [FEATURE.md](FEATURE.md) 0b9faaf5ed.
