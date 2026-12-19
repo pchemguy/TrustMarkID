@@ -11,6 +11,7 @@ requires-python = ">=3.11"
 dependencies = [
     "Pillow",
     "trustmark @ git+https://github.com/adobe/trustmark.git@4c60b9fdb4125fca3001f0803e6890a6b55371ac#subdirectory=python",
+  # "trustmark @ git+https://github.com/adobe/trustmark.git@main#subdirectory=python" # No commit pin
 ]
 
 [project.optional-dependencies]
