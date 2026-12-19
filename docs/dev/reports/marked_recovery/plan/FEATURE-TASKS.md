@@ -114,9 +114,10 @@ Branch `feature/005_657ce32-recovery/phase-13-ascii7`.
 
 ### Milestone 13.1 — ASCII7 results
 
-- [ ] T-079 — Measure ASCII7 with BCH_SUPER
+- [x] T-079 — Measure ASCII7 with BCH_SUPER
     - Depends on T-078.
     - Run ASCII7 with BCH_SUPER on 2,560 assigned sources (20,480 reads). Save verified blocks and audit evidence under ASCII7/BCH_SUPER.
+    - Verified [ten ASCII7 blocks](../ASCII7/BCH_SUPER/), 20,480 packet replays, 9,028 correct results, 7 wrong IDs reproduced, 111 incompatible and 11,334 undetected. [Issue 133](https://github.com/pchemguy/TrustMarkID/issues/133).
 
 - [ ] T-080 — Measure ASCII7 with BCH_5
     - Depends on T-079.
